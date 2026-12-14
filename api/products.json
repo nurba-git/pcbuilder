@@ -1,0 +1,1737 @@
+[
+  {
+    "id": "cpu_001",
+    "name": "AMD Ryzen 5 7600",
+    "category": "CPU",
+    "brand": "AMD",
+    "price": 95000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_001.jpg",
+    "images": [
+      "images/cpu_001_specs.png"
+    ],
+    "description": "6-core Zen 4 desktop processor for AM5 with integrated Radeon graphics. Ships with the Wraith Stealth cooler.",
+    "specifications": {
+      "socket": "AM5",
+      "cores": 6,
+      "threads": 12,
+      "baseClock": 3.8,
+      "boostClock": 5.1,
+      "tdp": 65,
+      "maxPower": 88,
+      "memoryType": [
+        "DDR5"
+      ],
+      "integratedGraphics": true,
+      "includesCooler": true,
+      "supportedChipsets": [
+        "A620",
+        "B650",
+        "B650E",
+        "X670",
+        "X670E",
+        "B840",
+        "B850",
+        "X870",
+        "X870E"
+      ],
+      "biosUpdateChipsets": [],
+      "tier": 6
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p4b/pa5/26757033.jpg)"
+  },
+  {
+    "id": "cpu_002",
+    "name": "AMD Ryzen 5 5600",
+    "category": "CPU",
+    "brand": "AMD",
+    "price": 52000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_002.jpg",
+    "images": [
+      "images/cpu_002_specs.png"
+    ],
+    "description": "Popular 6-core Zen 3 processor for the AM4 platform. Needs a dedicated graphics card.",
+    "specifications": {
+      "socket": "AM4",
+      "cores": 6,
+      "threads": 12,
+      "baseClock": 3.5,
+      "boostClock": 4.4,
+      "tdp": 65,
+      "maxPower": 76,
+      "memoryType": [
+        "DDR4"
+      ],
+      "integratedGraphics": false,
+      "includesCooler": true,
+      "supportedChipsets": [
+        "A520",
+        "B450",
+        "X470",
+        "B550",
+        "X570"
+      ],
+      "biosUpdateChipsets": [],
+      "tier": 4
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h94/h7a/85518562983966.jpg)"
+  },
+  {
+    "id": "cpu_003",
+    "name": "AMD Ryzen 7 7800X3D",
+    "category": "CPU",
+    "brand": "AMD",
+    "price": 210000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_003.jpg",
+    "images": [
+      "images/cpu_003_specs.png"
+    ],
+    "description": "8-core gaming processor with 3D V-Cache. No cooler included.",
+    "specifications": {
+      "socket": "AM5",
+      "cores": 8,
+      "threads": 16,
+      "baseClock": 4.2,
+      "boostClock": 5.0,
+      "tdp": 120,
+      "maxPower": 162,
+      "memoryType": [
+        "DDR5"
+      ],
+      "integratedGraphics": true,
+      "includesCooler": false,
+      "supportedChipsets": [
+        "A620",
+        "B650",
+        "B650E",
+        "X670",
+        "X670E",
+        "B840",
+        "B850",
+        "X870",
+        "X870E"
+      ],
+      "biosUpdateChipsets": [],
+      "tier": 9
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h10/h54/82965705752606.jpg)"
+  },
+  {
+    "id": "cpu_004",
+    "name": "AMD Ryzen 7 9700X",
+    "category": "CPU",
+    "brand": "AMD",
+    "price": 165000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_004.jpg",
+    "images": [
+      "images/cpu_004_specs.png"
+    ],
+    "description": "8-core Zen 5 processor with high efficiency. No cooler included.",
+    "specifications": {
+      "socket": "AM5",
+      "cores": 8,
+      "threads": 16,
+      "baseClock": 3.8,
+      "boostClock": 5.5,
+      "tdp": 65,
+      "maxPower": 88,
+      "memoryType": [
+        "DDR5"
+      ],
+      "integratedGraphics": true,
+      "includesCooler": false,
+      "supportedChipsets": [
+        "A620",
+        "B650",
+        "B650E",
+        "X670",
+        "X670E",
+        "B840",
+        "B850",
+        "X870",
+        "X870E"
+      ],
+      "biosUpdateChipsets": [
+        "A620",
+        "B650",
+        "B650E",
+        "X670",
+        "X670E"
+      ],
+      "tier": 8
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h09/h39/87189972320286.jpg)"
+  },
+  {
+    "id": "cpu_005",
+    "name": "AMD Ryzen 9 9900X",
+    "category": "CPU",
+    "brand": "AMD",
+    "price": 230000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_005.jpg",
+    "images": [
+      "images/cpu_005_specs.png"
+    ],
+    "description": "12-core Zen 5 processor for content creation and heavy multitasking.",
+    "specifications": {
+      "socket": "AM5",
+      "cores": 12,
+      "threads": 24,
+      "baseClock": 4.4,
+      "boostClock": 5.6,
+      "tdp": 120,
+      "maxPower": 162,
+      "memoryType": [
+        "DDR5"
+      ],
+      "integratedGraphics": true,
+      "includesCooler": false,
+      "supportedChipsets": [
+        "A620",
+        "B650",
+        "B650E",
+        "X670",
+        "X670E",
+        "B840",
+        "B850",
+        "X870",
+        "X870E"
+      ],
+      "biosUpdateChipsets": [
+        "A620",
+        "B650",
+        "B650E",
+        "X670",
+        "X670E"
+      ],
+      "tier": 9
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p77/pd6/5538796.png)"
+  },
+  {
+    "id": "cpu_006",
+    "name": "AMD Ryzen 5 8600G",
+    "category": "CPU",
+    "brand": "AMD",
+    "price": 100000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_006.jpg",
+    "images": [
+      "images/cpu_006_specs.png"
+    ],
+    "description": "6-core APU with Radeon 760M graphics - a capable PC without a graphics card.",
+    "specifications": {
+      "socket": "AM5",
+      "cores": 6,
+      "threads": 12,
+      "baseClock": 4.3,
+      "boostClock": 5.0,
+      "tdp": 65,
+      "maxPower": 88,
+      "memoryType": [
+        "DDR5"
+      ],
+      "integratedGraphics": true,
+      "includesCooler": true,
+      "supportedChipsets": [
+        "A620",
+        "B650",
+        "B650E",
+        "X670",
+        "X670E",
+        "B840",
+        "B850",
+        "X870",
+        "X870E"
+      ],
+      "biosUpdateChipsets": [],
+      "tier": 6
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h32/h7f/85364040794142.jpg)"
+  },
+  {
+    "id": "cpu_007",
+    "name": "Intel Core i3-12100F",
+    "category": "CPU",
+    "brand": "Intel",
+    "price": 42000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_007.jpg",
+    "images": [
+      "images/cpu_007_specs.png"
+    ],
+    "description": "Budget 4-core Alder Lake processor. The F model has no integrated graphics.",
+    "specifications": {
+      "socket": "LGA1700",
+      "cores": 4,
+      "threads": 8,
+      "baseClock": 3.3,
+      "boostClock": 4.3,
+      "tdp": 58,
+      "maxPower": 89,
+      "memoryType": [
+        "DDR4",
+        "DDR5"
+      ],
+      "integratedGraphics": false,
+      "includesCooler": true,
+      "supportedChipsets": [
+        "H610",
+        "B660",
+        "H670",
+        "Z690",
+        "B760",
+        "H770",
+        "Z790"
+      ],
+      "biosUpdateChipsets": [],
+      "tier": 3
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/haa/h02/64303205875742.jpg)"
+  },
+  {
+    "id": "cpu_008",
+    "name": "Intel Core i5-12400F",
+    "category": "CPU",
+    "brand": "Intel",
+    "price": 60000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_008.jpg",
+    "images": [
+      "images/cpu_008_specs.png"
+    ],
+    "description": "6-core processor with excellent price/performance. Needs a graphics card.",
+    "specifications": {
+      "socket": "LGA1700",
+      "cores": 6,
+      "threads": 12,
+      "baseClock": 2.5,
+      "boostClock": 4.4,
+      "tdp": 65,
+      "maxPower": 117,
+      "memoryType": [
+        "DDR4",
+        "DDR5"
+      ],
+      "integratedGraphics": false,
+      "includesCooler": true,
+      "supportedChipsets": [
+        "H610",
+        "B660",
+        "H670",
+        "Z690",
+        "B760",
+        "H770",
+        "Z790"
+      ],
+      "biosUpdateChipsets": [],
+      "tier": 5
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/pdc/pb8/66350609.jpg)"
+  },
+  {
+    "id": "cpu_009",
+    "name": "Intel Core i5-13400",
+    "category": "CPU",
+    "brand": "Intel",
+    "price": 98000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_009.jpg",
+    "images": [
+      "images/cpu_009_specs.png"
+    ],
+    "description": "10-core (6P+4E) processor with Intel UHD 730 graphics and a boxed cooler.",
+    "specifications": {
+      "socket": "LGA1700",
+      "cores": 10,
+      "threads": 16,
+      "baseClock": 2.5,
+      "boostClock": 4.6,
+      "tdp": 65,
+      "maxPower": 148,
+      "memoryType": [
+        "DDR4",
+        "DDR5"
+      ],
+      "integratedGraphics": true,
+      "includesCooler": true,
+      "supportedChipsets": [
+        "H610",
+        "B660",
+        "H670",
+        "Z690",
+        "B760",
+        "H770",
+        "Z790"
+      ],
+      "biosUpdateChipsets": [
+        "H610",
+        "B660",
+        "H670",
+        "Z690"
+      ],
+      "tier": 6
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h86/h30/67854816411678.jpg)"
+  },
+  {
+    "id": "cpu_010",
+    "name": "Intel Core i5-14600K",
+    "category": "CPU",
+    "brand": "Intel",
+    "price": 150000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_010.jpg",
+    "images": [
+      "images/cpu_010_specs.png"
+    ],
+    "description": "Unlocked 14-core (6P+8E) processor. No cooler included.",
+    "specifications": {
+      "socket": "LGA1700",
+      "cores": 14,
+      "threads": 20,
+      "baseClock": 3.5,
+      "boostClock": 5.3,
+      "tdp": 125,
+      "maxPower": 181,
+      "memoryType": [
+        "DDR4",
+        "DDR5"
+      ],
+      "integratedGraphics": true,
+      "includesCooler": false,
+      "supportedChipsets": [
+        "H610",
+        "B660",
+        "H670",
+        "Z690",
+        "B760",
+        "H770",
+        "Z790"
+      ],
+      "biosUpdateChipsets": [
+        "H610",
+        "B660",
+        "H670",
+        "Z690"
+      ],
+      "tier": 8
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h3a/hda/85039626354718.jpg)"
+  },
+  {
+    "id": "cpu_011",
+    "name": "Intel Core i7-14700K",
+    "category": "CPU",
+    "brand": "Intel",
+    "price": 210000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_011.jpg",
+    "images": [
+      "images/cpu_011_specs.png"
+    ],
+    "description": "Unlocked 20-core (8P+12E) processor for gaming and creative work.",
+    "specifications": {
+      "socket": "LGA1700",
+      "cores": 20,
+      "threads": 28,
+      "baseClock": 3.4,
+      "boostClock": 5.6,
+      "tdp": 125,
+      "maxPower": 253,
+      "memoryType": [
+        "DDR4",
+        "DDR5"
+      ],
+      "integratedGraphics": true,
+      "includesCooler": false,
+      "supportedChipsets": [
+        "H610",
+        "B660",
+        "H670",
+        "Z690",
+        "B760",
+        "H770",
+        "Z790"
+      ],
+      "biosUpdateChipsets": [
+        "H610",
+        "B660",
+        "H670",
+        "Z690"
+      ],
+      "tier": 9
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hba/hcb/84450708684830.jpg)"
+  },
+  {
+    "id": "cpu_012",
+    "name": "Intel Core Ultra 5 245K",
+    "category": "CPU",
+    "brand": "Intel",
+    "price": 140000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cpu_012.jpg",
+    "images": [
+      "images/cpu_012_specs.png"
+    ],
+    "description": "14-core Arrow Lake processor for the new LGA1851 platform, DDR5 only.",
+    "specifications": {
+      "socket": "LGA1851",
+      "cores": 14,
+      "threads": 14,
+      "baseClock": 4.2,
+      "boostClock": 5.2,
+      "tdp": 125,
+      "maxPower": 159,
+      "memoryType": [
+        "DDR5"
+      ],
+      "integratedGraphics": true,
+      "includesCooler": false,
+      "supportedChipsets": [
+        "H810",
+        "B860",
+        "Z890"
+      ],
+      "biosUpdateChipsets": [],
+      "tier": 8
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/pe2/p51/18138438.jpg)"
+  },
+  {
+    "id": "gpu_001",
+    "name": "MSI GeForce RTX 3050 VENTUS 2X 6G",
+    "category": "GPU",
+    "brand": "MSI",
+    "price": 95000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/gpu_001.jpg",
+    "images": [
+      "images/gpu_001_specs.png"
+    ],
+    "description": "Entry-level RTX card powered by the PCIe slot - no extra power cable needed.",
+    "specifications": {
+      "chipBrand": "NVIDIA",
+      "chipset": "RTX 3050 6GB",
+      "vram": 6,
+      "length": 189,
+      "tdp": 70,
+      "recommendedPsu": 300,
+      "powerConnectors": [
+        "None (slot powered)"
+      ],
+      "pcie8pin": 0,
+      "uses12vhpwr": false,
+      "tier": 2
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hb7/h3f/85668859904030.jpg)"
+  },
+  {
+    "id": "gpu_002",
+    "name": "ASUS Dual GeForce RTX 5060 8GB OC",
+    "category": "GPU",
+    "brand": "ASUS",
+    "price": 170000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/gpu_002.jpg",
+    "images": [
+      "images/gpu_002_specs.png"
+    ],
+    "description": "Efficient Blackwell 1080p gaming card with 8 GB GDDR7 and DLSS 4.",
+    "specifications": {
+      "chipBrand": "NVIDIA",
+      "chipset": "RTX 5060",
+      "vram": 8,
+      "length": 229,
+      "tdp": 145,
+      "recommendedPsu": 550,
+      "powerConnectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie8pin": 1,
+      "uses12vhpwr": false,
+      "tier": 5
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p0a/p37/49274186.jpg)"
+  },
+  {
+    "id": "gpu_003",
+    "name": "Gigabyte GeForce RTX 5060 Ti WINDFORCE OC 8G",
+    "category": "GPU",
+    "brand": "Gigabyte",
+    "price": 230000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/gpu_003.jpg",
+    "images": [
+      "images/gpu_003_specs.png"
+    ],
+    "description": "Strong 1080p/1440p card with a compact dual-fan cooler.",
+    "specifications": {
+      "chipBrand": "NVIDIA",
+      "chipset": "RTX 5060 Ti 8GB",
+      "vram": 8,
+      "length": 199,
+      "tdp": 180,
+      "recommendedPsu": 650,
+      "powerConnectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie8pin": 1,
+      "uses12vhpwr": false,
+      "tier": 6
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p3c/p37/41570835.jpg)"
+  },
+  {
+    "id": "gpu_004",
+    "name": "MSI GeForce RTX 5070 VENTUS 2X 12G",
+    "category": "GPU",
+    "brand": "MSI",
+    "price": 330000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/gpu_004.jpg",
+    "images": [
+      "images/gpu_004_specs.png"
+    ],
+    "description": "Blackwell 1440p gaming card with DLSS 4. Uses the 16-pin 12V-2x6 connector.",
+    "specifications": {
+      "chipBrand": "NVIDIA",
+      "chipset": "RTX 5070",
+      "vram": 12,
+      "length": 242,
+      "tdp": 250,
+      "recommendedPsu": 650,
+      "powerConnectors": [
+        "16-pin 12V-2x6"
+      ],
+      "pcie8pin": 0,
+      "uses12vhpwr": true,
+      "tier": 7
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/pd4/p9a/34374809.jpg)"
+  },
+  {
+    "id": "gpu_005",
+    "name": "ASUS TUF Gaming GeForce RTX 5070 Ti 16GB",
+    "category": "GPU",
+    "brand": "ASUS",
+    "price": 480000,
+    "isDemoPrice": true,
+    "imageUrl": "images/gpu_005.png",
+    "images": [
+      "images/gpu_005_specs.png"
+    ],
+    "description": "High-end 1440p/4K card with 16 GB of GDDR7 memory.",
+    "specifications": {
+      "chipBrand": "NVIDIA",
+      "chipset": "RTX 5070 Ti",
+      "vram": 16,
+      "length": 348,
+      "tdp": 300,
+      "recommendedPsu": 750,
+      "powerConnectors": [
+        "16-pin 12V-2x6"
+      ],
+      "pcie8pin": 0,
+      "uses12vhpwr": true,
+      "tier": 8
+    }
+  },
+  {
+    "id": "gpu_006",
+    "name": "MSI GeForce RTX 5080 16G GAMING TRIO OC",
+    "category": "GPU",
+    "brand": "MSI",
+    "price": 680000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/gpu_006.jpg",
+    "images": [
+      "images/gpu_006_specs.png"
+    ],
+    "description": "Enthusiast 4K gaming and creator card.",
+    "specifications": {
+      "chipBrand": "NVIDIA",
+      "chipset": "RTX 5080",
+      "vram": 16,
+      "length": 338,
+      "tdp": 360,
+      "recommendedPsu": 850,
+      "powerConnectors": [
+        "16-pin 12V-2x6"
+      ],
+      "pcie8pin": 0,
+      "uses12vhpwr": true,
+      "tier": 9
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/pf5/p31/23513054.jpg)"
+  },
+  {
+    "id": "gpu_007",
+    "name": "Sapphire PULSE Radeon RX 7600 8GB",
+    "category": "GPU",
+    "brand": "Sapphire",
+    "price": 140000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/gpu_007.jpg",
+    "images": [
+      "images/gpu_007_specs.png"
+    ],
+    "description": "Affordable RDNA 3 card for 1080p gaming.",
+    "specifications": {
+      "chipBrand": "AMD",
+      "chipset": "RX 7600",
+      "vram": 8,
+      "length": 240,
+      "tdp": 165,
+      "recommendedPsu": 550,
+      "powerConnectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie8pin": 1,
+      "uses12vhpwr": false,
+      "tier": 4
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p2a/peb/12953924.jpg)"
+  },
+  {
+    "id": "gpu_008",
+    "name": "Sapphire PULSE Radeon RX 9060 XT 16GB",
+    "category": "GPU",
+    "brand": "Sapphire",
+    "price": 220000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/gpu_008.jpg",
+    "images": [
+      "images/gpu_008_specs.png"
+    ],
+    "description": "RDNA 4 card with 16 GB VRAM - good for 1080p/1440p and creative apps.",
+    "specifications": {
+      "chipBrand": "AMD",
+      "chipset": "RX 9060 XT 16GB",
+      "vram": 16,
+      "length": 240,
+      "tdp": 182,
+      "recommendedPsu": 550,
+      "powerConnectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie8pin": 1,
+      "uses12vhpwr": false,
+      "tier": 6
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/peb/p01/82870112.png)"
+  },
+  {
+    "id": "gpu_009",
+    "name": "Sapphire PULSE Radeon RX 9070 XT 16GB",
+    "category": "GPU",
+    "brand": "Sapphire",
+    "price": 390000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/gpu_009.jpg",
+    "images": [
+      "images/gpu_009_specs.png"
+    ],
+    "description": "High-end RDNA 4 card for 1440p and 4K gaming.",
+    "specifications": {
+      "chipBrand": "AMD",
+      "chipset": "RX 9070 XT",
+      "vram": 16,
+      "length": 280,
+      "tdp": 304,
+      "recommendedPsu": 750,
+      "powerConnectors": [
+        "2x 8-pin PCIe"
+      ],
+      "pcie8pin": 2,
+      "uses12vhpwr": false,
+      "tier": 8
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p9f/p76/89546571.jpg)"
+  },
+  {
+    "id": "gpu_010",
+    "name": "Intel Arc B580 Limited Edition 12GB",
+    "category": "GPU",
+    "brand": "Intel",
+    "price": 150000,
+    "isDemoPrice": true,
+    "imageUrl": "images/gpu_010.png",
+    "images": [
+      "images/gpu_010_specs.png"
+    ],
+    "description": "Battlemage card with 12 GB VRAM and strong value for 1080p/1440p.",
+    "specifications": {
+      "chipBrand": "Intel",
+      "chipset": "Arc B580",
+      "vram": 12,
+      "length": 272,
+      "tdp": 190,
+      "recommendedPsu": 600,
+      "powerConnectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie8pin": 1,
+      "uses12vhpwr": false,
+      "tier": 5
+    }
+  },
+  {
+    "id": "mb_001",
+    "name": "ASUS PRIME B550M-A",
+    "category": "Motherboard",
+    "brand": "ASUS",
+    "price": 55000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/mb_001.jpg",
+    "images": [
+      "images/mb_001_specs.png"
+    ],
+    "description": "Micro-ATX AM4 board with two M.2 slots and DDR4 support.",
+    "specifications": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "formFactor": "Micro-ATX",
+      "memoryType": "DDR4",
+      "memorySlots": 4,
+      "maxMemory": 128,
+      "m2Slots": 2,
+      "sataPorts": 4
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h72/h40/63928091148318.jpg)"
+  },
+  {
+    "id": "mb_002",
+    "name": "MSI B650 GAMING PLUS WIFI",
+    "category": "Motherboard",
+    "brand": "MSI",
+    "price": 95000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/mb_002.jpg",
+    "images": [
+      "images/mb_002_specs.png"
+    ],
+    "description": "Full ATX AM5 board with Wi-Fi 6E and DDR5.",
+    "specifications": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "formFactor": "ATX",
+      "memoryType": "DDR5",
+      "memorySlots": 4,
+      "maxMemory": 192,
+      "m2Slots": 2,
+      "sataPorts": 4
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hf4/hc8/83746039431198.jpg)"
+  },
+  {
+    "id": "mb_003",
+    "name": "Gigabyte B650M DS3H",
+    "category": "Motherboard",
+    "brand": "Gigabyte",
+    "price": 70000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/mb_003.jpg",
+    "images": [
+      "images/mb_003_specs.png"
+    ],
+    "description": "Value Micro-ATX AM5 board with DDR5.",
+    "specifications": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "formFactor": "Micro-ATX",
+      "memoryType": "DDR5",
+      "memorySlots": 4,
+      "maxMemory": 192,
+      "m2Slots": 2,
+      "sataPorts": 4
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h81/h02/67725859880990.jpg)"
+  },
+  {
+    "id": "mb_004",
+    "name": "ASRock A620M-HDV/M.2+",
+    "category": "Motherboard",
+    "brand": "ASRock",
+    "price": 48000,
+    "isDemoPrice": true,
+    "imageUrl": "images/mb_004.png",
+    "images": [
+      "images/mb_004_specs.png"
+    ],
+    "description": "Entry AM5 board with two DIMM slots - the cheapest way into AM5.",
+    "specifications": {
+      "socket": "AM5",
+      "chipset": "A620",
+      "formFactor": "Micro-ATX",
+      "memoryType": "DDR5",
+      "memorySlots": 2,
+      "maxMemory": 96,
+      "m2Slots": 1,
+      "sataPorts": 4
+    }
+  },
+  {
+    "id": "mb_005",
+    "name": "ASUS ROG STRIX X870E-E GAMING WIFI",
+    "category": "Motherboard",
+    "brand": "ASUS",
+    "price": 230000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/mb_005.jpg",
+    "images": [
+      "images/mb_005_specs.png"
+    ],
+    "description": "Flagship AM5 ATX board with Wi-Fi 7 and five M.2 slots.",
+    "specifications": {
+      "socket": "AM5",
+      "chipset": "X870E",
+      "formFactor": "ATX",
+      "memoryType": "DDR5",
+      "memorySlots": 4,
+      "maxMemory": 256,
+      "m2Slots": 5,
+      "sataPorts": 4
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p0f/pb9/5917296.png)"
+  },
+  {
+    "id": "mb_006",
+    "name": "ASUS ROG STRIX B650E-I GAMING WIFI",
+    "category": "Motherboard",
+    "brand": "ASUS",
+    "price": 140000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/mb_006.jpg",
+    "images": [
+      "images/mb_006_specs.png"
+    ],
+    "description": "Compact Mini-ITX AM5 board for small form factor builds.",
+    "specifications": {
+      "socket": "AM5",
+      "chipset": "B650E",
+      "formFactor": "Mini-ITX",
+      "memoryType": "DDR5",
+      "memorySlots": 2,
+      "maxMemory": 96,
+      "m2Slots": 2,
+      "sataPorts": 2
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h1d/h78/81091292790814.jpg)"
+  },
+  {
+    "id": "mb_007",
+    "name": "Gigabyte B760M DS3H DDR4",
+    "category": "Motherboard",
+    "brand": "Gigabyte",
+    "price": 55000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/mb_007.jpg",
+    "images": [
+      "images/mb_007_specs.png"
+    ],
+    "description": "Micro-ATX LGA1700 board with four DDR4 slots for lower cost.",
+    "specifications": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "formFactor": "Micro-ATX",
+      "memoryType": "DDR4",
+      "memorySlots": 4,
+      "maxMemory": 128,
+      "m2Slots": 2,
+      "sataPorts": 4
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hf8/h1c/68345241534494.jpg)"
+  },
+  {
+    "id": "mb_008",
+    "name": "Gigabyte B760M AORUS ELITE AX",
+    "category": "Motherboard",
+    "brand": "Gigabyte",
+    "price": 90000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/mb_008.jpg",
+    "images": [
+      "images/mb_008_specs.png"
+    ],
+    "description": "Micro-ATX LGA1700 board with DDR5 and Wi-Fi 6E.",
+    "specifications": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "formFactor": "Micro-ATX",
+      "memoryType": "DDR5",
+      "memorySlots": 4,
+      "maxMemory": 192,
+      "m2Slots": 2,
+      "sataPorts": 4
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hb0/h1d/68275020038174.jpg)"
+  },
+  {
+    "id": "mb_009",
+    "name": "ASUS PRIME H610M-K D4",
+    "category": "Motherboard",
+    "brand": "ASUS",
+    "price": 38000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/mb_009.jpg",
+    "images": [
+      "images/mb_009_specs.png"
+    ],
+    "description": "Budget LGA1700 board with two DDR4 slots.",
+    "specifications": {
+      "socket": "LGA1700",
+      "chipset": "H610",
+      "formFactor": "Micro-ATX",
+      "memoryType": "DDR4",
+      "memorySlots": 2,
+      "maxMemory": 64,
+      "m2Slots": 1,
+      "sataPorts": 4
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hd1/hea/64382731452446.jpg)"
+  },
+  {
+    "id": "mb_010",
+    "name": "MSI MAG Z790 TOMAHAWK WIFI",
+    "category": "Motherboard",
+    "brand": "MSI",
+    "price": 150000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/mb_010.jpg",
+    "images": [
+      "images/mb_010_specs.png"
+    ],
+    "description": "Z790 board for unlocked K processors with strong power delivery.",
+    "specifications": {
+      "socket": "LGA1700",
+      "chipset": "Z790",
+      "formFactor": "ATX",
+      "memoryType": "DDR5",
+      "memorySlots": 4,
+      "maxMemory": 192,
+      "m2Slots": 4,
+      "sataPorts": 7
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h6c/hc4/79870626660382.jpg)"
+  },
+  {
+    "id": "mb_011",
+    "name": "MSI PRO B860-P WIFI",
+    "category": "Motherboard",
+    "brand": "MSI",
+    "price": 85000,
+    "isDemoPrice": true,
+    "imageUrl": "images/mb_011.png",
+    "images": [
+      "images/mb_011_specs.png"
+    ],
+    "description": "ATX board for Intel Core Ultra (LGA1851) processors.",
+    "specifications": {
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "formFactor": "ATX",
+      "memoryType": "DDR5",
+      "memorySlots": 4,
+      "maxMemory": 256,
+      "m2Slots": 3,
+      "sataPorts": 4
+    }
+  },
+  {
+    "id": "ram_001",
+    "name": "Kingston ValueRAM 8GB DDR4-3200",
+    "category": "RAM",
+    "brand": "Kingston",
+    "price": 11000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/ram_001.jpg",
+    "images": [
+      "images/ram_001_specs.png"
+    ],
+    "description": "8 GB DDR4 kit (1x8 GB) rated at 3200 MT/s CL22.",
+    "specifications": {
+      "memoryType": "DDR4",
+      "capacity": 8,
+      "modules": 1,
+      "speed": 3200,
+      "casLatency": 22
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/pdd/p78/72818602.jpg)"
+  },
+  {
+    "id": "ram_002",
+    "name": "Kingston FURY Beast 16GB (2x8GB) DDR4-3200",
+    "category": "RAM",
+    "brand": "Kingston",
+    "price": 22000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/ram_002.jpg",
+    "images": [
+      "images/ram_002_specs.png"
+    ],
+    "description": "16 GB DDR4 kit (2x8 GB) rated at 3200 MT/s CL16.",
+    "specifications": {
+      "memoryType": "DDR4",
+      "capacity": 16,
+      "modules": 2,
+      "speed": 3200,
+      "casLatency": 16
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/ha9/h27/64163639001118.jpg)"
+  },
+  {
+    "id": "ram_003",
+    "name": "Corsair Vengeance LPX 32GB (2x16GB) DDR4-3200",
+    "category": "RAM",
+    "brand": "Corsair",
+    "price": 38000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/ram_003.jpg",
+    "images": [
+      "images/ram_003_specs.png"
+    ],
+    "description": "32 GB DDR4 kit (2x16 GB) rated at 3200 MT/s CL16.",
+    "specifications": {
+      "memoryType": "DDR4",
+      "capacity": 32,
+      "modules": 2,
+      "speed": 3200,
+      "casLatency": 16
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h6f/h4c/65083807170590.jpg)"
+  },
+  {
+    "id": "ram_004",
+    "name": "Kingston FURY Beast 16GB (2x8GB) DDR5-5600",
+    "category": "RAM",
+    "brand": "Kingston",
+    "price": 30000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/ram_004.jpg",
+    "images": [
+      "images/ram_004_specs.png"
+    ],
+    "description": "16 GB DDR5 kit (2x8 GB) rated at 5600 MT/s CL40.",
+    "specifications": {
+      "memoryType": "DDR5",
+      "capacity": 16,
+      "modules": 2,
+      "speed": 5600,
+      "casLatency": 40
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/pfd/p2d/169720772.bin)"
+  },
+  {
+    "id": "ram_005",
+    "name": "G.Skill Flare X5 32GB (2x16GB) DDR5-6000",
+    "category": "RAM",
+    "brand": "G.Skill",
+    "price": 50000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/ram_005.jpg",
+    "images": [
+      "images/ram_005_specs.png"
+    ],
+    "description": "32 GB DDR5 kit (2x16 GB) rated at 6000 MT/s CL30.",
+    "specifications": {
+      "memoryType": "DDR5",
+      "capacity": 32,
+      "modules": 2,
+      "speed": 6000,
+      "casLatency": 30
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p75/p3b/13038371.jpg)"
+  },
+  {
+    "id": "ram_006",
+    "name": "Corsair Dominator Platinum RGB 64GB (2x32GB) DDR5-6000",
+    "category": "RAM",
+    "brand": "Corsair",
+    "price": 120000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/ram_006.jpg",
+    "images": [
+      "images/ram_006_specs.png"
+    ],
+    "description": "64 GB DDR5 kit (2x32 GB) rated at 6000 MT/s CL30.",
+    "specifications": {
+      "memoryType": "DDR5",
+      "capacity": 64,
+      "modules": 2,
+      "speed": 6000,
+      "casLatency": 30
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h6f/h78/84702691459102.jpg)"
+  },
+  {
+    "id": "ram_007",
+    "name": "Corsair Vengeance 64GB (4x16GB) DDR5-5600",
+    "category": "RAM",
+    "brand": "Corsair",
+    "price": 105000,
+    "isDemoPrice": true,
+    "imageUrl": "images/ram_007.png",
+    "images": [
+      "images/ram_007_specs.png"
+    ],
+    "description": "64 GB DDR5 kit (4x16 GB) rated at 5600 MT/s CL36.",
+    "specifications": {
+      "memoryType": "DDR5",
+      "capacity": 64,
+      "modules": 4,
+      "speed": 5600,
+      "casLatency": 36
+    }
+  },
+  {
+    "id": "st_001",
+    "name": "Kingston NV3 500GB",
+    "category": "Storage",
+    "brand": "Kingston",
+    "price": 22000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/st_001.jpg",
+    "images": [
+      "images/st_001_specs.png"
+    ],
+    "description": "Budget PCIe 4.0 NVMe SSD.",
+    "specifications": {
+      "type": "SSD",
+      "interface": "M.2 NVMe",
+      "capacity": 500,
+      "formFactor": "M.2 2280",
+      "readSpeed": 5000
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p79/p99/11351141.jpg)"
+  },
+  {
+    "id": "st_002",
+    "name": "Kingston NV3 1TB",
+    "category": "Storage",
+    "brand": "Kingston",
+    "price": 32000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/st_002.jpg",
+    "images": [
+      "images/st_002_specs.png"
+    ],
+    "description": "Budget PCIe 4.0 NVMe SSD with 1 TB capacity.",
+    "specifications": {
+      "type": "SSD",
+      "interface": "M.2 NVMe",
+      "capacity": 1000,
+      "formFactor": "M.2 2280",
+      "readSpeed": 6000
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p94/p3a/11296044.jpg)"
+  },
+  {
+    "id": "st_003",
+    "name": "Samsung 990 EVO Plus 1TB",
+    "category": "Storage",
+    "brand": "Samsung",
+    "price": 48000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/st_003.jpg",
+    "images": [
+      "images/st_003_specs.png"
+    ],
+    "description": "Fast and efficient PCIe 4.0 NVMe SSD.",
+    "specifications": {
+      "type": "SSD",
+      "interface": "M.2 NVMe",
+      "capacity": 1000,
+      "formFactor": "M.2 2280",
+      "readSpeed": 7150
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p77/p9e/197285532.bin)"
+  },
+  {
+    "id": "st_004",
+    "name": "Samsung 990 EVO Plus 2TB",
+    "category": "Storage",
+    "brand": "Samsung",
+    "price": 85000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/st_004.jpg",
+    "images": [
+      "images/st_004_specs.png"
+    ],
+    "description": "Fast 2 TB NVMe SSD for games and video projects.",
+    "specifications": {
+      "type": "SSD",
+      "interface": "M.2 NVMe",
+      "capacity": 2000,
+      "formFactor": "M.2 2280",
+      "readSpeed": 7250
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/pa5/pe7/69280962.bin)"
+  },
+  {
+    "id": "st_005",
+    "name": "Crucial BX500 1TB",
+    "category": "Storage",
+    "brand": "Crucial",
+    "price": 30000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/st_005.jpg",
+    "images": [
+      "images/st_005_specs.png"
+    ],
+    "description": "Budget 2.5-inch SATA SSD - fits any board with SATA ports.",
+    "specifications": {
+      "type": "SSD",
+      "interface": "SATA",
+      "capacity": 1000,
+      "formFactor": "2.5\"",
+      "readSpeed": 540
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hfc/h6d/63910491258910.jpg)"
+  },
+  {
+    "id": "st_006",
+    "name": "Seagate BarraCuda 2TB HDD",
+    "category": "Storage",
+    "brand": "Seagate",
+    "price": 32000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/st_006.jpg",
+    "images": [
+      "images/st_006_specs.png"
+    ],
+    "description": "7200 rpm hard drive for bulk storage (much slower than an SSD).",
+    "specifications": {
+      "type": "HDD",
+      "interface": "SATA",
+      "capacity": 2000,
+      "formFactor": "3.5\"",
+      "readSpeed": 220
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h89/hae/63778638331934.jpg)"
+  },
+  {
+    "id": "psu_001",
+    "name": "Deepcool PF450",
+    "category": "PSU",
+    "brand": "Deepcool",
+    "price": 18000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/psu_001.jpg",
+    "images": [
+      "images/psu_001_specs.png"
+    ],
+    "description": "450 W 80+ Standard ATX power supply.",
+    "specifications": {
+      "wattage": 450,
+      "efficiency": "80+ Standard",
+      "pcie8pin": 2,
+      "has12vhpwr": false,
+      "modular": false,
+      "formFactor": "ATX"
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hb2/h73/86060887703582.jpg)"
+  },
+  {
+    "id": "psu_002",
+    "name": "Cooler Master MWE 550 White V2",
+    "category": "PSU",
+    "brand": "Cooler Master",
+    "price": 22000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/psu_002.jpg",
+    "images": [
+      "images/psu_002_specs.png"
+    ],
+    "description": "550 W 80+ White ATX power supply.",
+    "specifications": {
+      "wattage": 550,
+      "efficiency": "80+ White",
+      "pcie8pin": 2,
+      "has12vhpwr": false,
+      "modular": false,
+      "formFactor": "ATX"
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hf3/hcb/63905448886302.jpg)"
+  },
+  {
+    "id": "psu_003",
+    "name": "Corsair CX650",
+    "category": "PSU",
+    "brand": "Corsair",
+    "price": 32000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/psu_003.jpg",
+    "images": [
+      "images/psu_003_specs.png"
+    ],
+    "description": "650 W 80+ Bronze ATX power supply.",
+    "specifications": {
+      "wattage": 650,
+      "efficiency": "80+ Bronze",
+      "pcie8pin": 2,
+      "has12vhpwr": false,
+      "modular": false,
+      "formFactor": "ATX"
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h39/h96/86475192926238.jpg)"
+  },
+  {
+    "id": "psu_004",
+    "name": "MSI MAG A750GN PCIE5",
+    "category": "PSU",
+    "brand": "MSI",
+    "price": 46000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/psu_004.jpg",
+    "images": [
+      "images/psu_004_specs.png"
+    ],
+    "description": "750 W 80+ Gold ATX power supply with a native 12V-2x6 connector (ATX 3.x).",
+    "specifications": {
+      "wattage": 750,
+      "efficiency": "80+ Gold",
+      "pcie8pin": 2,
+      "has12vhpwr": true,
+      "modular": false,
+      "formFactor": "ATX"
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p3c/p4c/84093277.jpg)"
+  },
+  {
+    "id": "psu_005",
+    "name": "Seasonic FOCUS GX-850 ATX 3.0",
+    "category": "PSU",
+    "brand": "Seasonic",
+    "price": 70000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/psu_005.jpg",
+    "images": [
+      "images/psu_005_specs.png"
+    ],
+    "description": "850 W 80+ Gold ATX power supply with a native 12V-2x6 connector (ATX 3.x).",
+    "specifications": {
+      "wattage": 850,
+      "efficiency": "80+ Gold",
+      "pcie8pin": 4,
+      "has12vhpwr": true,
+      "modular": true,
+      "formFactor": "ATX"
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hf5/h87/85528763334686.jpg)"
+  },
+  {
+    "id": "psu_006",
+    "name": "be quiet! Pure Power 12 1000W",
+    "category": "PSU",
+    "brand": "be quiet!",
+    "price": 80000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/psu_006.jpg",
+    "images": [
+      "images/psu_006_specs.png"
+    ],
+    "description": "1000 W 80+ Gold ATX power supply with a native 12V-2x6 connector (ATX 3.x).",
+    "specifications": {
+      "wattage": 1000,
+      "efficiency": "80+ Gold",
+      "pcie8pin": 4,
+      "has12vhpwr": true,
+      "modular": false,
+      "formFactor": "ATX"
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/pfc/p4c/67365427.jpg)"
+  },
+  {
+    "id": "case_001",
+    "name": "Deepcool CC560 ARGB V2",
+    "category": "Case",
+    "brand": "Deepcool",
+    "price": 28000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/case_001.jpg",
+    "images": [
+      "images/case_001_specs.png"
+    ],
+    "description": "Airflow mid-tower with four pre-installed fans.",
+    "specifications": {
+      "supportedFormFactors": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "maxCoolerHeight": 163,
+      "maxRadiator": 360,
+      "maxGpuLength": 370
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h4b/h4d/86114526658590.jpg)"
+  },
+  {
+    "id": "case_002",
+    "name": "NZXT H5 Flow (2024) White",
+    "category": "Case",
+    "brand": "NZXT",
+    "price": 45000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/case_002.jpg",
+    "images": [
+      "images/case_002_specs.png"
+    ],
+    "description": "Clean mid-tower with a mesh front panel.",
+    "specifications": {
+      "supportedFormFactors": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "maxCoolerHeight": 165,
+      "maxRadiator": 360,
+      "maxGpuLength": 365
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p2c/pc2/44446832.png)"
+  },
+  {
+    "id": "case_003",
+    "name": "Lian Li O11 Dynamic EVO RGB",
+    "category": "Case",
+    "brand": "Lian Li",
+    "price": 75000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/case_003.jpg",
+    "images": [
+      "images/case_003_specs.png"
+    ],
+    "description": "Dual-chamber showcase case with excellent radiator support.",
+    "specifications": {
+      "supportedFormFactors": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "maxCoolerHeight": 167,
+      "maxRadiator": 360,
+      "maxGpuLength": 426
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h0f/h8c/86634787012638.jpg)"
+  },
+  {
+    "id": "case_004",
+    "name": "Cooler Master MasterBox Lite 5 ARGB",
+    "category": "Case",
+    "brand": "Cooler Master",
+    "price": 25000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/case_004.jpg",
+    "images": [
+      "images/case_004_specs.png"
+    ],
+    "description": "Budget ATX mid-tower with a tempered glass side panel and ARGB fans.",
+    "specifications": {
+      "supportedFormFactors": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "maxCoolerHeight": 160,
+      "maxRadiator": 240,
+      "maxGpuLength": 380
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h35/hd4/64419370696734.jpg)"
+  },
+  {
+    "id": "case_005",
+    "name": "Cooler Master MasterBox NR200P",
+    "category": "Case",
+    "brand": "Cooler Master",
+    "price": 45000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/case_005.jpg",
+    "images": [
+      "images/case_005_specs.png"
+    ],
+    "description": "Small form factor Mini-ITX case.",
+    "specifications": {
+      "supportedFormFactors": [
+        "Mini-ITX"
+      ],
+      "maxCoolerHeight": 155,
+      "maxRadiator": 280,
+      "maxGpuLength": 330
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h85/h6f/64704958955550.jpg)"
+  },
+  {
+    "id": "case_006",
+    "name": "AeroCool Cylon Mini (demo: incomplete specs)",
+    "category": "Case",
+    "brand": "AeroCool",
+    "price": 18000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/case_006.jpg",
+    "images": [
+      "images/case_006_specs.png"
+    ],
+    "description": "Demonstration record with INCOMPLETE specifications: GPU clearance is intentionally missing to show how PCBuilder reports unknown data instead of claiming compatibility.",
+    "specifications": {
+      "supportedFormFactors": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "maxCoolerHeight": 156,
+      "maxRadiator": 240
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h9f/h08/63775371886622.jpg)"
+  },
+  {
+    "id": "cool_001",
+    "name": "Deepcool AK400 Digital SE",
+    "category": "Cooler",
+    "brand": "Deepcool",
+    "price": 20000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cool_001.jpg",
+    "images": [
+      "images/cool_001_specs.png"
+    ],
+    "description": "Single-tower air cooler with a 120 mm fan and temperature display.",
+    "specifications": {
+      "type": "Air",
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "tdpRating": 220,
+      "height": 155
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p3f/p61/71873219.jpg)"
+  },
+  {
+    "id": "cool_002",
+    "name": "Thermalright Peerless Assassin 120 SE",
+    "category": "Cooler",
+    "brand": "Thermalright",
+    "price": 18000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cool_002.jpg",
+    "images": [
+      "images/cool_002_specs.png"
+    ],
+    "description": "Dual-tower air cooler with excellent price/performance.",
+    "specifications": {
+      "type": "Air",
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "tdpRating": 245,
+      "height": 155
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/hc3/he5/83352774836254.jpg)"
+  },
+  {
+    "id": "cool_003",
+    "name": "Noctua NH-D15 chromax.black",
+    "category": "Cooler",
+    "brand": "Noctua",
+    "price": 65000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cool_003.jpg",
+    "images": [
+      "images/cool_003_specs.png"
+    ],
+    "description": "Premium dual-tower air cooler in all-black finish.",
+    "specifications": {
+      "type": "Air",
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "tdpRating": 250,
+      "height": 165
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h5b/h37/80939212570654.jpg)"
+  },
+  {
+    "id": "cool_004",
+    "name": "Arctic Liquid Freezer III Pro 360 A-RGB",
+    "category": "Cooler",
+    "brand": "Arctic",
+    "price": 60000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cool_004.jpg",
+    "images": [
+      "images/cool_004_specs.png"
+    ],
+    "description": "360 mm all-in-one liquid cooler for high-power processors.",
+    "specifications": {
+      "type": "Liquid",
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "tdpRating": 300,
+      "radiatorSize": 360
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/p22/p4d/49377520.jpg)"
+  },
+  {
+    "id": "cool_005",
+    "name": "ID-COOLING SE-224-XTS ARGB",
+    "category": "Cooler",
+    "brand": "ID-COOLING",
+    "price": 10000,
+    "isDemoPrice": true,
+    "imageUrl": "images/photos/cool_005.jpg",
+    "images": [
+      "images/cool_005_specs.png"
+    ],
+    "description": "Budget single-tower cooler with an ARGB fan.",
+    "specifications": {
+      "type": "Air",
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1200"
+      ],
+      "tdpRating": 220,
+      "height": 154
+    },
+    "imageCredit": "Photo: kaspi.kz product listing (https://resources.cdn-kaspi.kz/img/m/p/h59/hf7/67346956779550.jpg)"
+  },
+  {
+    "id": "cool_006",
+    "name": "Noctua NH-L9i-17xx",
+    "category": "Cooler",
+    "brand": "Noctua",
+    "price": 25000,
+    "isDemoPrice": true,
+    "imageUrl": "images/cool_006.png",
+    "images": [
+      "images/cool_006_specs.png"
+    ],
+    "description": "Low-profile cooler for LGA1700 only - suitable for small cases and 65 W CPUs.",
+    "specifications": {
+      "type": "Air",
+      "supportedSockets": [
+        "LGA1700"
+      ],
+      "tdpRating": 65,
+      "height": 37
+    }
+  }
+]
