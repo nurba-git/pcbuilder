@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="PCBuilder (emulator)" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <!-- 10.0.2.2 is the computer as seen from the Android emulator.
+         Start the catalog server first: tool/catalog_server.ps1 -->
+    <option name="additionalArgs" value="--dart-define=API_URL=http://10.0.2.2:8099/products.json" />
+    <option name="filePath" value="$PROJECT_DIR$/lib/main.dart" />
+    <method v="2" />
+  </configuration>
+</component>

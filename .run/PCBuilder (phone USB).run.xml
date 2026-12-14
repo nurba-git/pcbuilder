@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="PCBuilder (phone USB)" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <!-- The phone reaches the computer through "adb reverse tcp:8099 tcp:8099".
+         Start the catalog server first: tool/catalog_server.ps1 (it also runs adb reverse) -->
+    <option name="additionalArgs" value="--dart-define=API_URL=http://localhost:8099/products.json" />
+    <option name="filePath" value="$PROJECT_DIR$/lib/main.dart" />
+    <method v="2" />
+  </configuration>
+</component>
