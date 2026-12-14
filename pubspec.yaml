@@ -1,0 +1,68 @@
+name: pcbuilder
+description: "PCBuilder — Smart PC Building Assistant. Choose components, check compatibility and build within budget."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  # State management (ChangeNotifier + context.watch / context.read)
+  provider: ^6.1.5+1
+  # Declarative routing, bottom-navigation shell and deep links
+  go_router: ^18.1.5
+  # REST API requests
+  http: ^1.6.0
+  # Local persistence (theme, build, favorites, saved builds, cache)
+  shared_preferences: ^2.5.6
+  # Encrypted storage (Keystore / Keychain) for the private PIN
+  flutter_secure_storage: ^11.2.0
+  # Keeps the native splash visible until the app is ready
+  flutter_native_splash: ^2.4.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+# ---------------------------------------------------------------- App icon
+# Generate with: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  remove_alpha_ios: true
+  background_color_ios: "#6366F1"
+  adaptive_icon_background: "#4F46E5"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    background_color: "#0B0F19"
+    theme_color: "#6366F1"
+  windows:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    icon_size: 256
+
+# ------------------------------------------------------------ Splash screen
+# Generate with: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#0B0F19"
+  image: assets/icon/splash_logo.png
+  android_12:
+    color: "#0B0F19"
+    image: assets/icon/splash_logo.png
+    icon_background_color: "#0B0F19"
+  web: true
+  fullscreen: false

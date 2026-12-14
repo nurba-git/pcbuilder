@@ -1,0 +1,20 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+
+linter:
+  rules:
+    # Constructors map named parameters to private fields explicitly
+    # (e.g. `storage: storage` -> `_storage`), which is easier to explain
+    # than Dart's newer private named parameters.
+    prefer_initializing_formals: false
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_final_locals: true
+    avoid_print: true
