@@ -10,6 +10,7 @@ import '../routes/app_router.dart';
 import '../themes/app_theme.dart';
 import '../utils/constants.dart';
 import '../utils/formatters.dart';
+import '../widgets/text_controller_scope.dart';
 import '../widgets/ui.dart';
 
 /// Screen 8 — Settings: appearance, data, privacy, about.
@@ -151,32 +152,32 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Future<void> _setPin(BuildContext context) async {
-    final controller = TextEditingController();
     final pin = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Create a 4-digit PIN'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          obscureText: true,
-          maxLength: 4,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          decoration: const InputDecoration(hintText: '••••'),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-          FilledButton(
-            onPressed: () {
-              if (SecurityProvider.isValidPin(controller.text)) Navigator.pop(context, controller.text);
-            },
-            child: const Text('Save'),
+      builder: (_) => TextControllerScope(
+        builder: (context, controller) => AlertDialog(
+          title: const Text('Create a 4-digit PIN'),
+          content: TextField(
+            controller: controller,
+            autofocus: true,
+            obscureText: true,
+            maxLength: 4,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            decoration: const InputDecoration(hintText: '••••'),
           ),
-        ],
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            FilledButton(
+              onPressed: () {
+                if (SecurityProvider.isValidPin(controller.text)) Navigator.pop(context, controller.text);
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        ),
       ),
     );
-    controller.dispose();
     if (pin == null || !context.mounted) return;
     await context.read<SecurityProvider>().setPin(pin);
     if (context.mounted) {

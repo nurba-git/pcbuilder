@@ -17,6 +17,7 @@ import '../widgets/build_summary.dart';
 import '../widgets/compatibility_badge.dart';
 import '../widgets/component_card.dart';
 import '../widgets/error_widget.dart';
+import '../widgets/text_controller_scope.dart';
 import '../widgets/ui.dart';
 
 /// Screen 4 — My Build: the configuration workspace. Every add / replace /
@@ -290,80 +291,83 @@ class _AllChecks extends StatelessWidget {
 
 /// Text input dialog shared by save / rename actions.
 Future<String?> showNameDialog(BuildContext context, {required String title, String initial = ''}) {
-  final controller = TextEditingController(text: initial);
   return showDialog<String>(
     context: context,
-    builder: (context) {
-      void submit() {
-        final value = controller.text.trim();
-        if (value.isNotEmpty) Navigator.pop(context, value);
-      }
+    builder: (_) => TextControllerScope(
+      initialText: initial,
+      builder: (context, controller) {
+        void submit() {
+          final value = controller.text.trim();
+          if (value.isNotEmpty) Navigator.pop(context, value);
+        }
 
-      return AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLength: 40,
-          decoration: const InputDecoration(hintText: 'Build name'),
-          onSubmitted: (_) => submit(),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-          FilledButton(onPressed: submit, child: const Text('Save')),
-        ],
-      );
-    },
-  ).whenComplete(controller.dispose);
+        return AlertDialog(
+          title: Text(title),
+          content: TextField(
+            controller: controller,
+            autofocus: true,
+            maxLength: 40,
+            decoration: const InputDecoration(hintText: 'Build name'),
+            onSubmitted: (_) => submit(),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            FilledButton(onPressed: submit, child: const Text('Save')),
+          ],
+        );
+      },
+    ),
+  );
 }
 
 /// Budget dialog with presets; persists through BuildProvider.
 Future<void> showBudgetDialog(BuildContext context) async {
   final provider = context.read<BuildProvider>();
-  final controller = TextEditingController(text: provider.budget?.round().toString() ?? '');
   final result = await showDialog<double?>(
     context: context,
-    builder: (context) => AlertDialog(
-      title: const Text('Budget'),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextField(
-              controller: controller,
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              decoration: const InputDecoration(suffixText: '₸', hintText: 'e.g. 500000'),
-            ),
-            const SizedBox(height: Insets.md),
-            Wrap(
-              spacing: Insets.sm,
-              runSpacing: Insets.sm,
-              children: [
-                for (final preset in kBudgetPresets)
-                  ActionChip(
-                    label: Text(Formatters.kzt(preset)),
-                    onPressed: () => controller.text = preset.round().toString(),
-                  ),
-              ],
-            ),
-          ],
+    builder: (_) => TextControllerScope(
+      initialText: provider.budget?.round().toString() ?? '',
+      builder: (context, controller) => AlertDialog(
+        title: const Text('Budget'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: controller,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                decoration: const InputDecoration(suffixText: '₸', hintText: 'e.g. 500000'),
+              ),
+              const SizedBox(height: Insets.md),
+              Wrap(
+                spacing: Insets.sm,
+                runSpacing: Insets.sm,
+                children: [
+                  for (final preset in kBudgetPresets)
+                    ActionChip(
+                      label: Text(Formatters.kzt(preset)),
+                      onPressed: () => controller.text = preset.round().toString(),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, -1.0), child: const Text('Remove')),
+          FilledButton(
+            onPressed: () {
+              final value = double.tryParse(controller.text);
+              Navigator.pop(context, value != null && value > 0 ? value : null);
+            },
+            child: const Text('Apply'),
+          ),
+        ],
       ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context, -1.0), child: const Text('Remove')),
-        FilledButton(
-          onPressed: () {
-            final value = double.tryParse(controller.text);
-            Navigator.pop(context, value != null && value > 0 ? value : null);
-          },
-          child: const Text('Apply'),
-        ),
-      ],
     ),
   );
-  controller.dispose();
   if (result == null) return;
   provider.setBudget(result < 0 ? null : result);
 }
