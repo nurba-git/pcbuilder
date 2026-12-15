@@ -368,7 +368,7 @@ class _Featured extends StatelessWidget {
     switch (provider.state) {
       case LoadState.initial:
       case LoadState.loading:
-        return row((_) => const ProductCardSkeleton(), 3);
+        return const SizedBox(height: ProductCard.height, child: LoadingWidget());
       case LoadState.error:
         return InlineNotice(
           icon: Icons.wifi_off_rounded,

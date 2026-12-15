@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -104,5 +105,25 @@ void main() {
 
     // Badge on the My Build tab shows "1".
     expect(find.descendant(of: find.byType(Badge), matching: find.text('1')), findsWidgets);
+  });
+
+  testWidgets('catalog shows a spinner while loading, then the products', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await StorageService.create();
+    final response = Completer<http.Response>();
+    final api = ApiService(
+      baseUrl: 'https://example.test/api/products.json',
+      client: MockClient((_) => response.future),
+    );
+    await tester.pumpWidget(PcBuilderApp(storage: storage, api: api, initialTheme: ThemeMode.light));
+    await tester.pump();
+    await tester.tap(find.text('Catalog').last);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(CircularProgressIndicator), findsWidgets);
+
+    response.complete(http.Response.bytes(catalogJson, 200));
+    await tester.pumpAndSettle();
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byTooltip('Add to Build'), findsWidgets);
   });
 }

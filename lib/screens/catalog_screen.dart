@@ -170,7 +170,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
     switch (provider.state) {
       case LoadState.initial:
       case LoadState.loading:
-        return const ProductGridSkeleton();
+        return const LoadingWidget();
       case LoadState.error:
         return AppErrorWidget(message: provider.errorMessage ?? 'Unknown error', onRetry: provider.loadProducts);
       case LoadState.success:
