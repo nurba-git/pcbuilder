@@ -41,7 +41,7 @@ class ApiConfig {
   /// GitHub repository, served by GitHub's CDN. It can be overridden without
   /// changing code:
   ///   flutter run --dart-define=API_URL=https://example.com/products.json
-  static const String githubUser = 'YOUR_GITHUB_USERNAME';
+  static const String githubUser = 'nurba-git';
   static const String githubRepo = 'pcbuilder';
 
   static const String productsUrl = String.fromEnvironment(
