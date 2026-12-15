@@ -29,7 +29,7 @@
 > **shared_preferences** saves my build, favorites, saved builds, theme and a copy of the
 > catalog, so the app works offline and survives a restart.
 > The code is split into models, providers, services, screens and widgets; business logic
-> lives in services and is covered by 63 automated tests.
+> lives in services and is covered by 86 automated tests.
 >
 > **(2:30 – Bonus)** I also implemented a PIN stored in secure storage, deep links like
 > `narxoz://store/product/cpu_001`, search debounce, and a custom icon and splash screen.
@@ -38,18 +38,18 @@
 
 ## 2. Live demo script (2–3 min)
 
-1. **Cold start** → splash → Home (dark theme). Point at counters & categories.
+1. **Cold start** → splash → Home. Point at the current build, quick actions and categories.
 2. **Pull-to-Refresh** on Home (REST API reload).
 3. Catalog → type `AM5` (debounce) → open **Ryzen 5 7600** (Hero animation, swipe carousel).
-4. *Add to Build*. Go back, filter **Motherboard**, add **ASUS PRIME B550M-A (AM4)**
-   → SnackBar shows *CPU socket mismatch*; My Build badge = 2.
-5. My Build → red card: *"An AM5 processor cannot be installed in an AM4 motherboard"* + solution.
+4. *Add to Build*. Go back, filter **Motherboard**, the **ASUS PRIME B550M-A (AM4)** card already shows
+   *CPU socket mismatch*. Add it → My Build badge = 2.
+5. My Build → tap the red line under the motherboard: *"An AM5 processor cannot be installed in an AM4 motherboard"* + solution.
    Replace motherboard with **MSI B650** → turns yellow/green immediately.
-6. Smart Builder → Gaming → 500 000 ₸ → No preference → *Generate* → show "Why these parts?" → *Save*.
-7. Saved Builds → duplicate → **Compare**.
-8. Settings → switch to **Light mode**. Add a favorite.
+6. Smart Builder → Gaming → 500 000 ₸ → leave *Any* → *Generate build* → show "Why these parts" → *Save*.
+7. Saved tab → ⋮ → *Duplicate* → **Compare**.
+8. Home → gear icon → theme **Light / Dark**. Add a favorite (heart on any card).
 9. **Kill the app** (swipe away) → reopen → theme, build, favorites and saved builds are still there.
-10. Turn on **airplane mode** → Pull-to-Refresh → orange *Offline: showing cached catalog* banner.
+10. Turn on **airplane mode** → Pull-to-Refresh → *Offline · cached catalog* line.
 11. Deep link from terminal: `adb shell am start -a android.intent.action.VIEW -d "narxoz://store/product/gpu_004"`.
 
 ## 3. Likely questions — short answers (with the file to point at)
@@ -107,7 +107,7 @@ FPS or bottleneck percentages because I don't have reliable data for that.
 `SliverGridDelegateWithMaxCrossAxisExtent` (column count adapts), fixed card height with
 `maxLines` + ellipsis, `Expanded`/`Flexible`, `FittedBox(scaleDown)` for prices, and a
 `LayoutBuilder` that switches to a NavigationRail / two-column My Build on tablets.
-A widget test pumps the app at 360×640 and 820×1180 and fails on any overflow.
+A widget test pumps the app at 320×568 (with 130% text), 390×844 and 820×1180 and fails on any overflow.
 
 **What is in secure storage and why?**
 Only the optional 4-digit PIN (`StorageService.savePin`). It is encrypted by Android Keystore /
@@ -142,7 +142,7 @@ via `extra`, so the same product on two screens never shares a tag.
 | Builder scoring | `lib/services/smart_builder_service.dart` : `scoreBuild`, `_search` |
 | Real-time badge | `lib/widgets/main_shell.dart` : `context.watch` |
 | Debounce | `lib/screens/catalog_screen.dart` : `_onSearchChanged` |
-| Hero + PageView | `lib/screens/product_details_screen.dart` : `_ImageCarousel` |
+| Hero + PageView | `lib/screens/product_details_screen.dart` : `_Gallery` |
 | PIN | `lib/providers/security_provider.dart` |
 
 ## 5. Redesign and new features — likely questions

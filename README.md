@@ -46,7 +46,7 @@ lib/
 ├── providers/                # ChangeNotifiers: product, build, saved builds, favorites, theme, security
 ├── services/                 # api, storage, compatibility, smart builder, upgrade advisor (pure Dart logic)
 ├── screens/                  # one file per screen (UI only)
-├── widgets/                  # reusable UI: ui.dart kit, product card/row, component slot, status, skeletons
+├── widgets/                  # reusable UI: ui.dart kit, product card/row, component slot, status, loading/error states
 ├── routes/app_router.dart    # GoRouter: bottom-nav shell + deep links
 ├── themes/app_theme.dart     # design system: palette, AppTokens (ThemeExtension), spacing, radii, type
 ├── data/game_catalog.dart    # official game requirements (Steam store pages)
@@ -71,7 +71,7 @@ Business logic (compatibility, scoring) lives in services and has **no Flutter U
 * **Type:** platform sans-serif (Roboto / SF) — screen title 26, section 17–20, product 15,
   body 14–16, supporting 12–13; prices and specs use **tabular figures**.
 * **Components** (`lib/widgets/`): `Panel`, `SectionHeader`, `KeyValueRow`, `StatusLabel`, `Metric`,
-  `ThinBar`, `StickyActionBar`, `SkeletonBox`, `ProductCard` / `ProductListTile`, `ComponentCard`.
+  `ThinBar`, `StickyActionBar`, `LoadingWidget`, `ProductCard` / `ProductListTile`, `ComponentCard`.
 * **Navigation:** bottom bar with Home · Catalog · My Build · Saved (rail on tablets);
   Favorites and Settings are secondary screens from the top bars.
 
@@ -87,8 +87,8 @@ Business logic (compatibility, scoring) lives in services and has **no Flutter U
 | `SecurityProvider` | optional PIN lock for Saved Builds | secure storage |
 
 Real-time sync examples: tapping *Add to Build* on any card updates the **My Build badge** in the
-navigation bar, the Home counters and the totals immediately; toggling a heart updates the
-**Favorites badge** everywhere; the theme switch rebuilds the whole app.
+navigation bar, the current build on Home and the totals immediately; toggling a heart updates
+the **Favorites badge** on Home; the theme switch rebuilds the whole app.
 `context.watch` is used inside `build()`, `context.read` inside callbacks.
 
 ## REST API
@@ -96,7 +96,7 @@ navigation bar, the Home counters and the totals immediately; toggling a heart u
 The app downloads the catalog from a cloud-hosted JSON endpoint.
 
 * **Default:** `api/products.json` of this public GitHub repo via
-  `https://raw.githubusercontent.com/<user>/pcbuilder/main/api/products.json`
+  `https://raw.githubusercontent.com/nurba-git/pcbuilder/main/api/products.json`
   (set `ApiConfig.githubUser` in `lib/utils/constants.dart`).
 * **Override without code changes:**
   `flutter run --dart-define=API_URL=https://your-host/products.json`
@@ -114,8 +114,8 @@ The app downloads the catalog from a cloud-hosted JSON endpoint.
   "brand": "AMD",
   "price": 95000,
   "isDemoPrice": true,
-  "imageUrl": "https://placehold.co/800x600/...png?text=AMD+Ryzen+5+7600",
-  "images": ["...", "..."],
+  "imageUrl": "images/photos/cpu_001.jpg",
+  "images": ["images/cpu_001_specs.png"],
   "description": "6-core Zen 4 desktop processor ...",
   "specifications": {
     "socket": "AM5", "cores": 6, "threads": 12, "tdp": 65, "maxPower": 88,
@@ -193,7 +193,7 @@ If nothing fits, the user sees the price of the cheapest compatible configuratio
 
 ## Bonus features
 
-* **Secure storage (+3):** Settings → *Private profile PIN*. The 4-digit PIN is stored only in
+* **Secure storage (+3):** Settings → *PIN for saved builds*. The 4-digit PIN is stored only in
   `flutter_secure_storage` (Android Keystore / iOS Keychain) and locks Saved Builds for the session.
 * **Deep linking (+3):** `narxoz://store/product/cpu_001` opens the component details.
   Unknown IDs show "Component not found" (no crash). Configured in `AndroidManifest.xml`
@@ -215,18 +215,18 @@ If nothing fits, the user sees the price of the cheapest compatible configuratio
    * **PCBuilder (phone USB)** — a phone with USB debugging (the script sets up `adb reverse`).
 4. Press **Run ▶** (or Debug). Hot reload: `Ctrl+S`.
 
-Without the local server, set `ApiConfig.githubUser` and push the repo; then the default
-configuration loads the catalog from GitHub and no server is needed.
+The local server is optional: the default configuration (`main.dart`) loads the catalog from
+GitHub, so `flutter run` works without it.
 
 ## Installation
 
 ```bash
-git clone https://github.com/<user>/pcbuilder.git
+git clone https://github.com/nurba-git/pcbuilder.git
 cd pcbuilder
 flutter pub get
 flutter run                      # Android emulator / device or iOS simulator
 flutter analyze                  # → No issues found
-flutter test                     # → 81 tests pass
+flutter test                     # → 86 tests pass
 ```
 
 Regenerate data/assets (optional): `python tool/build_catalog.py`,
@@ -245,7 +245,8 @@ Regenerate data/assets (optional): `python tool/build_catalog.py`,
 | CPU–board, DDR4/DDR5, PSU capacity, missing specs, cooler, GPU length | `test/compatibility_service_test.dart` |
 | Smart Builder within budget for every purpose, brand filters, budget too small, upgrade advice | `test/smart_builder_service_test.dart` |
 | Kill & restart: build, favorites, saved builds, theme preserved | `test/api_and_storage_test.dart` |
-| Deep link, theme persistence, empty search | manual (see `docs/DEFENSE.md` demo script) |
+| Save / rename, budget and PIN dialogs close without errors | `test/dialogs_test.dart` |
+| Deep link, empty search | manual (see `docs/DEFENSE.md` demo script) |
 
 ## Known limitations
 
