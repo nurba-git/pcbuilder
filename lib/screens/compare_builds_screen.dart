@@ -9,7 +9,6 @@ import '../providers/build_provider.dart';
 import '../providers/saved_builds_provider.dart';
 import '../providers/security_provider.dart';
 import '../routes/app_router.dart';
-import '../services/build_analysis_service.dart';
 import '../services/compatibility_service.dart';
 import '../themes/app_theme.dart';
 import '../utils/formatters.dart';
@@ -100,7 +99,7 @@ class _CompareBuildsScreenState extends State<CompareBuildsScreen> {
           ..._rows(context, a, b),
           const SizedBox(height: Insets.lg),
           Text(
-            'Tiers and the upgrade score are PCBuilder\'s rule-based estimates, not benchmarks. '
+            'CPU and GPU are compared by PCBuilder\'s relative tiers, not benchmarks. '
             'Highlighted values are the better side.',
             style: context.text.bodySmall,
           ),
@@ -111,7 +110,6 @@ class _CompareBuildsScreenState extends State<CompareBuildsScreen> {
 
   List<Widget> _rows(BuildContext context, PcBuild a, PcBuild b) {
     const service = CompatibilityService();
-    const analysis = BuildAnalysisService();
     final ra = service.check(a);
     final rb = service.check(b);
     final pa = service.estimatePower(a).totalWatts;
@@ -120,8 +118,6 @@ class _CompareBuildsScreenState extends State<CompareBuildsScreen> {
     int storage(PcBuild x) => x[ComponentCategory.storage]?.specInt('capacity') ?? 0;
     String part(PcBuild x, ComponentCategory c) => x[c]?.name ?? '—';
     int tier(PcBuild x, ComponentCategory c) => x[c]?.tier ?? 0;
-    final ua = analysis.score(a)?.upgrade;
-    final ub = analysis.score(b)?.upgrade;
 
     // (label, left, right, better: -1 left, 1 right, 0 none)
     final rows = <(String, String, String, int)>[
@@ -152,7 +148,6 @@ class _CompareBuildsScreenState extends State<CompareBuildsScreen> {
         CompatibilityResult.overall(rb).label,
         _cmp(-CompatibilityResult.overall(ra).severity, -CompatibilityResult.overall(rb).severity),
       ),
-      ('Upgrade potential', ua == null ? '—' : '$ua / 100', ub == null ? '—' : '$ub / 100', _cmp(ua ?? 0, ub ?? 0)),
       for (final c in [
         ComponentCategory.motherboard,
         ComponentCategory.psu,

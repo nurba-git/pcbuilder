@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:pcbuilder/app.dart';
+import 'package:pcbuilder/models/user_account.dart';
+import 'package:pcbuilder/providers/auth_provider.dart';
 import 'package:pcbuilder/providers/build_provider.dart';
 import 'package:pcbuilder/providers/product_provider.dart';
 import 'package:pcbuilder/routes/app_router.dart';
@@ -20,6 +22,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// screens (with large text). Any RenderFlex overflow or exception fails.
 void main() {
   final catalogJson = File('api/products.json').readAsBytesSync();
+  final account = UserAccount.create(name: 'Student', email: 'student@mail.kz', password: 'secret1');
+
+  /// These tests start with a logged-in user; see auth_test.dart for registration.
+  AuthProvider loggedIn(StorageService storage) => AuthProvider(storage: storage, account: account, loggedIn: true);
 
   Future<void> pumpApp(WidgetTester tester, Size size, {double textScale = 1, ThemeMode theme = ThemeMode.dark}) async {
     tester.view.physicalSize = size;
@@ -34,7 +40,7 @@ void main() {
       baseUrl: 'https://example.test/api/products.json',
       client: MockClient((_) async => http.Response.bytes(catalogJson, 200)),
     );
-    await tester.pumpWidget(PcBuilderApp(storage: storage, api: api, initialTheme: theme));
+    await tester.pumpWidget(PcBuilderApp(storage: storage, auth: loggedIn(storage), api: api, initialTheme: theme));
     await tester.pumpAndSettle();
   }
 
@@ -76,8 +82,6 @@ void main() {
         AppRoutes.product('gpu_005'),
         AppRoutes.smartBuilder,
         AppRoutes.gameBuilder,
-        AppRoutes.upgradeAdvisor,
-        AppRoutes.analysis,
         AppRoutes.optimize,
         AppRoutes.compare,
         AppRoutes.favorites,
@@ -115,7 +119,9 @@ void main() {
       baseUrl: 'https://example.test/api/products.json',
       client: MockClient((_) => response.future),
     );
-    await tester.pumpWidget(PcBuilderApp(storage: storage, api: api, initialTheme: ThemeMode.light));
+    await tester.pumpWidget(
+      PcBuilderApp(storage: storage, auth: loggedIn(storage), api: api, initialTheme: ThemeMode.light),
+    );
     await tester.pump();
     await tester.tap(find.text('Catalog').last);
     await tester.pump(const Duration(milliseconds: 300));

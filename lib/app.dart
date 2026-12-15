@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import 'providers/auth_provider.dart';
 import 'providers/build_provider.dart';
 import 'providers/favorites_provider.dart';
 import 'providers/product_provider.dart';
@@ -16,9 +17,18 @@ import 'utils/constants.dart';
 
 /// Root widget: registers all providers and the router.
 class PcBuilderApp extends StatefulWidget {
-  const PcBuilderApp({super.key, required this.storage, required this.api, required this.initialTheme});
+  const PcBuilderApp({
+    super.key,
+    required this.storage,
+    required this.auth,
+    required this.api,
+    required this.initialTheme,
+  });
 
   final StorageService storage;
+
+  /// Loaded in main(), before the first frame.
+  final AuthProvider auth;
   final ApiService api;
   final ThemeMode initialTheme;
 
@@ -28,7 +38,7 @@ class PcBuilderApp extends StatefulWidget {
 
 class _PcBuilderAppState extends State<PcBuilderApp> {
   // Created once so hot reload / rebuilds keep the navigation stack.
-  late final GoRouter _router = createRouter();
+  late final GoRouter _router = createRouter(widget.auth);
 
   // Providers are created once here (not in build) so the catalog listener
   // below can connect them.
@@ -73,6 +83,7 @@ class _PcBuilderAppState extends State<PcBuilderApp> {
       p.dispose();
     }
     _router.dispose();
+    widget.auth.dispose();
     widget.api.dispose();
     super.dispose();
   }
@@ -81,6 +92,7 @@ class _PcBuilderAppState extends State<PcBuilderApp> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider.value(value: widget.auth),
         ChangeNotifierProvider.value(value: _theme),
         ChangeNotifierProvider.value(value: _products),
         ChangeNotifierProvider.value(value: _build),

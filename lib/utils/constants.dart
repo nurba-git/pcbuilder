@@ -68,6 +68,8 @@ class StorageKeys {
   static const String cachedCatalog = 'cached_catalog';
   static const String cachedCatalogTime = 'cached_catalog_time';
   static const String profilePin = 'profile_pin'; // secure storage only
+  static const String account = 'account'; // secure storage only
+  static const String loggedIn = 'logged_in';
 }
 
 class AppInfo {

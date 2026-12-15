@@ -6,13 +6,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/pc_build.dart';
 import '../models/product.dart';
+import '../models/user_account.dart';
 import '../utils/constants.dart';
 
 /// Single place for all local persistence.
 ///
 /// * shared_preferences + jsonEncode/jsonDecode for regular app data.
 /// * flutter_secure_storage (Android Keystore / iOS Keychain) for the
-///   private profile PIN.
+///   account and the private profile PIN.
 class StorageService {
   StorageService(this._prefs, {FlutterSecureStorage? secureStorage})
     : _secure = secureStorage ?? const FlutterSecureStorage();
@@ -88,6 +89,23 @@ class StorageService {
     await _prefs.remove(StorageKeys.cachedCatalog);
     await _prefs.remove(StorageKeys.cachedCatalogTime);
   }
+
+  // -------------------------------------------- Account (secure storage)
+  Future<UserAccount?> loadAccount() async {
+    try {
+      final raw = await _secure.read(key: StorageKeys.account);
+      return raw == null ? null : UserAccount.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return null; // Unreadable data: ask the user to register again.
+    }
+  }
+
+  Future<void> saveAccount(UserAccount account) =>
+      _secure.write(key: StorageKeys.account, value: jsonEncode(account.toJson()));
+
+  bool loadLoggedIn() => _prefs.getBool(StorageKeys.loggedIn) ?? false;
+
+  Future<void> saveLoggedIn(bool value) => _prefs.setBool(StorageKeys.loggedIn, value);
 
   // ------------------------------------------------ Secure storage (PIN)
   Future<bool> hasPin() async {

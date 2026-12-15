@@ -4,7 +4,6 @@ import 'package:pcbuilder/models/compatibility_result.dart';
 import 'package:pcbuilder/models/product.dart';
 import 'package:pcbuilder/models/user_preferences.dart';
 import 'package:pcbuilder/services/budget_optimizer_service.dart';
-import 'package:pcbuilder/services/build_analysis_service.dart';
 import 'package:pcbuilder/services/compatibility_service.dart';
 import 'package:pcbuilder/services/game_builder_service.dart';
 import 'package:pcbuilder/services/smart_builder_service.dart';
@@ -49,35 +48,6 @@ void main() {
     test('performance plan keeps the CPU when other savings are enough', () {
       final plan = optimizer.optimize(build: build, catalog: catalog, budget: 820000, mode: OptimizeMode.performance);
       expect(plan.optimized[ComponentCategory.cpu]!.id, 'cpu_003');
-    });
-  });
-
-  group('BuildAnalysisService', () {
-    const analysis = BuildAnalysisService();
-
-    test('scores are within 0–100 and gaming favours the GPU', () {
-      final strongGpu = analysis.score(buildOf(['cpu_007', 'mb_009', 'ram_002', 'gpu_006']))!;
-      final weakGpu = analysis.score(buildOf(['cpu_007', 'mb_009', 'ram_002', 'gpu_001']))!;
-      for (final v in [strongGpu.overall, strongGpu.gaming, strongGpu.productivity, strongGpu.upgrade]) {
-        expect(v, inInclusiveRange(0, 100));
-      }
-      expect(strongGpu.gaming, greaterThan(weakGpu.gaming));
-    });
-
-    test('AM5 platform has more upgrade potential than AM4', () {
-      final am5 = analysis.score(buildOf(['cpu_001', 'mb_002']))!;
-      final am4 = analysis.score(buildOf(['cpu_002', 'mb_001']))!;
-      expect(am5.upgrade, greaterThan(am4.upgrade));
-    });
-
-    test('no score without a CPU', () => expect(analysis.score(buildOf(['gpu_002'])), isNull));
-
-    test('electricity cost: 500 W peak, 4 h/day, 25 ₸/kWh', () {
-      final cost = analysis.powerCost(peakWatts: 500, hoursPerDay: 4, tariffPerKwh: 25);
-      // 500 × 0.6 = 300 W × 4 h × 30 days = 36 kWh → 900 ₸
-      expect(cost.averageWatts, 300);
-      expect(cost.monthlyKwh, closeTo(36, 0.001));
-      expect(cost.monthlyCost, closeTo(900, 0.01));
     });
   });
 

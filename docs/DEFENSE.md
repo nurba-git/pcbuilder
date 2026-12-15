@@ -19,7 +19,7 @@
 > like gaming. A rule-based algorithm checks thousands of compatible combinations and picks the
 > best one using transparent weights — for gaming the GPU counts 55 %. If nothing fits, it tells
 > me the minimum price instead of giving a broken build.
-> Third, the **Upgrade Advisor** suggests the most useful upgrade for my current PC.
+> Third, the **Budget Optimizer** finds cheaper compatible parts when a build is over budget.
 >
 > **(1:40 – Technology)** Technically, the app uses **Flutter with Material 3**.
 > The catalog comes from a **REST API** — a JSON endpoint in the cloud — with loading,
@@ -29,7 +29,7 @@
 > **shared_preferences** saves my build, favorites, saved builds, theme and a copy of the
 > catalog, so the app works offline and survives a restart.
 > The code is split into models, providers, services, screens and widgets; business logic
-> lives in services and is covered by 86 automated tests.
+> lives in services and is covered by 87 automated tests.
 >
 > **(2:30 – Bonus)** I also implemented a PIN stored in secure storage, deep links like
 > `narxoz://store/product/cpu_001`, search debounce, and a custom icon and splash screen.
@@ -38,6 +38,7 @@
 
 ## 2. Live demo script (2–3 min)
 
+0. First launch: **registration page** → name, email, password → *Create account*. Register before the demo to save time.
 1. **Cold start** → splash → Home. Point at the current build, quick actions and categories.
 2. **Pull-to-Refresh** on Home (REST API reload).
 3. Catalog → type `AM5` (debounce) → open **Ryzen 5 7600** (Hero animation, swipe carousel).
@@ -110,9 +111,15 @@ FPS or bottleneck percentages because I don't have reliable data for that.
 A widget test pumps the app at 320×568 (with 130% text), 390×844 and 820×1180 and fails on any overflow.
 
 **What is in secure storage and why?**
-Only the optional 4-digit PIN (`StorageService.savePin`). It is encrypted by Android Keystore /
+The account (name, email, salt, password hash) and the optional 4-digit PIN. They are encrypted by Android Keystore /
 iOS Keychain. Regular data stays in shared_preferences because it is not sensitive. No server
 keys are stored in the app.
+
+**How does registration work?** (`auth_provider.dart`, `user_account.dart`)
+The form checks name, email and password (6+ characters). `UserAccount.create` makes a random salt and a
+SHA-256 hash, so the password itself is never saved. GoRouter's `redirect` sends a user who is not logged in
+to `/auth`, and `refreshListenable: auth` runs it again after `notifyListeners()`. The account is local: there
+is no account server, because the REST API only serves the catalog.
 
 **How does the deep link work?**
 Android intent-filter with `scheme="narxoz" host="store"`; iOS `CFBundleURLTypes`. Flutter passes
@@ -143,6 +150,7 @@ via `extra`, so the same product on two screens never shares a tag.
 | Real-time badge | `lib/widgets/main_shell.dart` : `context.watch` |
 | Debounce | `lib/screens/catalog_screen.dart` : `_onSearchChanged` |
 | Hero + PageView | `lib/screens/product_details_screen.dart` : `_Gallery` |
+| Registration / log in | `lib/providers/auth_provider.dart`, `lib/routes/app_router.dart` : `redirect` |
 | PIN | `lib/providers/security_provider.dart` |
 
 ## 5. Redesign and new features — likely questions
@@ -168,7 +176,3 @@ Greedy: repeatedly swap one part for a cheaper compatible one with the best
 "money saved ÷ performance lost" ratio until the build fits; then a refine pass upgrades parts
 back while the target still allows. Performance mode protects the CPU and GPU; Economy aims 15%
 below the budget. Every swap must keep zero incompatible pairs.
-
-**Is the Build Score a benchmark?** No. `build_analysis_service.dart` combines tiers and specs
-with fixed weights (the formula is shown on the screen). Electricity cost = estimated peak ×
-60% typical load × hours × 30 days × tariff; the tariff is the user's input.

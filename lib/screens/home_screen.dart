@@ -209,44 +209,46 @@ class _CurrentBuildPanel extends StatelessWidget {
 class _QuickActions extends StatelessWidget {
   const _QuickActions();
 
+  static const _actions = [
+    (Icons.auto_fix_high_outlined, 'Smart Builder', 'Budget → full build', AppRoutes.smartBuilder),
+    (Icons.sports_esports_outlined, 'Build for games', 'From game requirements', AppRoutes.gameBuilder),
+    (Icons.compare_arrows_rounded, 'Compare builds', 'Side by side', AppRoutes.compare),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    final actions = [
-      (Icons.auto_fix_high_outlined, 'Smart Builder', 'Budget → full build', AppRoutes.smartBuilder),
-      (Icons.sports_esports_outlined, 'Build for games', 'From game requirements', AppRoutes.gameBuilder),
-      (Icons.trending_up_rounded, 'Upgrade PC', 'Best next upgrade', AppRoutes.upgradeAdvisor),
-      (Icons.compare_arrows_rounded, 'Compare builds', 'Side by side', AppRoutes.compare),
-    ];
-    // Icon on top, label below: labels get the full tile width.
-    final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
-    return SliverGrid(
-      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 260,
-        mainAxisExtent: 52 + 40 * scale,
-        crossAxisSpacing: Insets.sm,
-        mainAxisSpacing: Insets.sm,
-      ),
-      delegate: SliverChildBuilderDelegate(childCount: actions.length, (context, i) {
-        final (icon, title, subtitle, route) = actions[i];
-        return Card(
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => context.push(route),
-            child: Padding(
-              padding: const EdgeInsets.all(Insets.md),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(icon, size: 20, color: context.colors.onSurface),
-                  const Spacer(),
-                  Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelLarge),
-                  Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelMedium),
-                ],
+    return SliverToBoxAdapter(
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: DividedColumn(
+          indent: Insets.lg + 36 + Insets.md,
+          children: [
+            for (final (icon, title, subtitle, route) in _actions)
+              InkWell(
+                onTap: () => context.push(route),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Insets.lg, vertical: Insets.md),
+                  child: Row(
+                    children: [
+                      IconTile(icon: icon, size: 36),
+                      const SizedBox(width: Insets.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(title, style: context.text.titleSmall),
+                            Text(subtitle, style: context.text.bodySmall),
+                          ],
+                        ),
+                      ),
+                      Icon(Icons.chevron_right_rounded, color: context.tokens.textSecondary),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
-        );
-      }),
+          ],
+        ),
+      ),
     );
   }
 }

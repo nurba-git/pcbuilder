@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pcbuilder/providers/auth_provider.dart';
 import 'package:pcbuilder/providers/build_provider.dart';
 import 'package:pcbuilder/providers/security_provider.dart';
 import 'package:pcbuilder/providers/product_provider.dart';
@@ -24,6 +25,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          ChangeNotifierProvider(create: (_) => AuthProvider(storage: storage)),
           ChangeNotifierProvider(create: (_) => BuildProvider(storage: storage)),
           ChangeNotifierProvider(create: (_) => SecurityProvider(storage: storage)),
           ChangeNotifierProvider(

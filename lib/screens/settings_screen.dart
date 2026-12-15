@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../providers/auth_provider.dart';
 import '../providers/product_provider.dart';
 import '../providers/security_provider.dart';
 import '../providers/theme_provider.dart';
@@ -13,7 +14,7 @@ import '../utils/formatters.dart';
 import '../widgets/text_controller_scope.dart';
 import '../widgets/ui.dart';
 
-/// Screen 8 — Settings: appearance, data, privacy, about.
+/// Screen 8 — Settings: account, appearance, data, privacy, about.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -22,6 +23,7 @@ class SettingsScreen extends StatelessWidget {
     final theme = context.watch<ThemeProvider>();
     final products = context.watch<ProductProvider>();
     final security = context.watch<SecurityProvider>();
+    final account = context.watch<AuthProvider>().account;
 
     Widget group(String title, List<Widget> children) => Padding(
       padding: const EdgeInsets.only(bottom: Insets.xl),
@@ -45,6 +47,15 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Insets.screen, Insets.sm, Insets.screen, Insets.xxl),
         children: [
+          if (account != null)
+            group('Account', [
+              ListTile(title: Text(account.name), subtitle: Text(account.email)),
+              ListTile(
+                title: const Text('Log out'),
+                trailing: const Icon(Icons.logout_rounded),
+                onTap: () => _logout(context),
+              ),
+            ]),
           group('Appearance', [
             Padding(
               padding: const EdgeInsets.all(Insets.lg),
@@ -149,6 +160,13 @@ class SettingsScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _logout(BuildContext context) async {
+    final router = GoRouter.of(context);
+    context.read<SecurityProvider>().lock();
+    await context.read<AuthProvider>().logout();
+    router.go(AppRoutes.auth);
   }
 
   Future<void> _setPin(BuildContext context) async {

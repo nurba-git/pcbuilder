@@ -27,7 +27,7 @@ enum BuildPriority {
   final String description;
 }
 
-/// Input for the Smart Builder, Game Builder and Upgrade Advisor.
+/// Input for the Smart Builder and Game Builder.
 class UserPreferences {
   const UserPreferences({
     required this.budget,

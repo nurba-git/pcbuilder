@@ -3,7 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../models/product.dart';
 import '../models/user_preferences.dart';
-import '../screens/build_analysis_screen.dart';
+import '../providers/auth_provider.dart';
+import '../screens/auth_screen.dart';
 import '../screens/budget_optimizer_screen.dart';
 import '../screens/catalog_screen.dart';
 import '../screens/compare_builds_screen.dart';
@@ -16,13 +17,15 @@ import '../screens/saved_build_details_screen.dart';
 import '../screens/saved_builds_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/smart_builder_screen.dart';
-import '../screens/upgrade_advisor_screen.dart';
 import '../widgets/error_widget.dart';
 import '../widgets/main_shell.dart';
 
 /// Route paths in one place, so screens never hard-code strings.
 class AppRoutes {
   AppRoutes._();
+
+  /// Registration / log in, shown until the user is logged in.
+  static const auth = '/auth';
 
   // Bottom navigation tabs.
   static const home = '/home';
@@ -35,9 +38,7 @@ class AppRoutes {
   static const settings = '/settings';
   static const smartBuilder = '/smart-builder';
   static const gameBuilder = '/game-builder';
-  static const upgradeAdvisor = '/upgrade-advisor';
   static const optimize = '/optimize';
-  static const analysis = '/analysis';
   static const compare = '/compare';
 
   static String product(String id) => '/product/${Uri.encodeComponent(id)}';
@@ -57,15 +58,27 @@ GoRoute _page(String path, Widget Function(GoRouterState state) builder) =>
 /// `/product/cpu_001` (host "store" is the URI authority) or, on some
 /// platforms, as `/store/product/cpu_001`. Both open the details screen;
 /// unknown IDs show a friendly "not found" state instead of crashing.
-GoRouter createRouter() {
+///
+/// Until the user is logged in, every page redirects to [AppRoutes.auth];
+/// the requested page is kept in `from` and opened after registration.
+GoRouter createRouter(AuthProvider auth) {
   return GoRouter(
     navigatorKey: _rootKey,
     initialLocation: AppRoutes.home,
+    // Run redirect again after registration, log in and log out.
+    refreshListenable: auth,
     redirect: (context, state) {
       final path = state.uri.path;
       if (path == '/' || path.isEmpty) return AppRoutes.home;
       // Normalise "/store/product/<id>" (deep link with host in the path).
       if (path.startsWith('/store/')) return path.substring('/store'.length);
+
+      final onAuthPage = path == AppRoutes.auth;
+      if (!auth.isLoggedIn && !onAuthPage) {
+        final page = Uri(path: path, query: state.uri.hasQuery ? state.uri.query : null).toString();
+        return Uri(path: AppRoutes.auth, queryParameters: {'from': page}).toString();
+      }
+      if (auth.isLoggedIn && onAuthPage) return state.uri.queryParameters['from'] ?? AppRoutes.home;
       return null;
     },
     errorBuilder: (context, state) => Scaffold(
@@ -116,6 +129,7 @@ GoRouter createRouter() {
           ),
         ],
       ),
+      _page(AppRoutes.auth, (state) => const AuthScreen()),
       _page(
         '/product/:id',
         (state) => ProductDetailsScreen(
@@ -130,9 +144,7 @@ GoRouter createRouter() {
         ),
       ),
       _page(AppRoutes.gameBuilder, (state) => const GameBuilderScreen()),
-      _page(AppRoutes.upgradeAdvisor, (state) => const UpgradeAdvisorScreen()),
       _page(AppRoutes.optimize, (state) => const BudgetOptimizerScreen()),
-      _page(AppRoutes.analysis, (state) => const BuildAnalysisScreen()),
       _page(AppRoutes.favorites, (state) => const FavoritesScreen()),
       _page(AppRoutes.settings, (state) => const SettingsScreen()),
       _page(

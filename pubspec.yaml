@@ -24,6 +24,8 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   # Keeps the native splash visible until the app is ready
   flutter_native_splash: ^2.4.8
+  # Password hash for the local account
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:

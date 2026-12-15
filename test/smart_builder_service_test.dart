@@ -3,7 +3,6 @@ import 'package:pcbuilder/models/compatibility_result.dart';
 import 'package:pcbuilder/models/product.dart';
 import 'package:pcbuilder/models/user_preferences.dart';
 import 'package:pcbuilder/services/smart_builder_service.dart';
-import 'package:pcbuilder/services/upgrade_advisor_service.dart';
 
 import 'test_data.dart';
 
@@ -96,32 +95,6 @@ void main() {
 
     test('scoring: more RAM scores higher', () {
       expect(SmartBuilderService.ramScore(byId('ram_005')), greaterThan(SmartBuilderService.ramScore(byId('ram_004'))));
-    });
-  });
-
-  group('UpgradeAdvisorService', () {
-    const advisor = UpgradeAdvisorService();
-
-    test('suggests a GPU upgrade for a gaming PC with a weak GPU', () {
-      final build = buildOf(['cpu_003', 'mb_002', 'ram_005', 'st_002', 'gpu_001', 'psu_003', 'case_001', 'cool_001']);
-      final suggestions = advisor.suggest(
-        build: build,
-        catalog: catalog,
-        prefs: const UserPreferences(budget: 400000, purpose: BuildPurpose.gaming),
-      );
-      expect(suggestions, isNotEmpty);
-      expect(suggestions.first.category, ComponentCategory.gpu);
-      expect(suggestions.first.totalCost, lessThanOrEqualTo(400000));
-      // Every suggestion keeps the build free of red results.
-      for (final s in suggestions) {
-        expect(s.reason, isNotEmpty);
-      }
-    });
-
-    test('analysis flags low RAM for programming', () {
-      final build = buildOf(['cpu_002', 'mb_001', 'ram_001']);
-      final notes = advisor.analyze(build, BuildPurpose.programming);
-      expect(notes.any((n) => n.contains('RAM')), isTrue);
     });
   });
 }

@@ -7,9 +7,9 @@ generate a full build automatically** with a transparent, rule-based algorithm.
 > University final project (Flutter & Dart, Material 3, Provider, REST API, local storage).
 > All prices are **demonstration values in KZT**, not verified market prices.
 
-| Home | Catalog | Details | My Build | Budget optimizer | Score & power |
-|---|---|---|---|---|---|
-| ![](docs/screenshots/home_light.jpg) | ![](docs/screenshots/catalog.jpg) | ![](docs/screenshots/compatibility_details.jpg) | ![](docs/screenshots/my_build.jpg) | ![](docs/screenshots/budget_optimizer.jpg) | ![](docs/screenshots/score_power.jpg) |
+| Home | Catalog | Details | My Build | Budget optimizer |
+|---|---|---|---|---|
+| ![](docs/screenshots/home_light.jpg) | ![](docs/screenshots/catalog.jpg) | ![](docs/screenshots/compatibility_details.jpg) | ![](docs/screenshots/my_build.jpg) | ![](docs/screenshots/budget_optimizer.jpg) |
 
 ---
 
@@ -19,12 +19,11 @@ generate a full build automatically** with a transparent, rule-based algorithm.
 |---|---|
 | **Smart Compatibility Checker** – socket, chipset (+ BIOS-update warning), DDR4/DDR5, RAM slots & max capacity, form factor, GPU length, cooler socket/height/radiator/cooling capacity, storage interface, PSU wattage and GPU power connectors. Green / yellow / red with explanation + suggested fix. Missing data → **warning, never "compatible"**. | `lib/services/compatibility_service.dart` |
 | **Smart Budget Builder** – purpose + budget + brand preferences → best fully compatible build, or a clear explanation of why nothing fits (with the cheapest possible price). | `lib/services/smart_builder_service.dart` |
-| **Smart Upgrade Advisor** – treats *My Build* as your current PC and ranks upgrades by benefit per 100 000 ₸, shows compatibility limitations, adds a PSU upgrade when needed. No fake FPS or bottleneck %. | `lib/services/upgrade_advisor_service.dart` |
+| **Registration** – the app opens on a register / log in page; the account is stored only on the device, the password only as a salted hash in secure storage. Log out in Settings. | `lib/screens/auth_screen.dart`, `lib/providers/auth_provider.dart` |
 | **Game Builder** – pick games (Steam artwork), resolution, quality and budget; shows the **official** minimum/recommended requirements next to a build that meets PCBuilder's **estimated** targets. | `lib/services/game_builder_service.dart`, `lib/data/game_catalog.dart` |
 | **Budget Optimizer** – Economy / Balanced / Performance plans with before/after prices, money saved and the reason for every replacement; apply in one tap. | `lib/services/budget_optimizer_service.dart` |
-| **Build Score & Power Calculator** – rule-based overall/gaming/productivity/upgrade scores with the formula shown; power breakdown, recommended PSU and monthly electricity cost. | `lib/services/build_analysis_service.dart` |
 | **Compare builds** – aligned rows, better values highlighted, "show only differences". | `lib/screens/compare_builds_screen.dart` |
-| **Screens** – 4 tabs (Home, Catalog, My Build, Saved) + Component details, Smart Builder, Game Builder, Upgrade PC, Budget optimizer, Score & power, Compare, Favorites, Settings. | `lib/screens/` |
+| **Screens** – Registration, 4 tabs (Home, Catalog, My Build, Saved) + Component details, Smart Builder, Game Builder, Budget optimizer, Compare, Favorites, Settings. | `lib/screens/` |
 | **REST API** with loading / success / error+Retry states, timeout & HTTP error handling, Pull-to-Refresh. | `lib/services/api_service.dart`, `lib/providers/product_provider.dart` |
 | **Offline mode** – last catalog is cached; when offline the cache is shown with an "Offline" banner. | `ProductProvider.init()` |
 | **Persistence** – theme (loaded before `runApp`), favorites, current build, saved builds, budget, catalog cache. | `lib/services/storage_service.dart` |
@@ -33,7 +32,7 @@ generate a full build automatically** with a transparent, rule-based algorithm.
 ## Technologies
 
 Flutter 3.47 · Dart 3.13 (sound null safety) · Material 3 · `provider` (ChangeNotifier) ·
-`go_router` · `http` · `shared_preferences` · `flutter_secure_storage` ·
+`go_router` · `http` · `shared_preferences` · `flutter_secure_storage` · `crypto` ·
 `flutter_native_splash` · `flutter_launcher_icons`
 
 ## Architecture
@@ -42,9 +41,9 @@ Flutter 3.47 · Dart 3.13 (sound null safety) · Material 3 · `provider` (Chang
 lib/
 ├── main.dart                 # init binding, load theme BEFORE runApp, splash
 ├── app.dart                  # MultiProvider + MaterialApp.router
-├── models/                   # Product, PcBuild, CompatibilityResult, UserPreferences
-├── providers/                # ChangeNotifiers: product, build, saved builds, favorites, theme, security
-├── services/                 # api, storage, compatibility, smart builder, upgrade advisor (pure Dart logic)
+├── models/                   # Product, PcBuild, CompatibilityResult, UserPreferences, UserAccount
+├── providers/                # ChangeNotifiers: auth, product, build, saved builds, favorites, theme, security
+├── services/                 # api, storage, compatibility, smart builder, game builder, optimizer (pure Dart logic)
 ├── screens/                  # one file per screen (UI only)
 ├── widgets/                  # reusable UI: ui.dart kit, product card/row, component slot, status, loading/error states
 ├── routes/app_router.dart    # GoRouter: bottom-nav shell + deep links
@@ -84,6 +83,7 @@ Business logic (compatibility, scoring) lives in services and has **no Flutter U
 | `SavedBuildsProvider` | saved configurations (save/rename/duplicate/delete/undo) | ✔ |
 | `FavoritesProvider` | bookmarked products | ✔ |
 | `ThemeProvider` | dark / light | ✔ (read before `runApp`) |
+| `AuthProvider` | account, logged in / out | secure storage (session flag in prefs) |
 | `SecurityProvider` | optional PIN lock for Saved Builds | secure storage |
 
 Real-time sync examples: tapping *Add to Build* on any card updates the **My Build badge** in the
@@ -226,7 +226,7 @@ cd pcbuilder
 flutter pub get
 flutter run                      # Android emulator / device or iOS simulator
 flutter analyze                  # → No issues found
-flutter test                     # → 86 tests pass
+flutter test                     # → 87 tests pass
 ```
 
 Regenerate data/assets (optional): `python tool/build_catalog.py`,
@@ -240,11 +240,12 @@ Regenerate data/assets (optional): `python tool/build_catalog.py`,
 | Scenario | Covered by |
 |---|---|
 | Cold start, all tabs at 320×568 (text ×1.3), 390×844 and 820×1180; every secondary screen in dark and light theme; no overflow | `test/app_smoke_test.dart` |
-| Budget optimizer, build score, power cost, game builder targets, efficiency priority | `test/redesign_services_test.dart` |
+| Budget optimizer, game builder targets, efficiency priority | `test/redesign_services_test.dart` |
 | Successful / failed API response, retry, offline cache | `test/api_and_storage_test.dart` |
 | CPU–board, DDR4/DDR5, PSU capacity, missing specs, cooler, GPU length | `test/compatibility_service_test.dart` |
-| Smart Builder within budget for every purpose, brand filters, budget too small, upgrade advice | `test/smart_builder_service_test.dart` |
+| Smart Builder within budget for every purpose, brand filters, budget too small | `test/smart_builder_service_test.dart` |
 | Kill & restart: build, favorites, saved builds, theme preserved | `test/api_and_storage_test.dart` |
+| Registration, log in / out, wrong password, deep link after registration | `test/auth_test.dart` |
 | Save / rename, budget and PIN dialogs close without errors | `test/dialogs_test.dart` |
 | Deep link, empty search | manual (see `docs/DEFENSE.md` demo script) |
 
@@ -254,6 +255,7 @@ Regenerate data/assets (optional): `python tool/build_catalog.py`,
 * All 64 products have a photo of the exact model, stored in `api/images/photos/` and served with the catalog. 58 come from kaspi.kz listings, 6 from ASUS, Corsair, LDLC and KitGuru; the source URL is in the `imageCredit` field. Photos belong to their owners and are used only to identify the part. The second carousel page is a generated spec card.
 * Compatibility uses the specifications in the catalog; it can't detect BIOS versions,
   RAM QVL lists or exotic case layouts — it warns instead.
+* Accounts are local to the device: there is no account server, no sync between phones and no password recovery.
 * Power numbers are estimates, not measurements.
 * Game requirements are summarised from each game's Steam store page; the tier mapping of
   old GPUs/CPUs to the catalog is PCBuilder's estimate. Game artwork is loaded from Steam's CDN.
