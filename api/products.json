@@ -622,7 +622,7 @@
     "brand": "ASUS",
     "price": 480000,
     "isDemoPrice": true,
-    "imageUrl": "images/gpu_005.png",
+    "imageUrl": "images/photos/gpu_005.jpg",
     "images": [
       "images/gpu_005_specs.png"
     ],
@@ -640,7 +640,8 @@
       "pcie8pin": 0,
       "uses12vhpwr": true,
       "tier": 8
-    }
+    },
+    "imageCredit": "Photo: https://dlcdnwebimgs.asus.com/files/media/db0e9bff-466c-4943-9a53-153f4d698a6f/v1/img/kv/pd.png"
   },
   {
     "id": "gpu_006",
@@ -761,7 +762,7 @@
     "brand": "Intel",
     "price": 150000,
     "isDemoPrice": true,
-    "imageUrl": "images/gpu_010.png",
+    "imageUrl": "images/photos/gpu_010.jpg",
     "images": [
       "images/gpu_010_specs.png"
     ],
@@ -779,7 +780,8 @@
       "pcie8pin": 1,
       "uses12vhpwr": false,
       "tier": 5
-    }
+    },
+    "imageCredit": "Photo: https://www.kitguru.net/wp-content/uploads/2024/12/arc-b580-featured.jpg"
   },
   {
     "id": "mb_001",
@@ -860,7 +862,7 @@
     "brand": "ASRock",
     "price": 48000,
     "isDemoPrice": true,
-    "imageUrl": "images/mb_004.png",
+    "imageUrl": "images/photos/mb_004.jpg",
     "images": [
       "images/mb_004_specs.png"
     ],
@@ -874,7 +876,8 @@
       "maxMemory": 96,
       "m2Slots": 1,
       "sataPorts": 4
-    }
+    },
+    "imageCredit": "Photo: https://media.ldlc.com/r1600/ld/products/00/06/03/41/LD0006034165.jpg"
   },
   {
     "id": "mb_005",
@@ -1027,7 +1030,7 @@
     "brand": "MSI",
     "price": 85000,
     "isDemoPrice": true,
-    "imageUrl": "images/mb_011.png",
+    "imageUrl": "images/photos/mb_011.jpg",
     "images": [
       "images/mb_011_specs.png"
     ],
@@ -1041,7 +1044,8 @@
       "maxMemory": 256,
       "m2Slots": 3,
       "sataPorts": 4
-    }
+    },
+    "imageCredit": "Photo: https://media.ldlc.com/r1600/ld/products/00/06/20/04/LD0006200416.jpg"
   },
   {
     "id": "ram_001",
@@ -1176,7 +1180,7 @@
     "brand": "Corsair",
     "price": 105000,
     "isDemoPrice": true,
-    "imageUrl": "images/ram_007.png",
+    "imageUrl": "images/photos/ram_007.jpg",
     "images": [
       "images/ram_007_specs.png"
     ],
@@ -1187,7 +1191,8 @@
       "modules": 4,
       "speed": 5600,
       "casLatency": 36
-    }
+    },
+    "imageCredit": "Photo: https://assets.corsair.com/image/upload/products/Memory/vengeance-ddr5-blk-config/Gallery/VENGEANCE_DDR5_BLK_01_4up.webp"
   },
   {
     "id": "st_001",
@@ -1720,7 +1725,7 @@
     "brand": "Noctua",
     "price": 25000,
     "isDemoPrice": true,
-    "imageUrl": "images/cool_006.png",
+    "imageUrl": "images/photos/cool_006.jpg",
     "images": [
       "images/cool_006_specs.png"
     ],
@@ -1732,6 +1737,7 @@
       ],
       "tdpRating": 65,
       "height": 37
-    }
+    },
+    "imageCredit": "Photo: https://media.ldlc.com/r1600/ld/products/00/05/90/71/LD0005907142_1.jpg"
   }
 ]

@@ -62,6 +62,17 @@ PHOTOS = {
 }
 
 
+# Models kaspi.kz does not sell: photos of the exact model from other sites.
+OTHER_PHOTOS = {
+    "gpu_005": "https://dlcdnwebimgs.asus.com/files/media/db0e9bff-466c-4943-9a53-153f4d698a6f/v1/img/kv/pd.png",
+    "gpu_010": "https://www.kitguru.net/wp-content/uploads/2024/12/arc-b580-featured.jpg",
+    "mb_004": "https://media.ldlc.com/r1600/ld/products/00/06/03/41/LD0006034165.jpg",
+    "mb_011": "https://media.ldlc.com/r1600/ld/products/00/06/20/04/LD0006200416.jpg",
+    "ram_007": "https://assets.corsair.com/image/upload/products/Memory/vengeance-ddr5-blk-config/Gallery/VENGEANCE_DDR5_BLK_01_4up.webp",
+    "cool_006": "https://media.ldlc.com/r1600/ld/products/00/05/90/71/LD0005907142_1.jpg",
+}
+
+
 def product(pid, name, category, brand, price, description, specs):
     # Main image: real photo when available, otherwise the drawn illustration
     # (tool/make_product_images.ps1). Relative paths are resolved by the app
@@ -83,6 +94,8 @@ def product(pid, name, category, brand, price, description, specs):
     }
     if photo:
         item["imageCredit"] = f"Photo: kaspi.kz product listing ({KASPI}{photo})"
+    elif pid in OTHER_PHOTOS:
+        item["imageCredit"] = f"Photo: {OTHER_PHOTOS[pid]}"
     return item
 
 def cpu(pid, name, brand, price, desc, socket, cores, threads, base, boost, tdp, max_power,

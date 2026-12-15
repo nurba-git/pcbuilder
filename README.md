@@ -250,7 +250,7 @@ Regenerate data/assets (optional): `python tool/build_catalog.py`,
 ## Known limitations
 
 * Prices and tiers are demonstration data; real prices change daily. No shop integration.
-* Product photos (58 of 64) are kaspi.kz listing images of the exact model, stored in `api/images/photos/` and served with the catalog, so the app does not depend on the shop. The original URL of each photo is in the `imageCredit` field. Photos belong to their owners and are used only to identify the part. 6 models not sold there use drawn illustrations (`tool/make_product_images.ps1`). The second carousel page is a generated spec card.
+* All 64 products have a photo of the exact model, stored in `api/images/photos/` and served with the catalog. 58 come from kaspi.kz listings, 6 from ASUS, Corsair, LDLC and KitGuru; the source URL is in the `imageCredit` field. Photos belong to their owners and are used only to identify the part. The second carousel page is a generated spec card.
 * Compatibility uses the specifications in the catalog; it can't detect BIOS versions,
   RAM QVL lists or exotic case layouts — it warns instead.
 * Power numbers are estimates, not measurements.

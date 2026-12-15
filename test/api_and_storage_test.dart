@@ -58,9 +58,12 @@ void main() {
       final cpu = products.firstWhere((p) => p.id == 'cpu_001');
       expect(cpu.imageUrl, 'https://example.com/user/repo/main/api/images/photos/cpu_001.jpg');
       expect(cpu.images.single, 'https://example.com/user/repo/main/api/images/cpu_001_specs.png');
-      // Product without a photo uses the drawn illustration.
-      final gpu = products.firstWhere((p) => p.id == 'gpu_005');
-      expect(gpu.imageUrl, 'https://example.com/user/repo/main/api/images/gpu_005.png');
+    });
+
+    test('every product has a real photo', () {
+      for (final p in ApiService.parseProducts(catalogJson)) {
+        expect(p.imageUrl, startsWith('images/photos/'), reason: p.name);
+      }
     });
 
     test('every local catalog image file exists', () {
