@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../themes/app_theme.dart';
 import '../utils/formatters.dart';
 import 'ui.dart';
@@ -19,12 +20,12 @@ class BudgetProgressBar extends StatelessWidget {
     if (b == null || b <= 0) {
       return Row(
         children: [
-          Expanded(child: Text('No budget set', style: context.text.bodySmall)),
+          Expanded(child: TrText('No budget set', style: context.text.bodySmall)),
           if (onSetBudget != null)
             TextButton(
               onPressed: onSetBudget,
               style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
-              child: const Text('Set budget'),
+              child: const TrText('Set budget'),
             ),
         ],
       );
@@ -45,10 +46,10 @@ class BudgetProgressBar extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text(
+              child: TrText(
                 remaining >= 0
-                    ? '${Formatters.kzt(remaining)} left of ${Formatters.kzt(b)}'
-                    : 'Over budget by ${Formatters.kzt(-remaining)}',
+                    ? tr('{0} left of {1}', [Formatters.kzt(remaining), Formatters.kzt(b)])
+                    : tr('Over budget by {0}', [Formatters.kzt(-remaining)]),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.spec(context, color: remaining >= 0 ? null : context.tokens.error),

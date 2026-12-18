@@ -3,12 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/pc_build.dart';
 import '../models/product.dart';
 import '../providers/build_provider.dart';
 import '../providers/saved_builds_provider.dart';
 import '../providers/security_provider.dart';
+import '../providers/service_provider.dart';
 import '../routes/app_router.dart';
 import '../services/compatibility_service.dart';
 import '../themes/app_theme.dart';
@@ -28,13 +30,13 @@ class SavedBuildsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Saved builds'),
+        title: const TrText('Saved builds'),
         actions: [
           if (builds.length >= 2)
             TextButton.icon(
               onPressed: () => context.push(AppRoutes.compare),
               icon: const Icon(Icons.compare_arrows_rounded, size: 18),
-              label: const Text('Compare'),
+              label: const TrText('Compare'),
             ),
           const SizedBox(width: Insets.xs),
         ],
@@ -45,7 +47,10 @@ class SavedBuildsScreen extends StatelessWidget {
               title: 'No saved builds',
               message:
                   'Save a configuration from My Build or Smart Builder. Saved builds stay after restarting the app.',
-              action: FilledButton(onPressed: () => context.go(AppRoutes.myBuild), child: const Text('Go to My Build')),
+              action: FilledButton(
+                onPressed: () => context.go(AppRoutes.myBuild),
+                child: const TrText('Go to My Build'),
+              ),
             )
           : ListView.separated(
               padding: const EdgeInsets.only(bottom: Insets.xxl),
@@ -80,10 +85,10 @@ class _SavedBuildRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(pcBuild.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
+                  TrText(pcBuild.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
                   const SizedBox(height: 2),
-                  Text(
-                    key.isEmpty ? '${pcBuild.componentCount} of 8 parts' : key,
+                  TrText(
+                    key.isEmpty ? tr('{0} of 8 parts', [pcBuild.componentCount]) : key,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: context.text.bodySmall,
@@ -91,7 +96,7 @@ class _SavedBuildRow extends StatelessWidget {
                   const SizedBox(height: Insets.sm),
                   Row(
                     children: [
-                      Text(Formatters.kzt(pcBuild.totalPrice), style: AppText.price(context, size: 15)),
+                      TrText(Formatters.kzt(pcBuild.totalPrice), style: AppText.price(context, size: 15)),
                       const SizedBox(width: Insets.md),
                       Flexible(
                         child: StatusLabel(status: status, label: status.label, size: 12),
@@ -99,7 +104,7 @@ class _SavedBuildRow extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 2),
-                  Text('Edited ${Formatters.dateTime(pcBuild.updatedAt)}', style: context.text.labelSmall),
+                  TrText(tr('Edited {0}', [Formatters.dateTime(pcBuild.updatedAt)]), style: context.text.labelSmall),
                 ],
               ),
             ),
@@ -121,17 +126,19 @@ class SavedBuildMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<String>(
-      tooltip: 'Actions',
+      tooltip: tr('Actions'),
       icon: Icon(Icons.more_vert_rounded, color: context.tokens.textSecondary),
       onSelected: (value) => handleSavedBuildAction(context, value, pcBuild),
       itemBuilder: (_) => [
-        if (includeOpen) const PopupMenuItem(value: 'open', child: Text('Open')),
-        const PopupMenuItem(value: 'edit', child: Text('Edit in My Build')),
-        const PopupMenuItem(value: 'rename', child: Text('Rename')),
-        const PopupMenuItem(value: 'duplicate', child: Text('Duplicate')),
-        const PopupMenuItem(value: 'compare', child: Text('Compare with…')),
-        const PopupMenuItem(value: 'share', child: Text('Copy as text')),
-        const PopupMenuItem(value: 'delete', child: Text('Delete')),
+        if (includeOpen) const PopupMenuItem(value: 'open', child: TrText('Open')),
+        const PopupMenuItem(value: 'edit', child: TrText('Edit in My Build')),
+        const PopupMenuItem(value: 'rename', child: TrText('Rename')),
+        const PopupMenuItem(value: 'duplicate', child: TrText('Duplicate')),
+        const PopupMenuItem(value: 'compare', child: TrText('Compare with…')),
+        const PopupMenuItem(value: 'share', child: TrText('Copy as text')),
+        if (context.read<ServiceProvider>().isAvailable)
+          const PopupMenuItem(value: 'request', child: TrText('Request assembly')),
+        const PopupMenuItem(value: 'delete', child: TrText('Delete')),
       ],
     );
   }
@@ -140,10 +147,10 @@ class SavedBuildMenu extends StatelessWidget {
 /// Plain-text summary used by "Copy as text".
 String buildAsText(PcBuild b) {
   final lines = [
-    'PCBuilder — ${b.name}',
+    tr('PCBuilder — {0}', [b.name]),
     for (final c in ComponentCategory.values)
       if (b[c] != null) '${c.label}: ${b[c]!.name} — ${Formatters.kzt(b[c]!.price)}',
-    'Total: ${Formatters.kzt(b.totalPrice)} (demo prices)',
+    tr('Total: {0} (demo prices)', [Formatters.kzt(b.totalPrice)]),
   ];
   return lines.join('\n');
 }
@@ -159,18 +166,22 @@ Future<void> handleSavedBuildAction(BuildContext context, String action, PcBuild
       // Same id → "Save build" on My Build updates this saved build.
       context.read<BuildProvider>().loadBuild(pcBuild);
       context.go(AppRoutes.myBuild);
-      messenger.showSnackBar(SnackBar(content: Text('Editing “${pcBuild.name}”')));
+      messenger.showSnackBar(SnackBar(content: TrText(tr('Editing “{0}”', [pcBuild.name]))));
     case 'rename':
       final name = await showNameDialog(context, title: 'Rename build', initial: pcBuild.name);
       if (name != null) saved.rename(pcBuild.id, name);
     case 'duplicate':
       final copy = saved.duplicate(pcBuild.id);
-      if (copy != null) messenger.showSnackBar(SnackBar(content: Text('Created “${copy.name}”')));
+      if (copy != null) messenger.showSnackBar(SnackBar(content: TrText(tr('Created “{0}”', [copy.name]))));
     case 'compare':
       context.push(AppRoutes.compareBuilds(pcBuild.id));
     case 'share':
       await Clipboard.setData(ClipboardData(text: buildAsText(pcBuild)));
-      messenger.showSnackBar(const SnackBar(content: Text('Build copied as text')));
+      messenger.showSnackBar(const SnackBar(content: TrText('Build copied as text')));
+    case 'request':
+      // A build that was already sent opens its request instead.
+      final open = context.read<ServiceProvider>().openRequestFor(pcBuild.id);
+      context.push(open == null ? AppRoutes.requestAssembly(pcBuild.id) : AppRoutes.serviceRequest(open.id));
     case 'delete':
       saved.delete(pcBuild.id);
       messenger
@@ -178,7 +189,7 @@ Future<void> handleSavedBuildAction(BuildContext context, String action, PcBuild
         ..showSnackBar(
           SnackBar(
             persist: false,
-            content: Text('Deleted “${pcBuild.name}”'),
+            content: TrText(tr('Deleted “{0}”', [pcBuild.name])),
             action: SnackBarAction(label: 'Undo', onPressed: () => saved.restore(pcBuild)),
           ),
         );
@@ -215,7 +226,7 @@ class _PinGateState extends State<_PinGate> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Saved builds')),
+      appBar: AppBar(title: const TrText('Saved builds')),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(Insets.x3),
@@ -226,9 +237,9 @@ class _PinGateState extends State<_PinGate> {
               children: [
                 Icon(Icons.lock_outline_rounded, size: 32, color: context.tokens.textSecondary),
                 const SizedBox(height: Insets.lg),
-                Text('Private profile', style: context.text.titleMedium),
+                TrText('Private profile', style: context.text.titleMedium),
                 const SizedBox(height: Insets.xs),
-                Text(
+                TrText(
                   'Enter your 4-digit PIN to view saved builds.',
                   textAlign: TextAlign.center,
                   style: context.text.bodySmall,
@@ -251,7 +262,7 @@ class _PinGateState extends State<_PinGate> {
                 const SizedBox(height: Insets.md),
                 SizedBox(
                   width: double.infinity,
-                  child: FilledButton(onPressed: _submit, child: const Text('Unlock')),
+                  child: FilledButton(onPressed: _submit, child: const TrText('Unlock')),
                 ),
               ],
             ),

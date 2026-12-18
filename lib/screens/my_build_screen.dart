@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/pc_build.dart';
 import '../models/product.dart';
@@ -38,13 +39,13 @@ class MyBuildScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(Radii.sm),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: Insets.xs),
-            child: Text(build.isEmpty ? 'My Build' : build.name, overflow: TextOverflow.ellipsis),
+            child: TrText(build.isEmpty ? 'My Build' : build.name, overflow: TextOverflow.ellipsis),
           ),
         ),
         actions: [
           if (!build.isEmpty)
             PopupMenuButton<String>(
-              tooltip: 'More',
+              tooltip: tr('More'),
               onSelected: (v) => switch (v) {
                 'rename' => _rename(context, build),
                 'budget' => showBudgetDialog(context),
@@ -52,9 +53,9 @@ class MyBuildScreen extends StatelessWidget {
                 _ => null,
               },
               itemBuilder: (_) => const [
-                PopupMenuItem(value: 'rename', child: Text('Rename')),
-                PopupMenuItem(value: 'budget', child: Text('Set budget')),
-                PopupMenuItem(value: 'clear', child: Text('Clear build')),
+                PopupMenuItem(value: 'rename', child: TrText('Rename')),
+                PopupMenuItem(value: 'budget', child: TrText('Set budget')),
+                PopupMenuItem(value: 'clear', child: TrText('Clear build')),
               ],
             ),
         ],
@@ -66,11 +67,11 @@ class MyBuildScreen extends StatelessWidget {
               message: 'Add components from the catalog, or let Smart Builder pick a compatible set for your budget.',
               action: Column(
                 children: [
-                  FilledButton(onPressed: () => context.go(AppRoutes.catalog), child: const Text('Browse catalog')),
+                  FilledButton(onPressed: () => context.go(AppRoutes.catalog), child: const TrText('Browse catalog')),
                   const SizedBox(height: Insets.sm),
                   TextButton(
                     onPressed: () => context.push(AppRoutes.smartBuilder),
-                    child: const Text('Use Smart Builder'),
+                    child: const TrText('Use Smart Builder'),
                   ),
                 ],
               ),
@@ -117,7 +118,7 @@ class MyBuildScreen extends StatelessWidget {
                     const SizedBox(height: Insets.md),
                     actions,
                     const SizedBox(height: Insets.xl),
-                    Text('Components', style: context.text.titleMedium),
+                    TrText('Components', style: context.text.titleMedium),
                     const SizedBox(height: Insets.sm),
                     components,
                     checks,
@@ -138,11 +139,11 @@ Future<void> _confirmClear(BuildContext context) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Clear this build?'),
-      content: const Text('All parts are removed from My Build. Saved builds are not affected.'),
+      title: const TrText('Clear this build?'),
+      content: const TrText('All parts are removed from My Build. Saved builds are not affected.'),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Clear')),
+        TextButton(onPressed: () => Navigator.pop(context, false), child: const TrText('Cancel')),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: const TrText('Clear')),
       ],
     ),
   );
@@ -164,7 +165,7 @@ class _Actions extends StatelessWidget {
           child: FilledButton.icon(
             onPressed: () => _save(context, isSaved),
             icon: Icon(isSaved ? Icons.bookmark_rounded : Icons.bookmark_add_outlined, size: 18),
-            label: Text(isSaved ? 'Update saved' : 'Save build', maxLines: 1, overflow: TextOverflow.ellipsis),
+            label: TrText(isSaved ? 'Update saved' : 'Save build', maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
         ),
         const SizedBox(width: Insets.sm),
@@ -173,7 +174,7 @@ class _Actions extends StatelessWidget {
             onPressed: () => context.push(AppRoutes.optimize),
             style: overBudget ? OutlinedButton.styleFrom(side: BorderSide(color: context.tokens.warning)) : null,
             icon: Icon(Icons.savings_outlined, size: 18, color: overBudget ? context.tokens.warning : null),
-            label: const Text('Optimize', maxLines: 1),
+            label: const TrText('Optimize', maxLines: 1),
           ),
         ),
       ],
@@ -185,7 +186,7 @@ class _Actions extends StatelessWidget {
     final name = await showNameDialog(
       context,
       title: isSaved ? 'Update saved build' : 'Save build',
-      initial: pcBuild.name == 'My Build' && !isSaved ? 'Build ${now.day}.${now.month}' : pcBuild.name,
+      initial: pcBuild.name == 'My Build' && !isSaved ? tr('Build {0}.{1}', [now.day, now.month]) : pcBuild.name,
     );
     if (name == null || !context.mounted) return;
     final buildProvider = context.read<BuildProvider>();
@@ -196,7 +197,7 @@ class _Actions extends StatelessWidget {
       ..showSnackBar(
         SnackBar(
           persist: false,
-          content: Text('Saved “$name”'),
+          content: TrText(tr('Saved “{0}”', [name])),
           action: SnackBarAction(label: 'Open', onPressed: () => context.go(AppRoutes.savedBuilds)),
         ),
       );
@@ -267,7 +268,7 @@ class _AllChecks extends StatelessWidget {
       child: ExpansionTile(
         tilePadding: EdgeInsets.zero,
         childrenPadding: EdgeInsets.zero,
-        title: Text('All compatibility checks (${results.length})', style: context.text.labelLarge),
+        title: TrText(tr('All compatibility checks ({0})', [results.length]), style: context.text.labelLarge),
         children: [CompatibilityList(results: results)],
       ),
     );
@@ -287,17 +288,17 @@ Future<String?> showNameDialog(BuildContext context, {required String title, Str
         }
 
         return AlertDialog(
-          title: Text(title),
+          title: TrText(title),
           content: TextField(
             controller: controller,
             autofocus: true,
             maxLength: 40,
-            decoration: const InputDecoration(hintText: 'Build name'),
+            decoration: InputDecoration(hintText: tr('Build name')),
             onSubmitted: (_) => submit(),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-            FilledButton(onPressed: submit, child: const Text('Save')),
+            TextButton(onPressed: () => Navigator.pop(context), child: const TrText('Cancel')),
+            FilledButton(onPressed: submit, child: const TrText('Save')),
           ],
         );
       },
@@ -313,7 +314,7 @@ Future<void> showBudgetDialog(BuildContext context) async {
     builder: (_) => TextControllerScope(
       initialText: provider.budget?.round().toString() ?? '',
       builder: (context, controller) => AlertDialog(
-        title: const Text('Budget'),
+        title: const TrText('Budget'),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -323,7 +324,7 @@ Future<void> showBudgetDialog(BuildContext context) async {
                 controller: controller,
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                decoration: const InputDecoration(suffixText: '₸', hintText: 'e.g. 500000'),
+                decoration: InputDecoration(suffixText: '₸', hintText: tr('e.g. 500000')),
               ),
               const SizedBox(height: Insets.md),
               Wrap(
@@ -332,7 +333,7 @@ Future<void> showBudgetDialog(BuildContext context) async {
                 children: [
                   for (final preset in kBudgetPresets)
                     ActionChip(
-                      label: Text(Formatters.kzt(preset)),
+                      label: TrText(Formatters.kzt(preset)),
                       onPressed: () => controller.text = preset.round().toString(),
                     ),
                 ],
@@ -341,13 +342,13 @@ Future<void> showBudgetDialog(BuildContext context) async {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, -1.0), child: const Text('Remove')),
+          TextButton(onPressed: () => Navigator.pop(context, -1.0), child: const TrText('Remove')),
           FilledButton(
             onPressed: () {
               final value = double.tryParse(controller.text);
               Navigator.pop(context, value != null && value > 0 ? value : null);
             },
-            child: const Text('Apply'),
+            child: const TrText('Apply'),
           ),
         ],
       ),

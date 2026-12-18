@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/product.dart';
 import '../models/user_preferences.dart';
@@ -91,7 +92,7 @@ class _TopBar extends StatelessWidget {
           Icon(Icons.memory_rounded, size: 22, color: context.colors.primary),
           const SizedBox(width: Insets.sm),
           Expanded(
-            child: Text(
+            child: TrText(
               'PCBuilder',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -99,22 +100,22 @@ class _TopBar extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'Search components',
+            tooltip: tr('Search components'),
             icon: const Icon(Icons.search_rounded),
             onPressed: () => context.go(AppRoutes.catalog),
           ),
           IconButton(
-            tooltip: 'Favorites',
+            tooltip: tr('Favorites'),
             icon: Badge(
               isLabelVisible: favorites > 0,
               backgroundColor: context.colors.primary,
-              label: Text('$favorites'),
+              label: TrText('$favorites'),
               child: const Icon(Icons.favorite_border_rounded),
             ),
             onPressed: () => context.push(AppRoutes.favorites),
           ),
           IconButton(
-            tooltip: 'Settings',
+            tooltip: tr('Settings'),
             icon: const Icon(Icons.settings_outlined),
             onPressed: () => context.push(AppRoutes.settings),
           ),
@@ -137,9 +138,9 @@ class _CurrentBuildPanel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Start a new build', style: context.text.titleMedium),
+            TrText('Start a new build', style: context.text.titleMedium),
             const SizedBox(height: Insets.xs),
-            Text(
+            TrText(
               'Pick parts from the catalog, or let Smart Builder choose a compatible set for your budget.',
               style: context.text.bodyMedium?.copyWith(color: context.tokens.textSecondary),
             ),
@@ -149,14 +150,14 @@ class _CurrentBuildPanel extends StatelessWidget {
                 Expanded(
                   child: FilledButton(
                     onPressed: () => context.go(AppRoutes.catalog),
-                    child: const Text('Start building'),
+                    child: const TrText('Start building'),
                   ),
                 ),
                 const SizedBox(width: Insets.sm),
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => context.push(AppRoutes.smartBuilder),
-                    child: const Text('Smart Builder'),
+                    child: const TrText('Smart Builder'),
                   ),
                 ),
               ],
@@ -175,23 +176,21 @@ class _CurrentBuildPanel extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text('Current build', style: AppText.caption(context))),
+              Expanded(child: TrText('Current build', style: AppText.caption(context))),
               StatusLabel(
                 status: status,
-                label: status == CompatibilityStatus.compatible
-                    ? 'Compatible'
-                    : '$problems ${problems == 1 ? 'issue' : 'issues'}',
+                label: status == CompatibilityStatus.compatible ? 'Compatible' : tr('Issues: {0}', [problems]),
               ),
             ],
           ),
           const SizedBox(height: Insets.xs),
-          Text(build.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleMedium),
+          TrText(build.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleMedium),
           const SizedBox(height: Insets.md),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Expanded(child: Text(Formatters.kzt(build.totalPrice), style: AppText.price(context, size: 22))),
-              Text('${build.componentCount} of 8 components', style: AppText.spec(context)),
+              Expanded(child: TrText(Formatters.kzt(build.totalPrice), style: AppText.price(context, size: 22))),
+              TrText(tr('{0} of 8 components', [build.componentCount]), style: AppText.spec(context)),
             ],
           ),
           if (build.budget != null) ...[
@@ -199,7 +198,7 @@ class _CurrentBuildPanel extends StatelessWidget {
             BudgetProgressBar(total: build.totalPrice, budget: build.budget),
           ],
           const SizedBox(height: Insets.lg),
-          FilledButton(onPressed: () => context.go(AppRoutes.myBuild), child: const Text('Continue building')),
+          FilledButton(onPressed: () => context.go(AppRoutes.myBuild), child: const TrText('Continue building')),
         ],
       ),
     );
@@ -236,8 +235,8 @@ class _QuickActions extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(title, style: context.text.titleSmall),
-                            Text(subtitle, style: context.text.bodySmall),
+                            TrText(title, style: context.text.titleSmall),
+                            TrText(subtitle, style: context.text.bodySmall),
                           ],
                         ),
                       ),
@@ -283,13 +282,13 @@ class _Categories extends StatelessWidget {
                   const SizedBox(height: Insets.xs),
                   IconTile(icon: c.icon, size: 48),
                   const SizedBox(height: Insets.sm - 2),
-                  Text(
+                  TrText(
                     c.apiName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: context.text.labelLarge?.copyWith(fontSize: 13),
                   ),
-                  Text(count > 0 ? '$count' : ' ', style: context.text.labelSmall),
+                  TrText(count > 0 ? '$count' : ' ', style: context.text.labelSmall),
                 ],
               ),
             ),
@@ -333,8 +332,8 @@ class _Recommended extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(title, style: context.text.titleSmall),
-                          Text('Up to ${Formatters.kzt(budget)}', style: AppText.spec(context)),
+                          TrText(title, style: context.text.titleSmall),
+                          TrText(tr('Up to {0}', [Formatters.kzt(budget)]), style: AppText.spec(context)),
                         ],
                       ),
                     ),

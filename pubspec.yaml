@@ -10,6 +10,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Material texts (dialogs, buttons) in Russian and Kazakh
+  flutter_localizations:
+    sdk: flutter
 
   cupertino_icons: ^1.0.8
   # State management (ChangeNotifier + context.watch / context.read)

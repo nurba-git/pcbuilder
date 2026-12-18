@@ -6,6 +6,7 @@ import '../models/product.dart';
 import '../models/user_preferences.dart';
 import '../utils/formatters.dart';
 import 'compatibility_service.dart';
+import '../l10n/tr.dart';
 
 /// How much each part matters for a purpose (weights sum to 1.0) plus how
 /// strongly a lower price is preferred.
@@ -229,7 +230,10 @@ class SmartBuilderService {
     if (best != null) {
       return BuilderResult(
         success: true,
-        message: 'Best ${prefs.purpose.label.toLowerCase()} configuration within ${Formatters.kzt(prefs.budget)}.',
+        message: tr('Best {0} configuration within {1}.', [
+          tr(prefs.purpose.label).toLowerCase(),
+          Formatters.kzt(prefs.budget),
+        ]),
         build: best.build,
         score: best.score,
         compatibility: best.results,
@@ -244,20 +248,25 @@ class SmartBuilderService {
     if (cheapest == null) {
       return BuilderResult(
         success: false,
-        message:
-            'The catalog has no fully compatible ${prefs.purpose.label.toLowerCase()} configuration '
-            'with the selected preferences. Try "Any" brand, a lower game quality, or reload the catalog.',
+        message: tr(
+          'The catalog has no fully compatible {0} configuration with the selected preferences. Try "Any" brand, a lower game quality, or reload the catalog.',
+          [tr(prefs.purpose.label).toLowerCase()],
+        ),
       );
     }
     final price = cheapest.build.totalPrice;
     return BuilderResult(
       success: false,
       cheapestPossible: price,
-      message:
-          'No compatible ${prefs.purpose.label.toLowerCase()} configuration fits '
-          '${Formatters.kzt(prefs.budget)}. The cheapest compatible option in the catalog costs '
-          '${Formatters.kzt(price)} (${Formatters.kzt(price - prefs.budget)} more). '
-          'Increase the budget, change the purpose or remove brand preferences.',
+      message: tr(
+        'No compatible {0} configuration fits {1}. The cheapest compatible option in the catalog costs {2} ({3} more). Increase the budget, change the purpose or remove brand preferences.',
+        [
+          tr(prefs.purpose.label).toLowerCase(),
+          Formatters.kzt(prefs.budget),
+          Formatters.kzt(price),
+          Formatters.kzt(price - prefs.budget),
+        ],
+      ),
     );
   }
 
@@ -420,19 +429,32 @@ class SmartBuilderService {
     final storage = build[ComponentCategory.storage];
     String pct(double v) => '${(v * 100).round()}%';
     return [
-      'Purpose "${prefs.purpose.label}": scoring weights CPU ${pct(w.cpu)}, GPU ${pct(w.gpu)}, '
-          'RAM ${pct(w.ram)}, storage ${pct(w.storage)}.',
-      if (cpu != null) 'CPU: ${cpu.name} (relative tier ${cpu.tier}/10).',
+      tr('Purpose "{0}": scoring weights CPU {1}, GPU {2}, RAM {3}, storage {4}.', [
+        tr(prefs.purpose.label),
+        pct(w.cpu),
+        pct(w.gpu),
+        pct(w.ram),
+        pct(w.storage),
+      ]),
+      if (cpu != null) tr('CPU: {0} (relative tier {1}/10).', [cpu.name, cpu.tier]),
       if (gpu != null)
-        'GPU: ${gpu.name} (relative tier ${gpu.tier}/10).'
+        tr('GPU: {0} (relative tier {1}/10).', [gpu.name, gpu.tier])
       else
-        'No graphics card: the CPU\'s integrated graphics are enough for ${prefs.purpose.label.toLowerCase()}.',
+        tr('No graphics card: the CPU\'s integrated graphics are enough for {0}.', [
+          tr(prefs.purpose.label).toLowerCase(),
+        ]),
       if (ram != null)
-        'RAM: ${ram.specInt('capacity')} GB (minimum ${w.minRamGb} GB, recommended ${w.recommendedRamGb} GB for this purpose).',
-      if (storage != null) 'Storage: ${storage.name} - ${storage.specString('interface')}.',
-      'Cooler, case and PSU are the cheapest parts that pass every compatibility check '
-          '(PSU sized with a ${((CompatibilityService.psuSafetyMargin - 1) * 100).round()}% safety margin).',
-      'Total ${Formatters.kzt(build.totalPrice)} of ${Formatters.kzt(prefs.budget)} budget.',
+        tr('RAM: {0} GB (minimum {1} GB, recommended {2} GB for this purpose).', [
+          ram.specInt('capacity'),
+          w.minRamGb,
+          w.recommendedRamGb,
+        ]),
+      if (storage != null) tr('Storage: {0} - {1}.', [storage.name, storage.specString('interface')]),
+      tr(
+        'Cooler, case and PSU are the cheapest parts that pass every compatibility check (PSU sized with a {0}% safety margin).',
+        [((CompatibilityService.psuSafetyMargin - 1) * 100).round()],
+      ),
+      tr('Total {0} of {1} budget.', [Formatters.kzt(build.totalPrice), Formatters.kzt(prefs.budget)]),
     ];
   }
 }
@@ -446,30 +468,50 @@ Map<ComponentCategory, String> _reasons(PcBuild build, UserPreferences prefs) {
   final psu = build[ComponentCategory.psu];
   final power = const CompatibilityService().estimatePower(build);
   String pct(double v) => '${(v * 100).round()}%';
-  final purpose = prefs.purpose.label.toLowerCase();
+  final purpose = tr(prefs.purpose.label).toLowerCase();
   return {
     if (cpu != null)
-      ComponentCategory.cpu:
-          'Tier ${cpu.tier}/10 with ${cpu.specInt('cores') ?? '?'} cores. The CPU carries ${pct(w.cpu)} of the '
-          '$purpose score${prefs.minCpuTier > 0 ? ' and meets the selected games (tier ≥ ${prefs.minCpuTier})' : ''}.',
+      ComponentCategory.cpu: tr('Tier {0}/10 with {1} cores. The CPU carries {2} of the {3} score{4}.', [
+        cpu.tier,
+        cpu.specInt('cores') ?? '?',
+        pct(w.cpu),
+        purpose,
+        prefs.minCpuTier > 0 ? tr(' and meets the selected games (tier ≥ {0})', [prefs.minCpuTier]) : '',
+      ]),
     if (gpu != null)
-      ComponentCategory.gpu:
-          'Tier ${gpu.tier}/10, ${gpu.specInt('vram') ?? '?'} GB VRAM. The GPU carries ${pct(w.gpu)} of the $purpose score'
-          '${prefs.minGpuTier > 0 ? ' and meets the selected games and resolution (tier ≥ ${prefs.minGpuTier})' : ''}.',
-    ComponentCategory.motherboard:
-        'Matches the CPU socket${cpu?.specString('socket') != null ? ' (${cpu!.specString('socket')})' : ''} and memory '
-        'type; the cheapest compatible board for this combination.',
+      ComponentCategory.gpu: tr('Tier {0}/10, {1} GB VRAM. The GPU carries {2} of the {3} score{4}.', [
+        gpu.tier,
+        gpu.specInt('vram') ?? '?',
+        pct(w.gpu),
+        purpose,
+        prefs.minGpuTier > 0 ? tr(' and meets the selected games and resolution (tier ≥ {0})', [prefs.minGpuTier]) : '',
+      ]),
+    ComponentCategory.motherboard: tr(
+      'Matches the CPU socket{0} and memory type; the cheapest compatible board for this combination.',
+      [cpu?.specString('socket') != null ? ' (${cpu!.specString('socket')})' : ''],
+    ),
     if (ram != null)
-      ComponentCategory.ram:
-          '${ram.specInt('capacity')} GB: at least the ${math.max(w.minRamGb, prefs.minRamGb)} GB needed, '
-          '${w.recommendedRamGb} GB recommended for $purpose.',
+      ComponentCategory.ram: tr('{0} GB: at least the {1} GB needed, {2} GB recommended for {3}.', [
+        ram.specInt('capacity'),
+        math.max(w.minRamGb, prefs.minRamGb),
+        w.recommendedRamGb,
+        purpose,
+      ]),
     if (storage != null)
-      ComponentCategory.storage:
-          '${storage.specString('interface')} drive with ${storage.specInt('capacity')} GB for the OS and apps.',
+      ComponentCategory.storage: tr('{0} drive with {1} GB for the OS and apps.', [
+        storage.specString('interface'),
+        storage.specInt('capacity'),
+      ]),
     if (psu != null)
-      ComponentCategory.psu:
-          '${psu.specInt('wattage')} W ≥ ${power.recommendedPsu} W recommended (estimated draw ~${power.totalWatts} W '
-          '+ ${((CompatibilityService.psuSafetyMargin - 1) * 100).round()}% margin), with the right GPU cables.',
+      ComponentCategory.psu: tr(
+        '{0} W ≥ {1} W recommended (estimated draw ~{2} W + {3}% margin), with the right GPU cables.',
+        [
+          psu.specInt('wattage'),
+          power.recommendedPsu,
+          power.totalWatts,
+          ((CompatibilityService.psuSafetyMargin - 1) * 100).round(),
+        ],
+      ),
     ComponentCategory.pcCase: 'Cheapest case that fits the board, the GPU length and the cooler height.',
     ComponentCategory.cooler: build[ComponentCategory.cooler] == null
         ? 'The boxed cooler is enough for this CPU at this purpose.'

@@ -1,3 +1,4 @@
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/pc_build.dart';
 import '../models/product.dart';
@@ -134,9 +135,9 @@ class CompatibilityService {
           code: 'incomplete',
           status: CompatibilityStatus.warning,
           title: 'Build is not complete',
-          description:
-              'Missing: ${incomplete.map((c) => c.label).join(', ')}. '
-              'Full compatibility cannot be confirmed until all parts are selected.',
+          description: tr('Missing: {0}. Full compatibility cannot be confirmed until all parts are selected.', [
+            incomplete.map((c) => tr(c.label)).join(', '),
+          ]),
           solution: 'Add the missing components from the catalog or use Smart Builder.',
         ),
       );
@@ -169,7 +170,7 @@ class CompatibilityService {
     code: code,
     status: CompatibilityStatus.warning,
     title: title,
-    description: 'Not enough information: $what is not specified, so compatibility cannot be verified.',
+    description: tr('Not enough information: {0} is not specified, so compatibility cannot be verified.', [tr(what)]),
     solution: 'Check the manufacturer\'s specification page before buying.',
   );
 
@@ -185,15 +186,15 @@ class CompatibilityService {
         code: 'socket',
         status: CompatibilityStatus.compatible,
         title: 'CPU socket matches',
-        description: '${cpu.name} and ${board.name} both use $cpuSocket.',
+        description: tr('{0} and {1} both use {2}.', [cpu.name, board.name, cpuSocket]),
       );
     }
     return CompatibilityResult(
       code: 'socket',
       status: CompatibilityStatus.incompatible,
       title: 'CPU socket mismatch',
-      description: 'An $cpuSocket processor cannot be installed in an $boardSocket motherboard.',
-      solution: 'Select a motherboard with the $cpuSocket socket that supports ${cpu.name}.',
+      description: tr('An {0} processor cannot be installed in an {1} motherboard.', [cpuSocket, boardSocket]),
+      solution: tr('Select a motherboard with the {0} socket that supports {1}.', [cpuSocket, cpu.name]),
     );
   }
 
@@ -208,8 +209,8 @@ class CompatibilityService {
         code: 'chipset',
         status: CompatibilityStatus.incompatible,
         title: 'Chipset does not support this CPU',
-        description: 'The $chipset chipset is not on the supported list for ${cpu.name}.',
-        solution: 'Choose a board with one of: ${supported.join(', ')}.',
+        description: tr('The {0} chipset is not on the supported list for {1}.', [chipset, cpu.name]),
+        solution: tr('Choose a board with one of: {0}.', [supported.join(', ')]),
       );
     }
     final bios = cpu.specList('biosUpdateChipsets') ?? const [];
@@ -218,7 +219,7 @@ class CompatibilityService {
         code: 'chipset',
         status: CompatibilityStatus.warning,
         title: 'BIOS update may be required',
-        description: '$chipset boards support ${cpu.name}, but older boards may need a BIOS update first.',
+        description: tr('{0} boards support {1}, but older boards may need a BIOS update first.', [chipset, cpu.name]),
         solution: 'Buy a board with a recent BIOS or one with BIOS Flashback, or pick a newer chipset.',
       );
     }
@@ -226,7 +227,7 @@ class CompatibilityService {
       code: 'chipset',
       status: CompatibilityStatus.compatible,
       title: 'Chipset supports the CPU',
-      description: 'The $chipset chipset supports ${cpu.name}.',
+      description: tr('The {0} chipset supports {1}.', [chipset, cpu.name]),
     );
   }
 
@@ -242,17 +243,18 @@ class CompatibilityService {
         code: 'memory_type',
         status: CompatibilityStatus.compatible,
         title: 'Memory type matches',
-        description: 'The motherboard and RAM both use $ramType.',
+        description: tr('The motherboard and RAM both use {0}.', [ramType]),
       );
     }
     return CompatibilityResult(
       code: 'memory_type',
       status: CompatibilityStatus.incompatible,
       title: 'RAM type mismatch',
-      description:
-          'The motherboard supports $boardType, but the selected RAM is $ramType. '
-          'DDR4 and DDR5 modules are physically different and cannot be swapped.',
-      solution: 'Select $boardType memory or a motherboard that supports $ramType.',
+      description: tr(
+        'The motherboard supports {0}, but the selected RAM is {1}. DDR4 and DDR5 modules are physically different and cannot be swapped.',
+        [boardType, ramType],
+      ),
+      solution: tr('Select {0} memory or a motherboard that supports {1}.', [boardType, ramType]),
     );
   }
 
@@ -269,8 +271,8 @@ class CompatibilityService {
         code: 'memory_slots',
         status: CompatibilityStatus.incompatible,
         title: 'Not enough memory slots',
-        description: 'The RAM kit has $modules modules, but the motherboard has only $slots slots.',
-        solution: 'Choose a kit with $slots or fewer modules (e.g. 2x32 GB instead of 4x16 GB).',
+        description: tr('The RAM kit has {0} modules, but the motherboard has only {1} slots.', [modules, slots]),
+        solution: tr('Choose a kit with {0} or fewer modules (e.g. 2x32 GB instead of 4x16 GB).', [slots]),
       );
     }
     if (maxMemory != null && capacity != null && capacity > maxMemory) {
@@ -278,7 +280,7 @@ class CompatibilityService {
         code: 'memory_slots',
         status: CompatibilityStatus.incompatible,
         title: 'Too much memory',
-        description: 'The motherboard supports up to $maxMemory GB, the kit is $capacity GB.',
+        description: tr('The motherboard supports up to {0} GB, the kit is {1} GB.', [maxMemory, capacity]),
         solution: 'Choose a smaller kit or a motherboard that supports more memory.',
       );
     }
@@ -286,9 +288,11 @@ class CompatibilityService {
       code: 'memory_slots',
       status: CompatibilityStatus.compatible,
       title: 'Memory fits',
-      description:
-          '$modules of $slots slots used'
-          '${capacity != null ? ' ($capacity GB${maxMemory != null ? ' of max $maxMemory GB' : ''})' : ''}.',
+      description: tr('{0} of {1} slots used{2}.', [
+        modules,
+        slots,
+        capacity != null ? ' ($capacity GB${maxMemory != null ? ' / $maxMemory GB' : ''})' : '',
+      ]),
     );
   }
 
@@ -303,16 +307,16 @@ class CompatibilityService {
       return CompatibilityResult(
         code: 'cpu_memory',
         status: CompatibilityStatus.compatible,
-        title: 'CPU supports $ramType',
-        description: '${cpu.name} supports ${supported.join(' / ')} memory.',
+        title: tr('CPU supports {0}', [ramType]),
+        description: tr('{0} supports {1} memory.', [cpu.name, supported.join(' / ')]),
       );
     }
     return CompatibilityResult(
       code: 'cpu_memory',
       status: CompatibilityStatus.incompatible,
-      title: 'CPU does not support $ramType',
-      description: '${cpu.name} supports only ${supported.join(' / ')}.',
-      solution: 'Select ${supported.join(' or ')} memory.',
+      title: tr('CPU does not support {0}', [ramType]),
+      description: tr('{0} supports only {1}.', [cpu.name, supported.join(' / ')]),
+      solution: tr('Select {0} memory.', [supported.join(' / ')]),
     );
   }
 
@@ -328,15 +332,15 @@ class CompatibilityService {
         code: 'form_factor',
         status: CompatibilityStatus.compatible,
         title: 'Motherboard fits the case',
-        description: '${pcCase.name} supports $form motherboards.',
+        description: tr('{0} supports {1} motherboards.', [pcCase.name, form]),
       );
     }
     return CompatibilityResult(
       code: 'form_factor',
       status: CompatibilityStatus.incompatible,
       title: 'Motherboard does not fit the case',
-      description: '${pcCase.name} supports ${supported.join(', ')}, but the board is $form.',
-      solution: 'Choose a case that supports $form or a smaller motherboard.',
+      description: tr('{0} supports {1}, but the board is {2}.', [pcCase.name, supported.join(', '), form]),
+      solution: tr('Choose a case that supports {0} or a smaller motherboard.', [form]),
     );
   }
 
@@ -351,7 +355,7 @@ class CompatibilityService {
         code: 'gpu_length',
         status: CompatibilityStatus.incompatible,
         title: 'Graphics card is too long',
-        description: 'The GPU is $length mm, but the case fits cards up to $max mm.',
+        description: tr('The GPU is {0} mm, but the case fits cards up to {1} mm.', [length, max]),
         solution: 'Choose a shorter graphics card or a larger case.',
       );
     }
@@ -360,8 +364,11 @@ class CompatibilityService {
         code: 'gpu_length',
         status: CompatibilityStatus.warning,
         title: 'Very tight GPU fit',
-        description:
-            'Only ${max - length} mm of clearance ($length of $max mm). Front fans or a radiator may block it.',
+        description: tr('Only {0} mm of clearance ({1} of {2} mm). Front fans or a radiator may block it.', [
+          max - length,
+          length,
+          max,
+        ]),
         solution: 'Check the case manual for clearance with front fans installed.',
       );
     }
@@ -369,7 +376,7 @@ class CompatibilityService {
       code: 'gpu_length',
       status: CompatibilityStatus.compatible,
       title: 'Graphics card fits',
-      description: '$length mm card in a case that fits up to $max mm.',
+      description: tr('{0} mm card in a case that fits up to {1} mm.', [length, max]),
     );
   }
 
@@ -385,15 +392,15 @@ class CompatibilityService {
         code: 'cooler_socket',
         status: CompatibilityStatus.compatible,
         title: 'Cooler supports the socket',
-        description: '${cooler.name} can be mounted on $socket.',
+        description: tr('{0} can be mounted on {1}.', [cooler.name, socket]),
       );
     }
     return CompatibilityResult(
       code: 'cooler_socket',
       status: CompatibilityStatus.incompatible,
       title: 'Cooler does not fit the CPU socket',
-      description: '${cooler.name} supports ${supported.join(', ')}, not $socket.',
-      solution: 'Choose a cooler with an $socket mounting kit.',
+      description: tr('{0} supports {1}, not {2}.', [cooler.name, supported.join(', '), socket]),
+      solution: tr('Choose a cooler with an {0} mounting kit.', [socket]),
     );
   }
 
@@ -408,17 +415,18 @@ class CompatibilityService {
         code: 'cooler_capacity',
         status: CompatibilityStatus.warning,
         title: 'Cooler may be too weak',
-        description:
-            'The CPU can draw up to ${cpuPower.round()} W, the cooler is rated for ${rating.round()} W. '
-            'The CPU will work but may run hot and reduce its boost clocks.',
-        solution: 'Choose a cooler rated for at least ${cpuPower.round()} W.',
+        description: tr(
+          'The CPU can draw up to {0} W, the cooler is rated for {1} W. The CPU will work but may run hot and reduce its boost clocks.',
+          [cpuPower.round(), rating.round()],
+        ),
+        solution: tr('Choose a cooler rated for at least {0} W.', [cpuPower.round()]),
       );
     }
     return CompatibilityResult(
       code: 'cooler_capacity',
       status: CompatibilityStatus.compatible,
       title: 'Cooling capacity is sufficient',
-      description: 'Cooler rated ${rating.round()} W for a CPU drawing up to ${cpuPower.round()} W.',
+      description: tr('Cooler rated {0} W for a CPU drawing up to {1} W.', [rating.round(), cpuPower.round()]),
     );
   }
 
@@ -435,14 +443,14 @@ class CompatibilityService {
               code: 'cooler_fit',
               status: CompatibilityStatus.compatible,
               title: 'Radiator fits the case',
-              description: '$radiator mm radiator, case supports up to $maxRadiator mm.',
+              description: tr('{0} mm radiator, case supports up to {1} mm.', [radiator, maxRadiator]),
             )
           : CompatibilityResult(
               code: 'cooler_fit',
               status: CompatibilityStatus.incompatible,
               title: 'Radiator does not fit',
-              description: 'The case supports radiators up to $maxRadiator mm, this one is $radiator mm.',
-              solution: 'Choose a smaller AIO or a case with $radiator mm radiator support.',
+              description: tr('The case supports radiators up to {0} mm, this one is {1} mm.', [maxRadiator, radiator]),
+              solution: tr('Choose a smaller AIO or a case with {0} mm radiator support.', [radiator]),
             );
     }
     final height = cooler.specInt('height');
@@ -455,7 +463,7 @@ class CompatibilityService {
         code: 'cooler_fit',
         status: CompatibilityStatus.incompatible,
         title: 'Cooler is too tall for the case',
-        description: 'The cooler is $height mm tall, the case allows $maxHeight mm.',
+        description: tr('The cooler is {0} mm tall, the case allows {1} mm.', [height, maxHeight]),
         solution: 'Choose a lower cooler or a wider case.',
       );
     }
@@ -463,7 +471,7 @@ class CompatibilityService {
       code: 'cooler_fit',
       status: CompatibilityStatus.compatible,
       title: 'Cooler fits the case',
-      description: '$height mm cooler, case allows up to $maxHeight mm.',
+      description: tr('{0} mm cooler, case allows up to {1} mm.', [height, maxHeight]),
     );
   }
 
@@ -477,15 +485,15 @@ class CompatibilityService {
         code: 'cooler_missing',
         status: CompatibilityStatus.compatible,
         title: 'Boxed cooler included',
-        description: '${cpu.name} ships with a cooler. An aftermarket cooler is optional.',
+        description: tr('{0} ships with a cooler. An aftermarket cooler is optional.', [cpu.name]),
       );
     }
     return CompatibilityResult(
       code: 'cooler_missing',
       status: CompatibilityStatus.incompatible,
       title: 'CPU cooler required',
-      description: '${cpu.name} is sold without a cooler and cannot run without one.',
-      solution: 'Add a CPU cooler that supports ${cpu.specString('socket') ?? 'this socket'}.',
+      description: tr('{0} is sold without a cooler and cannot run without one.', [cpu.name]),
+      solution: tr('Add a CPU cooler that supports {0}.', [cpu.specString('socket') ?? 'this socket']),
     );
   }
 
@@ -499,14 +507,14 @@ class CompatibilityService {
         code: 'display',
         status: CompatibilityStatus.compatible,
         title: 'Integrated graphics available',
-        description: '${cpu.name} has integrated graphics, so a graphics card is optional for office work.',
+        description: tr('{0} has integrated graphics, so a graphics card is optional for office work.', [cpu.name]),
       );
     }
     return CompatibilityResult(
       code: 'display',
       status: CompatibilityStatus.incompatible,
       title: 'No video output',
-      description: '${cpu.name} has no integrated graphics, so the PC needs a graphics card to show an image.',
+      description: tr('{0} has no integrated graphics, so the PC needs a graphics card to show an image.', [cpu.name]),
       solution: 'Add a graphics card or choose a CPU with integrated graphics.',
     );
   }
@@ -522,22 +530,22 @@ class CompatibilityService {
     final slots = board.specInt(slotKey);
     final slotName = isM2 ? 'M.2 slots' : 'SATA ports';
     if (slots == null) {
-      return _unknown('storage', 'Storage interface', 'the number of $slotName');
+      return _unknown('storage', 'Storage interface', tr('the number of {0}', [tr(slotName)]));
     }
     if (slots == 0) {
       return CompatibilityResult(
         code: 'storage',
         status: CompatibilityStatus.incompatible,
-        title: 'No $slotName on the motherboard',
-        description: 'The drive uses $interface, but the motherboard has no $slotName.',
-        solution: 'Choose a ${isM2 ? 'SATA' : 'M.2'} drive or another motherboard.',
+        title: tr('No {0} on the motherboard', [tr(slotName)]),
+        description: tr('The drive uses {0}, but the motherboard has no {1}.', [interface, tr(slotName)]),
+        solution: tr('Choose a {0} drive or another motherboard.', [isM2 ? 'SATA' : 'M.2']),
       );
     }
     return CompatibilityResult(
       code: 'storage',
       status: CompatibilityStatus.compatible,
       title: 'Storage interface supported',
-      description: '$interface drive, motherboard has $slots $slotName.',
+      description: tr('{0} drive, motherboard has {1} {2}.', [interface, slots, tr(slotName)]),
     );
   }
 
@@ -555,8 +563,8 @@ class CompatibilityService {
           code: 'psu_capacity',
           status: CompatibilityStatus.incompatible,
           title: 'Power supply is too weak',
-          description: 'Estimated peak draw is ~${power.totalWatts} W, but the PSU provides only $watts W.',
-          solution: 'Choose a PSU of at least ${power.recommendedPsu} W.',
+          description: tr('Estimated peak draw is ~{0} W, but the PSU provides only {1} W.', [power.totalWatts, watts]),
+          solution: tr('Choose a PSU of at least {0} W.', [power.recommendedPsu]),
         ),
       );
     } else if (watts < power.recommendedPsu) {
@@ -565,11 +573,11 @@ class CompatibilityService {
           code: 'psu_capacity',
           status: CompatibilityStatus.warning,
           title: 'Low power supply headroom',
-          description:
-              'Estimated draw ~${power.totalWatts} W; recommended ${power.recommendedPsu} W '
-              '(+${((psuSafetyMargin - 1) * 100).round()}% safety margin or GPU maker recommendation). '
-              'The PSU is $watts W.',
-          solution: 'A ${power.recommendedPsu} W PSU is recommended for stability and future upgrades.',
+          description: tr(
+            'Estimated draw ~{0} W; recommended {1} W (+{2}% safety margin or GPU maker recommendation). The PSU is {3} W.',
+            [power.totalWatts, power.recommendedPsu, ((psuSafetyMargin - 1) * 100).round(), watts],
+          ),
+          solution: tr('A {0} W PSU is recommended for stability and future upgrades.', [power.recommendedPsu]),
         ),
       );
     } else {
@@ -579,10 +587,15 @@ class CompatibilityService {
           status: power.missingData ? CompatibilityStatus.warning : CompatibilityStatus.compatible,
           title: 'Power supply capacity',
           description: power.missingData
-              ? 'Some power data is missing; using defaults the estimate is ~${power.totalWatts} W '
-                    'for a $watts W PSU. This is an estimate only.'
-              : 'Estimated peak draw ~${power.totalWatts} W (estimate), recommended ${power.recommendedPsu} W, '
-                    'PSU provides $watts W.',
+              ? tr(
+                  'Some power data is missing; using defaults the estimate is ~{0} W for a {1} W PSU. This is an estimate only.',
+                  [power.totalWatts, watts],
+                )
+              : tr('Estimated peak draw ~{0} W (estimate), recommended {1} W, PSU provides {2} W.', [
+                  power.totalWatts,
+                  power.recommendedPsu,
+                  watts,
+                ]),
           solution: power.missingData ? 'Verify component power ratings with the manufacturers.' : null,
         ),
       );
@@ -606,8 +619,8 @@ class CompatibilityService {
         code: 'psu_connectors',
         status: CompatibilityStatus.incompatible,
         title: 'Not enough PCIe power cables',
-        description: 'The GPU needs $needs8 x 8-pin PCIe connectors, the PSU has $has8.',
-        solution: 'Choose a PSU with at least $needs8 PCIe 8-pin connectors.',
+        description: tr('The GPU needs {0} x 8-pin PCIe connectors, the PSU has {1}.', [needs8, has8]),
+        solution: tr('Choose a PSU with at least {0} PCIe 8-pin connectors.', [needs8]),
       );
     }
     if (needs16 && !has16) {
@@ -635,9 +648,9 @@ class CompatibilityService {
       code: 'psu_connectors',
       status: CompatibilityStatus.compatible,
       title: 'GPU power connectors available',
-      description:
-          'The PSU provides the connectors the GPU needs '
-          '(${(gpu.specList('powerConnectors') ?? const []).join(', ')}).',
+      description: tr('The PSU provides the connectors the GPU needs ({0}).', [
+        (gpu.specList('powerConnectors') ?? const []).join(', '),
+      ]),
     );
   }
 
@@ -646,8 +659,8 @@ class CompatibilityService {
     if (results.isEmpty) return 'Add components to check compatibility';
     final red = results.where((r) => r.status == CompatibilityStatus.incompatible).length;
     final yellow = results.where((r) => r.status == CompatibilityStatus.warning).length;
-    if (red > 0) return '$red incompatible ${red == 1 ? 'issue' : 'issues'}';
-    if (yellow > 0) return '$yellow ${yellow == 1 ? 'warning' : 'warnings'}';
+    if (red > 0) return tr('Incompatible: {0}', [red]);
+    if (yellow > 0) return tr('Warnings: {0}', [yellow]);
     return 'All parts compatible';
   }
 

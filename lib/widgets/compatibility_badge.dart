@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../themes/app_theme.dart';
 import 'ui.dart';
@@ -53,7 +54,7 @@ class _CompatibilityTileState extends State<CompatibilityTile> {
                 Icon(r.status.icon, size: 16, color: color),
                 const SizedBox(width: Insets.sm),
                 Expanded(
-                  child: Text(
+                  child: TrText(
                     r.title,
                     style: TextStyle(
                       fontSize: widget.dense ? 13 : 14,
@@ -81,7 +82,7 @@ class _CompatibilityTileState extends State<CompatibilityTile> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(r.description, style: context.text.bodySmall),
+                          TrText(r.description, style: context.text.bodySmall),
                           if (r.solution != null) ...[
                             const SizedBox(height: Insets.xs),
                             Text.rich(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/pc_build.dart';
 import '../services/compatibility_service.dart';
@@ -42,7 +43,7 @@ class BuildSummaryCard extends StatelessWidget {
               Expanded(
                 child: Metric(label: 'Total', value: Formatters.kzt(pcBuild.totalPrice), large: true),
               ),
-              Text('${pcBuild.componentCount} of 8 parts', style: AppText.spec(context)),
+              TrText(tr('{0} of 8 parts', [pcBuild.componentCount]), style: AppText.spec(context)),
             ],
           ),
           const SizedBox(height: Insets.md),
@@ -65,7 +66,7 @@ class BuildSummaryCard extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: Metric(label: 'Checks', value: results.isEmpty ? '—' : '$passed passed'),
+                child: Metric(label: 'Checks', value: results.isEmpty ? '—' : tr('{0} passed', [passed])),
               ),
             ],
           ),
@@ -75,16 +76,17 @@ class BuildSummaryCard extends StatelessWidget {
             label: pcBuild.isEmpty
                 ? 'Add parts to check compatibility'
                 : errors > 0
-                ? '$errors incompatible · $warnings ${warnings == 1 ? 'warning' : 'warnings'}'
+                ? tr('Incompatible: {0} · warnings: {1}', [errors, warnings])
                 : warnings > 0
-                ? '$warnings ${warnings == 1 ? 'warning' : 'warnings'} to review'
+                ? tr('Warnings to review: {0}', [warnings])
                 : 'All checked parts are compatible',
           ),
           if (power.totalWatts > 0) ...[
             const SizedBox(height: Insets.sm),
-            Text(
-              'Power is an estimate: CPU max power + GPU board power + ~50 W, '
-              'PSU sized with a +${((CompatibilityService.psuSafetyMargin - 1) * 100).round()}% margin.',
+            TrText(
+              tr('Power is an estimate: CPU max power + GPU board power + ~50 W, PSU sized with a +{0}% margin.', [
+                ((CompatibilityService.psuSafetyMargin - 1) * 100).round(),
+              ]),
               style: context.text.bodySmall?.copyWith(fontSize: 12),
             ),
           ],
@@ -131,7 +133,7 @@ class OfflineBanner extends StatelessWidget {
     return InlineNotice(
       icon: Icons.cloud_off_outlined,
       color: context.tokens.warning,
-      text: 'Offline · cached catalog${cacheTime != null ? ' from ${Formatters.dateTime(cacheTime!)}' : ''}',
+      text: tr('Offline · cached catalog{0}', [cacheTime != null ? ' from ${Formatters.dateTime(cacheTime!)}' : '']),
       action: onRetry == null ? null : 'Retry',
       onAction: onRetry,
     );

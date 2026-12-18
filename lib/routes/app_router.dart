@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../l10n/tr.dart';
 import '../models/product.dart';
 import '../models/user_preferences.dart';
 import '../providers/auth_provider.dart';
@@ -15,6 +16,7 @@ import '../screens/my_build_screen.dart';
 import '../screens/product_details_screen.dart';
 import '../screens/saved_build_details_screen.dart';
 import '../screens/saved_builds_screen.dart';
+import '../screens/service_screen.dart';
 import '../screens/settings_screen.dart';
 import '../screens/smart_builder_screen.dart';
 import '../widgets/error_widget.dart';
@@ -40,9 +42,13 @@ class AppRoutes {
   static const gameBuilder = '/game-builder';
   static const optimize = '/optimize';
   static const compare = '/compare';
+  static const serviceRequests = '/requests';
 
   static String product(String id) => '/product/${Uri.encodeComponent(id)}';
   static String savedBuild(String id) => '$savedBuilds/${Uri.encodeComponent(id)}';
+  static String requestAssembly(String buildId) => '/request-assembly/${Uri.encodeComponent(buildId)}';
+  static String serviceRequest(String id) => '$serviceRequests/${Uri.encodeComponent(id)}';
+  static String passport(String code) => '/passport/${Uri.encodeComponent(code)}';
   static String catalogFor(ComponentCategory category) => '$catalog?category=${category.apiName}';
   static String compareBuilds(String a, [String? b]) => b == null ? '$compare?a=$a' : '$compare?a=$a&b=$b';
 }
@@ -58,6 +64,8 @@ GoRoute _page(String path, Widget Function(GoRouterState state) builder) =>
 /// `/product/cpu_001` (host "store" is the URI authority) or, on some
 /// platforms, as `/store/product/cpu_001`. Both open the details screen;
 /// unknown IDs show a friendly "not found" state instead of crashing.
+/// `narxoz://service/passport/<code>` (the passport link from PCService) opens the
+/// Digital PC Passport in the same way.
 ///
 /// Until the user is logged in, every page redirects to [AppRoutes.auth];
 /// the requested page is kept in `from` and opened after registration.
@@ -72,6 +80,7 @@ GoRouter createRouter(AuthProvider auth) {
       if (path == '/' || path.isEmpty) return AppRoutes.home;
       // Normalise "/store/product/<id>" (deep link with host in the path).
       if (path.startsWith('/store/')) return path.substring('/store'.length);
+      if (path.startsWith('/service/passport/')) return path.substring('/service'.length);
 
       final onAuthPage = path == AppRoutes.auth;
       if (!auth.isLoggedIn && !onAuthPage) {
@@ -82,11 +91,11 @@ GoRouter createRouter(AuthProvider auth) {
       return null;
     },
     errorBuilder: (context, state) => Scaffold(
-      appBar: AppBar(title: const Text('Page not found')),
+      appBar: AppBar(title: const TrText('Page not found')),
       body: AppErrorWidget(
         icon: Icons.link_off_rounded,
         title: 'Page not found',
-        message: 'The link "${state.uri}" does not match any page.',
+        message: tr('The link "{0}" does not match any page.', [state.uri]),
         retryLabel: 'Go home',
         onRetry: () => context.go(AppRoutes.home),
       ),
@@ -147,6 +156,16 @@ GoRouter createRouter(AuthProvider auth) {
       _page(AppRoutes.optimize, (state) => const BudgetOptimizerScreen()),
       _page(AppRoutes.favorites, (state) => const FavoritesScreen()),
       _page(AppRoutes.settings, (state) => const SettingsScreen()),
+      _page(AppRoutes.serviceRequests, (state) => const ServiceRequestsScreen()),
+      _page(
+        '${AppRoutes.serviceRequests}/:id',
+        (state) => ServiceRequestScreen(key: state.pageKey, requestId: state.pathParameters['id'] ?? ''),
+      ),
+      _page('/request-assembly/:id', (state) => RequestAssemblyScreen(buildId: state.pathParameters['id'] ?? '')),
+      _page(
+        '/passport/:code',
+        (state) => PassportScreen(key: ValueKey(state.uri.path), code: state.pathParameters['code'] ?? ''),
+      ),
       _page(
         AppRoutes.compare,
         (state) =>

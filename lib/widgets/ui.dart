@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../themes/app_theme.dart';
 
@@ -27,7 +28,7 @@ class SectionHeader extends StatelessWidget {
       padding: padding ?? const EdgeInsets.fromLTRB(Insets.screen, Insets.xxl, Insets.screen, Insets.sm),
       child: Row(
         children: [
-          Expanded(child: Text(title, style: context.text.titleMedium)),
+          Expanded(child: TrText(title, style: context.text.titleMedium)),
           if (action != null)
             TextButton(
               onPressed: onAction,
@@ -35,7 +36,7 @@ class SectionHeader extends StatelessWidget {
                 visualDensity: VisualDensity.compact,
                 padding: const EdgeInsets.symmetric(horizontal: Insets.sm),
               ),
-              child: Text(action!),
+              child: TrText(action!),
             ),
         ],
       ),
@@ -80,12 +81,12 @@ class KeyValueRow extends StatelessWidget {
         children: [
           Expanded(
             flex: 5,
-            child: Text(label, style: context.text.bodyMedium?.copyWith(color: context.tokens.textSecondary)),
+            child: TrText(label, style: context.text.bodyMedium?.copyWith(color: context.tokens.textSecondary)),
           ),
           const SizedBox(width: Insets.md),
           Expanded(
             flex: 6,
-            child: Text(
+            child: TrText(
               value,
               textAlign: TextAlign.end,
               style: AppText.spec(
@@ -139,7 +140,7 @@ class StatusLabel extends StatelessWidget {
         ),
         const SizedBox(width: Insets.sm - 2),
         Flexible(
-          child: Text(
+          child: TrText(
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -166,12 +167,12 @@ class Metric extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(label, style: AppText.caption(context), maxLines: 1, overflow: TextOverflow.ellipsis),
+        TrText(label, style: AppText.caption(context), maxLines: 1, overflow: TextOverflow.ellipsis),
         const SizedBox(height: 2),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
-          child: Text(
+          child: TrText(
             value,
             style: AppText.price(context, size: large ? 22 : 16).copyWith(color: valueColor),
           ),
@@ -270,13 +271,13 @@ class InlineNotice extends StatelessWidget {
           Icon(icon, size: 16, color: c),
           const SizedBox(width: Insets.sm),
           Expanded(
-            child: Text(text, style: TextStyle(fontSize: 13, color: c)),
+            child: TrText(text, style: TextStyle(fontSize: 13, color: c)),
           ),
           if (action != null)
             TextButton(
               onPressed: onAction,
               style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
-              child: Text(action!),
+              child: TrText(action!),
             ),
         ],
       ),

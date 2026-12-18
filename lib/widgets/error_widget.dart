@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../themes/app_theme.dart';
 
 /// The "Error" UI state: short explanation and one working action.
@@ -27,7 +28,7 @@ class AppErrorWidget extends StatelessWidget {
       icon: icon,
       title: title,
       message: message,
-      action: onRetry == null ? null : FilledButton(onPressed: onRetry, child: Text(retryLabel)),
+      action: onRetry == null ? null : FilledButton(onPressed: onRetry, child: TrText(retryLabel)),
     );
   }
 }
@@ -65,9 +66,9 @@ class _StateMessage extends StatelessWidget {
             children: [
               Icon(icon, size: 32, color: context.tokens.textSecondary),
               const SizedBox(height: Insets.lg),
-              Text(title, style: context.text.titleMedium, textAlign: TextAlign.center),
+              TrText(title, style: context.text.titleMedium, textAlign: TextAlign.center),
               const SizedBox(height: Insets.sm),
-              Text(
+              TrText(
                 message,
                 textAlign: TextAlign.center,
                 style: context.text.bodyMedium?.copyWith(color: context.tokens.textSecondary),

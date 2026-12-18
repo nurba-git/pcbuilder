@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../models/product.dart';
 import '../models/user_preferences.dart';
 import '../providers/build_provider.dart';
@@ -110,7 +111,8 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
 
   void _next() {
     if (_step == 1 && _budget < 50000) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enter a budget of at least 50 000 ₸')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: TrText('Enter a budget of at least 50 000 ₸')));
       return;
     }
     if (_step == 2) {
@@ -137,8 +139,8 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          leading: IconButton(icon: const Icon(Icons.arrow_back_rounded), tooltip: 'Back', onPressed: _back),
-          title: const Text('Smart Builder'),
+          leading: IconButton(icon: const Icon(Icons.arrow_back_rounded), tooltip: tr('Back'), onPressed: _back),
+          title: const TrText('Smart Builder'),
         ),
         body: Column(
           children: [
@@ -153,7 +155,7 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
         ),
         bottomNavigationBar: switch (_step) {
           <= 2 => StickyActionBar(
-            child: FilledButton(onPressed: _next, child: Text(_step == 2 ? 'Generate build' : 'Continue')),
+            child: FilledButton(onPressed: _next, child: TrText(_step == 2 ? 'Generate build' : 'Continue')),
           ),
           4 => _reviewActions(),
           _ => null,
@@ -178,7 +180,7 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
   // ---------------------------------------------------------- Step 1
   Widget _purposeStep() {
     return _scroll([
-      Text('What will this PC mainly be used for?', style: context.text.bodyMedium),
+      TrText('What will this PC mainly be used for?', style: context.text.bodyMedium),
       const SizedBox(height: Insets.md),
       Card(
         clipBehavior: Clip.antiAlias,
@@ -201,7 +203,7 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
   // ---------------------------------------------------------- Step 2
   Widget _budgetStep() {
     return _scroll([
-      Text('Maximum budget for the whole PC (all 8 parts).', style: context.text.bodyMedium),
+      TrText('Maximum budget for the whole PC (all 8 parts).', style: context.text.bodyMedium),
       const SizedBox(height: Insets.md),
       TextField(
         controller: _budgetController,
@@ -218,7 +220,7 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
         children: [
           for (final preset in kBudgetPresets)
             ChoiceChip(
-              label: Text(Formatters.kzt(preset)),
+              label: TrText(Formatters.kzt(preset)),
               selected: _budgetController.text == preset.round().toString(),
               onSelected: (_) => setState(() => _budgetController.text = preset.round().toString()),
             ),
@@ -234,7 +236,7 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(title, style: context.text.labelLarge),
+          TrText(title, style: context.text.labelLarge),
           const SizedBox(height: Insets.sm),
           control,
         ],
@@ -246,9 +248,9 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
         'Processor',
         SegmentedButton<String>(
           segments: const [
-            ButtonSegment(value: 'any', label: Text('Any')),
-            ButtonSegment(value: 'Intel', label: Text('Intel')),
-            ButtonSegment(value: 'AMD', label: Text('AMD')),
+            ButtonSegment(value: 'any', label: TrText('Any')),
+            ButtonSegment(value: 'Intel', label: TrText('Intel')),
+            ButtonSegment(value: 'AMD', label: TrText('AMD')),
           ],
           selected: {_cpuBrand ?? 'any'},
           showSelectedIcon: false,
@@ -259,9 +261,9 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
         'Graphics',
         SegmentedButton<String>(
           segments: const [
-            ButtonSegment(value: 'any', label: Text('Any')),
-            ButtonSegment(value: 'NVIDIA', label: Text('NVIDIA')),
-            ButtonSegment(value: 'AMD', label: Text('AMD')),
+            ButtonSegment(value: 'any', label: TrText('Any')),
+            ButtonSegment(value: 'NVIDIA', label: TrText('NVIDIA')),
+            ButtonSegment(value: 'AMD', label: TrText('AMD')),
           ],
           selected: {_gpuBrand ?? 'any'},
           showSelectedIcon: false,
@@ -309,11 +311,11 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
     if (result == null || build == null) return const SizedBox.shrink();
 
     return _scroll([
-      Text(result.message, style: context.text.bodyMedium?.copyWith(color: context.tokens.textSecondary)),
+      TrText(result.message, style: context.text.bodyMedium?.copyWith(color: context.tokens.textSecondary)),
       const SizedBox(height: Insets.md),
       BuildSummaryCard(pcBuild: build, results: result.compatibility, power: result.power!),
       const SizedBox(height: Insets.xl),
-      Text('Why these parts', style: context.text.titleMedium),
+      TrText('Why these parts', style: context.text.titleMedium),
       const SizedBox(height: Insets.sm),
       Card(
         clipBehavior: Clip.antiAlias,
@@ -332,10 +334,10 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
         ),
       ),
       const SizedBox(height: Insets.lg),
-      Text('How the score works', style: context.text.labelLarge),
+      TrText('How the score works', style: context.text.labelLarge),
       const SizedBox(height: Insets.xs),
-      for (final line in result.explanation.take(1)) Text(line, style: context.text.bodySmall),
-      Text(
+      for (final line in result.explanation.take(1)) TrText(line, style: context.text.bodySmall),
+      TrText(
         'Every candidate must pass all compatibility checks and fit the budget; the highest score wins.',
         style: context.text.bodySmall,
       ),
@@ -349,7 +351,7 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
       child: Row(
         children: [
           IconButton.outlined(
-            tooltip: 'Regenerate',
+            tooltip: tr('Regenerate'),
             style: IconButton.styleFrom(
               side: BorderSide(color: context.tokens.border),
               minimumSize: const Size(48, 48),
@@ -361,12 +363,16 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
           Expanded(
             child: OutlinedButton(
               onPressed: () async {
-                final name = await showNameDialog(context, title: 'Save build', initial: '${_purpose.label} build');
+                final name = await showNameDialog(
+                  context,
+                  title: 'Save build',
+                  initial: tr('{0} build', [tr(_purpose.label)]),
+                );
                 if (name == null || !mounted) return;
                 context.read<SavedBuildsProvider>().save(build.copyWith(name: name));
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Saved “$name”')));
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: TrText(tr('Saved “{0}”', [name]))));
               },
-              child: const Text('Save'),
+              child: const TrText('Save'),
             ),
           ),
           const SizedBox(width: Insets.sm),
@@ -374,10 +380,10 @@ class _SmartBuilderScreenState extends State<SmartBuilderScreen> {
             flex: 2,
             child: FilledButton(
               onPressed: () {
-                context.read<BuildProvider>().loadBuild(build.copyWith(name: '${_purpose.label} build'));
+                context.read<BuildProvider>().loadBuild(build.copyWith(name: tr('{0} build', [tr(_purpose.label)])));
                 context.go(AppRoutes.myBuild);
               },
-              child: const Text('Use and edit'),
+              child: const TrText('Use and edit'),
             ),
           ),
         ],
@@ -399,9 +405,9 @@ class _Progress extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Step ${step + 1} of 5', style: AppText.caption(context)),
+          TrText(tr('Step {0} of 5', [step + 1]), style: AppText.caption(context)),
           const SizedBox(height: 2),
-          Text(title, style: context.text.headlineSmall),
+          TrText(title, style: context.text.headlineSmall),
           const SizedBox(height: Insets.md),
           ThinBar(value: (step + 1) / 5, height: 4),
         ],
@@ -439,8 +445,8 @@ class _ChoiceRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: context.text.titleSmall),
-                  Text(subtitle, style: context.text.bodySmall),
+                  TrText(title, style: context.text.titleSmall),
+                  TrText(subtitle, style: context.text.bodySmall),
                 ],
               ),
             ),

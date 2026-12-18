@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pcbuilder/providers/auth_provider.dart';
 import 'package:pcbuilder/providers/build_provider.dart';
-import 'package:pcbuilder/providers/security_provider.dart';
+import 'package:pcbuilder/providers/language_provider.dart';
 import 'package:pcbuilder/providers/product_provider.dart';
+import 'package:pcbuilder/providers/security_provider.dart';
+import 'package:pcbuilder/providers/service_provider.dart';
 import 'package:pcbuilder/providers/theme_provider.dart';
 import 'package:pcbuilder/screens/my_build_screen.dart';
 import 'package:pcbuilder/screens/settings_screen.dart';
 import 'package:pcbuilder/services/api_service.dart';
+import 'package:pcbuilder/services/service_center_api.dart';
 import 'package:pcbuilder/services/storage_service.dart';
 import 'package:pcbuilder/themes/app_theme.dart';
 import 'package:provider/provider.dart';
@@ -29,8 +32,12 @@ void main() {
           ChangeNotifierProvider(create: (_) => BuildProvider(storage: storage)),
           ChangeNotifierProvider(create: (_) => SecurityProvider(storage: storage)),
           ChangeNotifierProvider(
+            create: (_) => ServiceProvider(api: ServiceCenterApi(storage: storage)),
+          ),
+          ChangeNotifierProvider(
             create: (_) => ThemeProvider(storage: storage, initialMode: ThemeMode.dark),
           ),
+          ChangeNotifierProvider(create: (_) => LanguageProvider(storage: storage)),
           ChangeNotifierProvider(
             create: (_) => ProductProvider(api: ApiService(), storage: storage),
           ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/product.dart';
 import '../providers/build_provider.dart';
@@ -50,7 +51,7 @@ class ProductDetailsScreen extends StatelessWidget {
             : AppErrorWidget(
                 icon: Icons.search_off_rounded,
                 title: 'Component not found',
-                message: 'There is no component with ID “$productId”. The link may be outdated.',
+                message: tr('There is no component with ID “{0}”. The link may be outdated.', [productId]),
                 retryLabel: 'Open catalog',
                 onRetry: () => context.go(AppRoutes.catalog),
               ),
@@ -74,9 +75,9 @@ class _BackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return context.canPop()
-        ? IconButton(tooltip: 'Back', icon: const Icon(Icons.arrow_back_rounded), onPressed: () => context.pop())
+        ? IconButton(tooltip: tr('Back'), icon: const Icon(Icons.arrow_back_rounded), onPressed: () => context.pop())
         : IconButton(
-            tooltip: 'Home',
+            tooltip: tr('Home'),
             icon: const Icon(Icons.home_outlined),
             onPressed: () => context.go(AppRoutes.home),
           );
@@ -100,11 +101,11 @@ class _DetailsView extends StatelessWidget {
     final info = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(product.brand, style: context.text.labelMedium?.copyWith(fontSize: 13)),
+        TrText(product.brand, style: context.text.labelMedium?.copyWith(fontSize: 13)),
         const SizedBox(height: Insets.xs),
-        Text(product.name, style: context.text.titleLarge),
+        TrText(product.name, style: context.text.titleLarge),
         const SizedBox(height: Insets.sm),
-        Text(product.keySpecs.join(' · '), style: AppText.spec(context)),
+        TrText(product.keySpecs.join(' · '), style: AppText.spec(context)),
         const SizedBox(height: Insets.xxl),
         _Section(
           title: 'Compatibility with your build',
@@ -115,7 +116,7 @@ class _DetailsView extends StatelessWidget {
                   label: CompatibilityResult.overall(compatibility).label,
                 ),
           child: compatibility.isEmpty
-              ? Text(
+              ? TrText(
                   buildProvider.build.isEmpty
                       ? 'Your build is empty — this would be its first part.'
                       : 'Nothing in your build to check against this part yet.',
@@ -126,8 +127,8 @@ class _DetailsView extends StatelessWidget {
         if (current != null && !inBuild)
           Padding(
             padding: const EdgeInsets.only(bottom: Insets.lg),
-            child: Text(
-              'Adding it replaces ${current.name} (${Formatters.kzt(current.price)}).',
+            child: TrText(
+              tr('Adding it replaces {0} ({1}).', [current.name, Formatters.kzt(current.price)]),
               style: context.text.bodySmall,
             ),
           ),
@@ -141,11 +142,13 @@ class _DetailsView extends StatelessWidget {
         if (product.description.isNotEmpty)
           _Section(
             title: 'About',
-            child: Text(product.description, style: context.text.bodyMedium),
+            child: TrText(product.description, style: context.text.bodyMedium),
           ),
         if (product.tier > 0)
-          Text(
-            'Relative performance tier ${product.tier}/10 — PCBuilder\'s editorial estimate for ranking, not a benchmark.',
+          TrText(
+            tr('Relative performance tier {0}/10 — PCBuilder\'s editorial estimate for ranking, not a benchmark.', [
+              product.tier,
+            ]),
             style: context.text.bodySmall,
           ),
         const SizedBox(height: Insets.xxl),
@@ -195,9 +198,9 @@ class _DetailsView extends StatelessWidget {
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
-                    child: Text(Formatters.kzt(product.price), style: AppText.price(context, size: 20)),
+                    child: TrText(Formatters.kzt(product.price), style: AppText.price(context, size: 20)),
                   ),
-                  if (product.isDemoPrice) Text('Demo price', style: context.text.labelSmall),
+                  if (product.isDemoPrice) TrText('Demo price', style: context.text.labelSmall),
                 ],
               ),
             ),
@@ -206,12 +209,12 @@ class _DetailsView extends StatelessWidget {
                 ? OutlinedButton.icon(
                     onPressed: () => context.read<BuildProvider>().removeComponent(product.category),
                     icon: const Icon(Icons.check_rounded, size: 18),
-                    label: const Text('In build'),
+                    label: const TrText('In build'),
                   )
                 : FilledButton.icon(
                     onPressed: () => addToBuildWithFeedback(context, product),
                     icon: Icon(current == null ? Icons.add_rounded : Icons.swap_horiz_rounded, size: 18),
-                    label: Text(current == null ? 'Add to Build' : 'Replace'),
+                    label: TrText(current == null ? 'Add to Build' : 'Replace'),
                   ),
           ],
         ),
@@ -321,7 +324,7 @@ class _Section extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(title, style: context.text.titleMedium)),
+              Expanded(child: TrText(title, style: context.text.titleMedium)),
               if (trailing != null) Flexible(child: trailing!),
             ],
           ),

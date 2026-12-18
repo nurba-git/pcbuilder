@@ -4,6 +4,7 @@ import '../models/pc_build.dart';
 import '../models/product.dart';
 import 'build_provider.dart' show refreshBuild;
 import '../services/storage_service.dart';
+import '../l10n/tr.dart';
 
 /// Saved PC configurations, persisted with shared_preferences.
 class SavedBuildsProvider extends ChangeNotifier {
@@ -49,7 +50,7 @@ class SavedBuildsProvider extends ChangeNotifier {
     if (original == null) return null;
     final copy = original.copyWith(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
-      name: '${original.name} (copy)',
+      name: tr('{0} (copy)', [original.name]),
       createdAt: DateTime.now(),
     );
     _builds.add(copy);

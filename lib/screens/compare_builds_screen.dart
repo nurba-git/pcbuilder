@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/pc_build.dart';
 import '../models/product.dart';
@@ -47,7 +48,7 @@ class _CompareBuildsScreenState extends State<CompareBuildsScreen> {
 
     if (!unlocked) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Compare builds')),
+        appBar: AppBar(title: const TrText('Compare builds')),
         body: AppErrorWidget(
           icon: Icons.lock_outline_rounded,
           title: 'Locked',
@@ -59,12 +60,12 @@ class _CompareBuildsScreenState extends State<CompareBuildsScreen> {
     }
     if (options.length < 2) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Compare builds')),
+        appBar: AppBar(title: const TrText('Compare builds')),
         body: EmptyState(
           icon: Icons.compare_arrows_rounded,
           title: 'Two builds needed',
           message: 'Save at least one build, or have a current build plus one saved build, to compare them.',
-          action: FilledButton(onPressed: () => context.go(AppRoutes.myBuild), child: const Text('Go to My Build')),
+          action: FilledButton(onPressed: () => context.go(AppRoutes.myBuild), child: const TrText('Go to My Build')),
         ),
       );
     }
@@ -74,7 +75,7 @@ class _CompareBuildsScreenState extends State<CompareBuildsScreen> {
     final b = find(_b) ?? options.firstWhere((o) => o.id != a.id, orElse: () => options[1]);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Compare builds')),
+      appBar: AppBar(title: const TrText('Compare builds')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Insets.screen, 0, Insets.screen, Insets.xxl),
         children: [
@@ -91,14 +92,14 @@ class _CompareBuildsScreenState extends State<CompareBuildsScreen> {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Show only differences'),
+            title: const TrText('Show only differences'),
             value: _onlyDifferences,
             onChanged: (v) => setState(() => _onlyDifferences = v),
           ),
           const Divider(height: 1),
           ..._rows(context, a, b),
           const SizedBox(height: Insets.lg),
-          Text(
+          TrText(
             'CPU and GPU are compared by PCBuilder\'s relative tiers, not benchmarks. '
             'Highlighted values are the better side.',
             style: context.text.bodySmall,
@@ -162,7 +163,7 @@ class _CompareBuildsScreenState extends State<CompareBuildsScreen> {
       return [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: Insets.xxl),
-          child: Text('These builds are identical.', textAlign: TextAlign.center, style: context.text.bodyMedium),
+          child: TrText('These builds are identical.', textAlign: TextAlign.center, style: context.text.bodyMedium),
         ),
       ];
     }
@@ -195,7 +196,7 @@ class _Picker extends StatelessWidget {
         for (final o in options)
           DropdownMenuItem(
             value: o.id,
-            child: Text(o.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+            child: TrText(o.name, maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
       ],
       onChanged: (id) => onChanged(options.firstWhere((o) => o.id == id)),
@@ -217,7 +218,7 @@ class _CompareRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
-          child: Text(
+          child: TrText(
             text,
             style: AppText.spec(
               context,
@@ -234,7 +235,7 @@ class _CompareRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: AppText.caption(context)),
+          TrText(label, style: AppText.caption(context)),
           const SizedBox(height: Insets.xs),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,

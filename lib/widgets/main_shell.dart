@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../providers/build_provider.dart';
 import '../themes/app_theme.dart';
 
@@ -45,7 +46,7 @@ class MainShell extends StatelessWidget {
                       NavigationRailDestination(
                         icon: d.badged(context, d.icon),
                         selectedIcon: d.badged(context, d.selectedIcon),
-                        label: Text(d.label),
+                        label: TrText(d.label),
                       ),
                   ],
                 ),
@@ -69,7 +70,7 @@ class MainShell extends StatelessWidget {
                   NavigationDestination(
                     icon: d.badged(context, d.icon),
                     selectedIcon: d.badged(context, d.selectedIcon),
-                    label: d.label,
+                    label: tr(d.label),
                   ),
               ],
             ),
@@ -91,7 +92,7 @@ class _Dest {
   Widget badged(BuildContext context, IconData data) => Badge(
     isLabelVisible: count > 0,
     backgroundColor: context.colors.primary,
-    label: Text('$count'),
+    label: TrText('$count'),
     child: Icon(data),
   );
 }

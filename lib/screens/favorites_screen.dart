@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../providers/favorites_provider.dart';
 import '../routes/app_router.dart';
 import '../themes/app_theme.dart';
@@ -19,7 +20,7 @@ class FavoritesScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Favorites'),
+        title: const TrText('Favorites'),
         actions: [
           if (items.isNotEmpty)
             TextButton(
@@ -27,16 +28,16 @@ class FavoritesScreen extends StatelessWidget {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (context) => AlertDialog(
-                    title: const Text('Remove all favorites?'),
+                    title: const TrText('Remove all favorites?'),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-                      FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Remove all')),
+                      TextButton(onPressed: () => Navigator.pop(context, false), child: const TrText('Cancel')),
+                      FilledButton(onPressed: () => Navigator.pop(context, true), child: const TrText('Remove all')),
                     ],
                   ),
                 );
                 if (ok == true && context.mounted) context.read<FavoritesProvider>().clear();
               },
-              child: const Text('Clear'),
+              child: const TrText('Clear'),
             ),
           const SizedBox(width: Insets.xs),
         ],
@@ -46,7 +47,10 @@ class FavoritesScreen extends StatelessWidget {
               icon: Icons.favorite_border_rounded,
               title: 'No favorites yet',
               message: 'Tap the heart on any component to keep it here.',
-              action: FilledButton(onPressed: () => context.go(AppRoutes.catalog), child: const Text('Browse catalog')),
+              action: FilledButton(
+                onPressed: () => context.go(AppRoutes.catalog),
+                child: const TrText('Browse catalog'),
+              ),
             )
           : ListView.separated(
               padding: const EdgeInsets.only(bottom: Insets.xxl),
@@ -69,7 +73,7 @@ class FavoritesScreen extends StatelessWidget {
                     ..showSnackBar(
                       SnackBar(
                         persist: false,
-                        content: Text('Removed ${product.name}'),
+                        content: TrText(tr('Removed {0}', [product.name])),
                         action: SnackBarAction(label: 'Undo', onPressed: () => provider.toggle(product)),
                       ),
                     );

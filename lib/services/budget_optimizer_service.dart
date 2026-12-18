@@ -1,3 +1,4 @@
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/pc_build.dart';
 import '../models/product.dart';
@@ -202,25 +203,30 @@ class BudgetOptimizerService {
             ? 'similar relative performance'
             : diff == 1
             ? 'one tier lower — a small difference'
-            : '$diff tiers lower — noticeable for ${purpose.label.toLowerCase()}';
-        return 'Saves $saved; $impact (tier ${to.tier} vs ${from.tier}).';
+            : tr('{0} tiers lower — noticeable for {1}', [diff, tr(purpose.label).toLowerCase()]);
+        return tr('Saves {0}; {1} (tier {2} vs {3}).', [saved, impact, to.tier, from.tier]);
       case ComponentCategory.ram:
         final a = from.specInt('capacity') ?? 0;
         final b = to.specInt('capacity') ?? 0;
         return b >= a
-            ? 'Saves $saved with the same $b GB capacity (slower or plainer kit).'
-            : 'Saves $saved; $b GB instead of $a GB.';
+            ? tr('Saves {0} with the same {1} GB capacity (slower or plainer kit).', [saved, b])
+            : tr('Saves {0}; {1} GB instead of {2} GB.', [saved, b, a]);
       case ComponentCategory.storage:
-        return 'Saves $saved; ${to.specInt('capacity')} GB ${to.specString('interface')} instead of '
-            '${from.specInt('capacity')} GB ${from.specString('interface')}.';
+        return tr('Saves {0}; {1} GB {2} instead of {3} GB {4}.', [
+          saved,
+          to.specInt('capacity'),
+          to.specString('interface'),
+          from.specInt('capacity'),
+          from.specString('interface'),
+        ]);
       case ComponentCategory.psu:
-        return 'Saves $saved; ${to.specInt('wattage')} W still covers the recommended capacity.';
+        return tr('Saves {0}; {1} W still covers the recommended capacity.', [saved, to.specInt('wattage')]);
       case ComponentCategory.motherboard:
-        return 'Saves $saved; same socket and memory type, fewer extra features.';
+        return tr('Saves {0}; same socket and memory type, fewer extra features.', [saved]);
       case ComponentCategory.pcCase:
-        return 'Saves $saved; still fits the motherboard, GPU and cooler.';
+        return tr('Saves {0}; still fits the motherboard, GPU and cooler.', [saved]);
       case ComponentCategory.cooler:
-        return 'Saves $saved; still rated for this CPU and fits the case.';
+        return tr('Saves {0}; still rated for this CPU and fits the case.', [saved]);
     }
   }
 }

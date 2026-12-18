@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../models/product.dart';
 import '../providers/saved_builds_provider.dart';
 import '../providers/security_provider.dart';
+import '../providers/service_provider.dart';
 import '../routes/app_router.dart';
 import '../services/compatibility_service.dart';
 import '../themes/app_theme.dart';
@@ -49,18 +51,33 @@ class SavedBuildDetailsScreen extends StatelessWidget {
     const service = CompatibilityService();
     final results = service.check(pcBuild);
     final power = service.estimatePower(pcBuild);
+    final center = context.watch<ServiceProvider>();
+    final request = center.openRequestFor(pcBuild.id);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(pcBuild.name, overflow: TextOverflow.ellipsis),
+        title: TrText(pcBuild.name, overflow: TextOverflow.ellipsis),
         actions: [SavedBuildMenu(pcBuild: pcBuild, includeOpen: false)],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Insets.screen, 0, Insets.screen, Insets.xxl),
         children: [
           BuildSummaryCard(pcBuild: pcBuild, results: results, power: power),
+          if (center.isAvailable) ...[
+            const SizedBox(height: Insets.md),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: const Icon(Icons.build_outlined),
+                title: TrText(request == null ? 'Request assembly' : tr('Assembly request {0}', [request.displayId])),
+                subtitle: TrText(request == null ? 'A technician builds this PC for you' : request.statusLabel),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => handleSavedBuildAction(context, 'request', pcBuild),
+              ),
+            ),
+          ],
           const SizedBox(height: Insets.xl),
-          Text('Components', style: context.text.titleMedium),
+          TrText('Components', style: context.text.titleMedium),
           const SizedBox(height: Insets.sm),
           Card(
             clipBehavior: Clip.antiAlias,
@@ -78,14 +95,14 @@ class SavedBuildDetailsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: Insets.xl),
-          Text('Compatibility', style: context.text.titleMedium),
+          TrText('Compatibility', style: context.text.titleMedium),
           CompatibilityList(results: results),
         ],
       ),
       bottomNavigationBar: StickyActionBar(
         child: FilledButton(
           onPressed: () => handleSavedBuildAction(context, 'edit', pcBuild),
-          child: const Text('Edit in My Build'),
+          child: const TrText('Edit in My Build'),
         ),
       ),
     );

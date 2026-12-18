@@ -57,10 +57,24 @@ class ApiConfig {
   static const Duration timeout = Duration(seconds: 10);
 }
 
+/// Connection to the service center (the technicians' app PCService).
+///
+/// Both values are passed at build time:
+///   flutter run --dart-define-from-file=config/service_dev.json
+/// Without them the assembly request feature is hidden. The key is the
+/// public "anon" key of Supabase; a service-role key must never be used.
+class ServiceConfig {
+  ServiceConfig._();
+
+  static const String url = String.fromEnvironment('SERVICE_URL');
+  static const String key = String.fromEnvironment('SERVICE_KEY');
+}
+
 class StorageKeys {
   StorageKeys._();
 
   static const String themeMode = 'theme_mode';
+  static const String language = 'language';
   static const String favorites = 'favorites';
   static const String currentBuild = 'current_build';
   static const String savedBuilds = 'saved_builds';
@@ -70,6 +84,7 @@ class StorageKeys {
   static const String profilePin = 'profile_pin'; // secure storage only
   static const String account = 'account'; // secure storage only
   static const String loggedIn = 'logged_in';
+  static const String serviceSession = 'service_session'; // secure storage only
 }
 
 class AppInfo {

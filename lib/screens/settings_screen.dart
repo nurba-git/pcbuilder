@@ -3,9 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../providers/auth_provider.dart';
+import '../providers/language_provider.dart';
 import '../providers/product_provider.dart';
 import '../providers/security_provider.dart';
+import '../providers/service_provider.dart';
 import '../providers/theme_provider.dart';
 import '../routes/app_router.dart';
 import '../themes/app_theme.dart';
@@ -21,9 +24,11 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>();
+    final language = context.watch<LanguageProvider>();
     final products = context.watch<ProductProvider>();
     final security = context.watch<SecurityProvider>();
     final account = context.watch<AuthProvider>().account;
+    final service = context.watch<ServiceProvider>();
 
     Widget group(String title, List<Widget> children) => Padding(
       padding: const EdgeInsets.only(bottom: Insets.xl),
@@ -32,7 +37,7 @@ class SettingsScreen extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: Insets.xs, bottom: Insets.sm),
-            child: Text(title, style: AppText.caption(context)),
+            child: TrText(title, style: AppText.caption(context)),
           ),
           Card(
             clipBehavior: Clip.antiAlias,
@@ -43,18 +48,32 @@ class SettingsScreen extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: const TrText('Settings')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Insets.screen, Insets.sm, Insets.screen, Insets.xxl),
         children: [
           if (account != null)
             group('Account', [
-              ListTile(title: Text(account.name), subtitle: Text(account.email)),
+              ListTile(title: TrText(account.name), subtitle: TrText(account.email)),
               ListTile(
-                title: const Text('Log out'),
+                title: const TrText('Log out'),
                 trailing: const Icon(Icons.logout_rounded),
                 onTap: () => _logout(context),
               ),
+            ]),
+          if (service.isAvailable)
+            group('Service center', [
+              ListTile(
+                title: const TrText('Assembly requests'),
+                subtitle: TrText(service.isSignedIn ? 'Status and PC passports' : 'Sign in to send a build'),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => context.push(AppRoutes.serviceRequests),
+              ),
+              if (service.isSignedIn)
+                ListTile(
+                  title: const TrText('Sign out of the service center'),
+                  onTap: () => context.read<ServiceProvider>().signOut(),
+                ),
             ]),
           group('Appearance', [
             Padding(
@@ -62,13 +81,13 @@ class SettingsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Theme', style: context.text.bodyLarge),
+                  TrText('Theme', style: context.text.bodyLarge),
                   const SizedBox(height: Insets.md),
                   SegmentedButton<ThemeMode>(
                     segments: const [
-                      ButtonSegment(value: ThemeMode.system, label: Text('System')),
-                      ButtonSegment(value: ThemeMode.light, label: Text('Light')),
-                      ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
+                      ButtonSegment(value: ThemeMode.system, label: TrText('System')),
+                      ButtonSegment(value: ThemeMode.light, label: TrText('Light')),
+                      ButtonSegment(value: ThemeMode.dark, label: TrText('Dark')),
                     ],
                     selected: {theme.mode},
                     showSelectedIcon: false,
@@ -78,83 +97,102 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const ListTile(title: Text('Language'), trailing: Text('English')),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Insets.lg, 0, Insets.lg, Insets.md),
+              // Each language is written in itself, so anyone can find their own.
+              child: DropdownButtonFormField<AppLanguage?>(
+                initialValue: language.choice,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: tr('Language')),
+                onChanged: language.choose,
+                items: [
+                  const DropdownMenuItem(value: null, child: TrText('As the phone')),
+                  for (final option in AppLanguage.values) DropdownMenuItem(value: option, child: Text(option.label)),
+                ],
+              ),
+            ),
             const ListTile(
-              title: Text('Currency'),
-              subtitle: Text('Kazakhstani tenge (₸). Catalog prices are demonstration values.'),
-              trailing: Text('KZT'),
+              title: TrText('Currency'),
+              subtitle: TrText('Kazakhstani tenge (₸). Catalog prices are demonstration values.'),
+              trailing: TrText('KZT'),
             ),
           ]),
           group('Data', [
             ListTile(
-              title: const Text('Component catalog'),
-              subtitle: Text(
-                '${products.products.length} components · ${products.isFromCache ? 'cached' : 'live'}'
-                '${products.cacheTime != null ? ' · ${Formatters.dateTime(products.cacheTime!)}' : ''}',
+              title: const TrText('Component catalog'),
+              subtitle: TrText(
+                [
+                  tr('Components: {0}', [products.products.length]),
+                  tr(products.isFromCache ? 'cached' : 'live'),
+                  if (products.cacheTime != null) Formatters.dateTime(products.cacheTime!),
+                ].join(' · '),
               ),
               trailing: IconButton(
-                tooltip: 'Reload from API',
+                tooltip: tr('Reload from API'),
                 icon: const Icon(Icons.refresh_rounded),
                 onPressed: () => context.read<ProductProvider>().loadProducts(),
               ),
             ),
             ListTile(
-              title: const Text('Clear cached data'),
-              subtitle: const Text('Removes the offline catalog copy. Builds and favorites are kept.'),
+              title: const TrText('Clear cached data'),
+              subtitle: const TrText('Removes the offline catalog copy. Builds and favorites are kept.'),
               onTap: () async {
                 await context.read<ProductProvider>().clearCache();
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Catalog cache cleared')));
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: TrText('Catalog cache cleared')));
                 }
               },
             ),
             ListTile(
-              title: const Text('Favorites'),
+              title: const TrText('Favorites'),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => context.push(AppRoutes.favorites),
             ),
           ]),
           group('Privacy', [
             SwitchListTile(
-              title: const Text('PIN for saved builds'),
-              subtitle: const Text('Stored encrypted with flutter_secure_storage.'),
+              title: const TrText('PIN for saved builds'),
+              subtitle: const TrText('Stored encrypted with flutter_secure_storage.'),
               value: security.hasPin,
               onChanged: (enable) => enable ? _setPin(context) : _removePin(context),
             ),
             if (security.hasPin)
               ListTile(
-                title: const Text('Lock now'),
+                title: const TrText('Lock now'),
                 onTap: () {
                   context.read<SecurityProvider>().lock();
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Saved builds locked')));
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: TrText('Saved builds locked')));
                 },
               ),
           ]),
           group('About', [
             ListTile(
-              title: const Text('${AppInfo.name} ${AppInfo.version}'),
-              subtitle: const Text(AppInfo.tagline),
+              title: const TrText('${AppInfo.name} ${AppInfo.version}'),
+              subtitle: const TrText(AppInfo.tagline),
               onTap: () => showAboutDialog(
                 context: context,
                 applicationName: AppInfo.name,
                 applicationVersion: AppInfo.version,
                 children: const [
-                  Text(
+                  TrText(
                     'Choose PC parts, check compatibility, stay within budget and generate builds with a '
                     'transparent rule-based algorithm.',
                   ),
                 ],
               ),
             ),
-            const ListTile(title: Text('Developer'), subtitle: Text('${AppInfo.developer} · ${AppInfo.university}')),
+            const ListTile(
+              title: TrText('Developer'),
+              subtitle: TrText('${AppInfo.developer} · ${AppInfo.university}'),
+            ),
             ListTile(
-              title: const Text('Deep link example'),
+              title: const TrText('Deep link example'),
               subtitle: const Text('${AppInfo.deepLinkScheme}://store/product/cpu_001'),
               onTap: () => context.push(AppRoutes.product('cpu_001')),
             ),
             const ListTile(
-              title: Text('API endpoint'),
-              subtitle: Text(ApiConfig.productsUrl, maxLines: 2, overflow: TextOverflow.ellipsis),
+              title: TrText('API endpoint'),
+              subtitle: TrText(ApiConfig.productsUrl, maxLines: 2, overflow: TextOverflow.ellipsis),
             ),
           ]),
         ],
@@ -164,8 +202,11 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _logout(BuildContext context) async {
     final router = GoRouter.of(context);
+    final auth = context.read<AuthProvider>();
     context.read<SecurityProvider>().lock();
-    await context.read<AuthProvider>().logout();
+    // The next person on this phone must not see these requests.
+    await context.read<ServiceProvider>().signOut();
+    await auth.logout();
     router.go(AppRoutes.auth);
   }
 
@@ -174,7 +215,7 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (_) => TextControllerScope(
         builder: (context, controller) => AlertDialog(
-          title: const Text('Create a 4-digit PIN'),
+          title: const TrText('Create a 4-digit PIN'),
           content: TextField(
             controller: controller,
             autofocus: true,
@@ -185,12 +226,12 @@ class SettingsScreen extends StatelessWidget {
             decoration: const InputDecoration(hintText: '••••'),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(context), child: const TrText('Cancel')),
             FilledButton(
               onPressed: () {
                 if (SecurityProvider.isValidPin(controller.text)) Navigator.pop(context, controller.text);
               },
-              child: const Text('Save'),
+              child: const TrText('Save'),
             ),
           ],
         ),
@@ -199,7 +240,7 @@ class SettingsScreen extends StatelessWidget {
     if (pin == null || !context.mounted) return;
     await context.read<SecurityProvider>().setPin(pin);
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('PIN saved securely')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: TrText('PIN saved securely')));
     }
   }
 
@@ -207,12 +248,12 @@ class SettingsScreen extends StatelessWidget {
     final security = context.read<SecurityProvider>();
     if (!security.isUnlocked) {
       context.go(AppRoutes.savedBuilds);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Unlock with your PIN first')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: TrText('Unlock with your PIN first')));
       return;
     }
     await security.removePin();
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('PIN removed')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: TrText('PIN removed')));
     }
   }
 }

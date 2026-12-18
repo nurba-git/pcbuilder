@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
+
 /// The eight component categories a PC build is made of.
 enum ComponentCategory {
   cpu('CPU', 'Processor', Icons.memory),
@@ -185,11 +187,11 @@ class Product {
         return [
           if (specString('socket') != null) specString('socket')!,
           if (specInt('cores') != null) '${specInt('cores')}C/${specInt('threads') ?? '?'}T',
-          if (specNum('boostClock') != null) '${specNum('boostClock')} GHz',
+          if (specNum('boostClock') != null) tr('{0} GHz', [specNum('boostClock')]),
         ];
       case ComponentCategory.gpu:
         return [
-          if (specInt('vram') != null) '${specInt('vram')} GB VRAM',
+          if (specInt('vram') != null) tr('{0} GB VRAM', [specInt('vram')]),
           if (specInt('tdp') != null) '${specInt('tdp')} W',
         ];
       case ComponentCategory.motherboard:
@@ -218,7 +220,7 @@ class Product {
       case ComponentCategory.pcCase:
         return [
           if (specList('supportedFormFactors') != null) specList('supportedFormFactors')!.first,
-          if (specInt('maxGpuLength') != null) 'GPU ≤ ${specInt('maxGpuLength')} mm',
+          if (specInt('maxGpuLength') != null) tr('GPU ≤ {0} mm', [specInt('maxGpuLength')]),
         ];
       case ComponentCategory.cooler:
         return [

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/product.dart';
 import '../themes/app_theme.dart';
@@ -64,9 +65,9 @@ class ComponentCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(category.label, style: context.text.labelMedium),
+                        TrText(category.label, style: context.text.labelMedium),
                         const SizedBox(height: 2),
-                        Text(
+                        TrText(
                           optional ? 'Optional' : 'Not selected',
                           style: context.text.bodyMedium?.copyWith(color: secondary),
                         ),
@@ -77,7 +78,7 @@ class ComponentCard extends StatelessWidget {
                     TextButton.icon(
                       onPressed: onAdd,
                       icon: const Icon(Icons.add_rounded, size: 18),
-                      label: const Text('Add'),
+                      label: const TrText('Add'),
                     ),
                 ],
               ),
@@ -102,29 +103,29 @@ class ComponentCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(category.label, style: context.text.labelMedium),
+                        TrText(category.label, style: context.text.labelMedium),
                         const SizedBox(height: 2),
-                        Text(p.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
+                        TrText(p.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
                         const SizedBox(height: 2),
-                        Text(Formatters.kzt(p.price), style: AppText.spec(context, color: context.colors.onSurface)),
+                        TrText(Formatters.kzt(p.price), style: AppText.spec(context, color: context.colors.onSurface)),
                       ],
                     ),
                   ),
                   if (onReplace != null || onRemove != null)
                     PopupMenuButton<String>(
-                      tooltip: 'Actions',
+                      tooltip: tr('Actions'),
                       icon: Icon(Icons.more_vert_rounded, color: secondary),
                       onSelected: (v) => v == 'replace' ? onReplace?.call() : onRemove?.call(),
                       itemBuilder: (_) => [
                         if (onReplace != null)
                           const PopupMenuItem(
                             value: 'replace',
-                            child: ListTile(leading: Icon(Icons.swap_horiz_rounded), title: Text('Replace')),
+                            child: ListTile(leading: Icon(Icons.swap_horiz_rounded), title: TrText('Replace')),
                           ),
                         if (onRemove != null)
                           const PopupMenuItem(
                             value: 'remove',
-                            child: ListTile(leading: Icon(Icons.close_rounded), title: Text('Remove')),
+                            child: ListTile(leading: Icon(Icons.close_rounded), title: TrText('Remove')),
                           ),
                       ],
                     ),
@@ -146,7 +147,7 @@ class ComponentCard extends StatelessWidget {
               if (note != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: Insets.xs),
-                  child: Text(note!, style: context.text.bodySmall),
+                  child: TrText(note!, style: context.text.bodySmall),
                 ),
               for (final r in issues) CompatibilityTile(result: r, dense: true),
             ],

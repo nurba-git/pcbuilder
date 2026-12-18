@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../models/product.dart';
 import '../providers/product_provider.dart';
 import '../routes/app_router.dart';
@@ -112,10 +113,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Catalog'),
+        title: const TrText('Catalog'),
         actions: [
           IconButton(
-            tooltip: 'Favorites',
+            tooltip: tr('Favorites'),
             icon: const Icon(Icons.favorite_border_rounded),
             onPressed: () => context.push(AppRoutes.favorites),
           ),
@@ -131,14 +132,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
               onChanged: _onSearchChanged,
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'Search model, brand or spec (e.g. AM5)',
+                hintText: tr('Search model, brand or spec (e.g. AM5)'),
                 prefixIcon: const Icon(Icons.search_rounded, size: 20),
                 suffixIcon: ValueListenableBuilder(
                   valueListenable: _searchController,
                   builder: (context, value, _) => value.text.isEmpty
                       ? const SizedBox.shrink()
                       : IconButton(
-                          tooltip: 'Clear search',
+                          tooltip: tr('Clear search'),
                           icon: const Icon(Icons.close_rounded, size: 18),
                           onPressed: () {
                             _searchController.clear();
@@ -192,8 +193,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     title: 'No matching components',
                     message: _query.isEmpty
                         ? 'Nothing matches these filters.'
-                        : 'Nothing matches “$_query” with the current filters.',
-                    action: OutlinedButton(onPressed: _clearFilters, child: const Text('Clear search and filters')),
+                        : tr('Nothing matches “{0}” with the current filters.', [_query]),
+                    action: OutlinedButton(onPressed: _clearFilters, child: const TrText('Clear search and filters')),
                   ),
                 )
               else if (_listView)
@@ -237,12 +238,12 @@ class _CatalogScreenState extends State<CatalogScreen> {
               padding: const EdgeInsets.fromLTRB(Insets.screen, 0, Insets.screen, Insets.sm),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Sort by', style: context.text.titleMedium),
+                child: TrText('Sort by', style: context.text.titleMedium),
               ),
             ),
             for (final s in SortOption.values)
               ListTile(
-                title: Text(s.label),
+                title: TrText(s.label),
                 trailing: s == _sort ? Icon(Icons.check_rounded, color: context.colors.primary) : null,
                 onTap: () => Navigator.pop(context, s),
               ),
@@ -277,9 +278,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Filters', style: context.text.titleMedium),
+                        TrText('Filters', style: context.text.titleMedium),
                         const SizedBox(height: Insets.xl),
-                        Text('Price', style: context.text.labelLarge),
+                        TrText('Price', style: context.text.labelLarge),
                         RangeSlider(
                           values: tempRange,
                           min: 0,
@@ -287,13 +288,13 @@ class _CatalogScreenState extends State<CatalogScreen> {
                           divisions: 50,
                           onChanged: (v) => setSheet(() => tempRange = v),
                         ),
-                        Text(
+                        TrText(
                           '${Formatters.kzt(tempRange.start)} — ${Formatters.kzt(tempRange.end)}',
                           style: AppText.spec(context),
                         ),
                         const SizedBox(height: Insets.xl),
-                        Text(
-                          _category == null ? 'Brand' : 'Brand · ${_category!.label}',
+                        TrText(
+                          _category == null ? 'Brand' : tr('Brand · {0}', [tr(_category!.label)]),
                           style: context.text.labelLarge,
                         ),
                         const SizedBox(height: Insets.sm),
@@ -303,7 +304,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                           children: [
                             for (final b in brands)
                               FilterChip(
-                                label: Text(b),
+                                label: TrText(b),
                                 selected: tempBrands.contains(b),
                                 onSelected: (v) => setSheet(() => v ? tempBrands.add(b) : tempBrands.remove(b)),
                               ),
@@ -324,14 +325,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             tempBrands = {};
                             tempRange = RangeValues(0, maxPrice);
                           }),
-                          child: const Text('Reset'),
+                          child: const TrText('Reset'),
                         ),
                       ),
                       const SizedBox(width: Insets.md),
                       Expanded(
                         child: FilledButton(
                           onPressed: () => Navigator.pop(context, true),
-                          child: const Text('Show results'),
+                          child: const TrText('Show results'),
                         ),
                       ),
                     ],
@@ -381,7 +382,7 @@ class _CategoryTabs extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Text(
+                    TrText(
                       label,
                       style: TextStyle(
                         fontSize: 14,
@@ -430,7 +431,7 @@ class _Toolbar extends StatelessWidget {
     final filterIcon = Badge(
       isLabelVisible: activeFilters > 0,
       backgroundColor: context.colors.primary,
-      label: Text('$activeFilters'),
+      label: TrText('$activeFilters'),
       child: const Icon(Icons.tune_rounded, size: 18),
     );
     final buttonStyle = TextButton.styleFrom(
@@ -447,8 +448,8 @@ class _Toolbar extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: Text(
-                  count == null ? ' ' : '$count ${count == 1 ? 'result' : 'results'}${compact ? '' : ' · demo prices'}',
+                child: TrText(
+                  count == null ? ' ' : tr(compact ? 'Results: {0}' : 'Results: {0} · demo prices', [count]),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.spec(context),
@@ -456,13 +457,13 @@ class _Toolbar extends StatelessWidget {
               ),
               if (compact) ...[
                 IconButton(
-                  tooltip: 'Sort',
+                  tooltip: tr('Sort'),
                   visualDensity: VisualDensity.compact,
                   onPressed: onSort,
                   icon: const Icon(Icons.swap_vert_rounded, size: 20),
                 ),
                 IconButton(
-                  tooltip: 'Filter',
+                  tooltip: tr('Filter'),
                   visualDensity: VisualDensity.compact,
                   onPressed: onFilter,
                   icon: filterIcon,
@@ -472,9 +473,14 @@ class _Toolbar extends StatelessWidget {
                   onPressed: onSort,
                   style: buttonStyle,
                   icon: const Icon(Icons.swap_vert_rounded, size: 18),
-                  label: const Text('Sort'),
+                  label: const TrText('Sort'),
                 ),
-                TextButton.icon(onPressed: onFilter, style: buttonStyle, icon: filterIcon, label: const Text('Filter')),
+                TextButton.icon(
+                  onPressed: onFilter,
+                  style: buttonStyle,
+                  icon: filterIcon,
+                  label: const TrText('Filter'),
+                ),
               ],
               _viewToggle(context),
             ],
@@ -486,7 +492,7 @@ class _Toolbar extends StatelessWidget {
 
   Widget _viewToggle(BuildContext context) {
     return IconButton(
-      tooltip: listView ? 'Grid view' : 'List view',
+      tooltip: tr(listView ? 'Grid view' : 'List view'),
       visualDensity: VisualDensity.compact,
       onPressed: onToggleView,
       icon: Icon(listView ? Icons.grid_view_rounded : Icons.view_agenda_outlined, size: 20),

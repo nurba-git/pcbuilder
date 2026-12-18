@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../providers/auth_provider.dart';
 import '../themes/app_theme.dart';
 
@@ -90,9 +91,9 @@ class _AuthScreenState extends State<AuthScreen> {
                         child: Icon(Icons.memory_rounded, size: 40, color: context.colors.primary),
                       ),
                       const SizedBox(height: Insets.lg),
-                      Text(_registering ? 'Create account' : 'Log in', style: context.text.headlineSmall),
+                      TrText(_registering ? 'Create account' : 'Log in', style: context.text.headlineSmall),
                       const SizedBox(height: Insets.xs),
-                      Text(
+                      TrText(
                         _registering
                             ? 'Register to start building your PC.'
                             : 'Welcome back! Continue building your PC.',
@@ -106,7 +107,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           textCapitalization: TextCapitalization.words,
                           autofillHints: const [AutofillHints.name],
                           maxLength: 40,
-                          decoration: const InputDecoration(labelText: 'Name', counterText: ''),
+                          decoration: InputDecoration(labelText: tr('Name'), counterText: ''),
                           validator: AuthProvider.validateName,
                         ),
                         const SizedBox(height: Insets.lg),
@@ -117,7 +118,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         textInputAction: TextInputAction.next,
                         autocorrect: false,
                         autofillHints: const [AutofillHints.email],
-                        decoration: const InputDecoration(labelText: 'Email'),
+                        decoration: InputDecoration(labelText: tr('Email')),
                         validator: AuthProvider.validateEmail,
                       ),
                       const SizedBox(height: Insets.lg),
@@ -128,9 +129,9 @@ class _AuthScreenState extends State<AuthScreen> {
                         autofillHints: [_registering ? AutofillHints.newPassword : AutofillHints.password],
                         onFieldSubmitted: (_) => _submit(),
                         decoration: InputDecoration(
-                          labelText: 'Password',
+                          labelText: tr('Password'),
                           suffixIcon: IconButton(
-                            tooltip: _hidePassword ? 'Show password' : 'Hide password',
+                            tooltip: tr(_hidePassword ? 'Show password' : 'Hide password'),
                             icon: Icon(
                               _hidePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
                               size: 20,
@@ -142,22 +143,22 @@ class _AuthScreenState extends State<AuthScreen> {
                       ),
                       if (_error != null) ...[
                         const SizedBox(height: Insets.md),
-                        Text(_error!, style: context.text.bodyMedium?.copyWith(color: context.tokens.error)),
+                        TrText(_error!, style: context.text.bodyMedium?.copyWith(color: context.tokens.error)),
                       ],
                       const SizedBox(height: Insets.xxl),
                       FilledButton(
                         onPressed: _busy ? null : _submit,
-                        child: Text(_registering ? 'Create account' : 'Log in'),
+                        child: TrText(_registering ? 'Create account' : 'Log in'),
                       ),
                       if (hasAccount) ...[
                         const SizedBox(height: Insets.sm),
                         TextButton(
                           onPressed: _busy ? null : _switchMode,
-                          child: Text(_registering ? 'I already have an account' : 'Create a new account'),
+                          child: TrText(_registering ? 'I already have an account' : 'Create a new account'),
                         ),
                       ],
                       const SizedBox(height: Insets.lg),
-                      Text(
+                      TrText(
                         hasAccount && _registering
                             ? 'The new account replaces the one on this device. Your builds and favorites are kept.'
                             : 'Your account is stored only on this device.',

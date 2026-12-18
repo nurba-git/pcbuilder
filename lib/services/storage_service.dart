@@ -40,6 +40,13 @@ class StorageService {
 
   Future<void> saveThemeMode(ThemeMode mode) => _prefs.setString(StorageKeys.themeMode, mode.name);
 
+  // ------------------------------------------------------------ Language
+  /// "en", "ru", "kk", or null when the app follows the phone.
+  String? loadLanguage() => _prefs.getString(StorageKeys.language);
+
+  Future<void> saveLanguage(String? code) =>
+      code == null ? _prefs.remove(StorageKeys.language) : _prefs.setString(StorageKeys.language, code);
+
   // --------------------------------------------------------- Favorites
   List<Product> loadFavorites() => _decodeList(StorageKeys.favorites, Product.fromJson);
 
@@ -106,6 +113,20 @@ class StorageService {
   bool loadLoggedIn() => _prefs.getBool(StorageKeys.loggedIn) ?? false;
 
   Future<void> saveLoggedIn(bool value) => _prefs.setBool(StorageKeys.loggedIn, value);
+
+  // ------------------------------- Service center tokens (secure storage)
+  Future<Map<String, dynamic>?> loadServiceSession() async {
+    try {
+      final raw = await _secure.read(key: StorageKeys.serviceSession);
+      return raw == null ? null : jsonDecode(raw) as Map<String, dynamic>;
+    } catch (_) {
+      return null; // Unreadable data: sign in again.
+    }
+  }
+
+  Future<void> saveServiceSession(Map<String, dynamic>? session) => session == null
+      ? _secure.delete(key: StorageKeys.serviceSession)
+      : _secure.write(key: StorageKeys.serviceSession, value: jsonEncode(session));
 
   // ------------------------------------------------ Secure storage (PIN)
   Future<bool> hasPin() async {

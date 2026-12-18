@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../models/product.dart';
 import '../services/api_service.dart';
 import '../services/storage_service.dart';
+import '../l10n/tr.dart';
 
 /// The three UI states required for networking (+ initial).
 enum LoadState { initial, loading, success, error }
@@ -87,7 +88,7 @@ class ProductProvider extends ChangeNotifier {
         _state = LoadState.error;
       }
     } catch (e) {
-      _errorMessage = 'Unexpected error: $e';
+      _errorMessage = tr('Unexpected error: {0}', [e]);
       _state = _products.isNotEmpty ? LoadState.success : LoadState.error;
       _isFromCache = _products.isNotEmpty;
     }

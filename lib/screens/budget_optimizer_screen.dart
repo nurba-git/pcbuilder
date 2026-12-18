@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/pc_build.dart';
 import '../models/product.dart';
@@ -58,7 +59,7 @@ class _BudgetOptimizerScreenState extends State<BudgetOptimizerScreen> {
           icon: Icons.savings_outlined,
           title: 'Nothing to optimize',
           message: 'Add components to My Build first.',
-          action: FilledButton(onPressed: () => context.go(AppRoutes.catalog), child: const Text('Browse catalog')),
+          action: FilledButton(onPressed: () => context.go(AppRoutes.catalog), child: const TrText('Browse catalog')),
         ),
       );
     }
@@ -68,7 +69,7 @@ class _BudgetOptimizerScreenState extends State<BudgetOptimizerScreen> {
           icon: Icons.account_balance_wallet_outlined,
           title: 'Set a budget',
           message: 'The optimizer needs a budget to compare against.',
-          action: FilledButton(onPressed: () => showBudgetDialog(context), child: const Text('Set budget')),
+          action: FilledButton(onPressed: () => showBudgetDialog(context), child: const TrText('Set budget')),
         ),
       );
     }
@@ -103,7 +104,7 @@ class _BudgetOptimizerScreenState extends State<BudgetOptimizerScreen> {
                   ),
                 ),
                 const SizedBox(height: Insets.lg),
-                Text('Optimize for', style: context.text.labelLarge),
+                TrText('Optimize for', style: context.text.labelLarge),
                 const SizedBox(height: Insets.sm),
                 Wrap(
                   spacing: Insets.sm,
@@ -116,7 +117,7 @@ class _BudgetOptimizerScreenState extends State<BudgetOptimizerScreen> {
                       BuildPurpose.video,
                     ])
                       ChoiceChip(
-                        label: Text(p.label),
+                        label: TrText(p.label),
                         selected: _purpose == p,
                         onSelected: (_) => setState(() {
                           _purpose = p;
@@ -139,7 +140,7 @@ class _BudgetOptimizerScreenState extends State<BudgetOptimizerScreen> {
   }
 
   Widget _scaffold(Widget body, {Widget? bottom}) => Scaffold(
-    appBar: AppBar(title: const Text('Budget optimizer')),
+    appBar: AppBar(title: const TrText('Budget optimizer')),
     body: body,
     bottomNavigationBar: bottom,
   );
@@ -151,11 +152,13 @@ class _BudgetOptimizerScreenState extends State<BudgetOptimizerScreen> {
         onPressed: () {
           context.read<BuildProvider>().loadBuild(plan.optimized);
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('${plan.mode.label} plan applied · saved ${Formatters.kzt(plan.saved)}')),
+            SnackBar(
+              content: TrText(tr('{0} plan applied · saved {1}', [tr(plan.mode.label), Formatters.kzt(plan.saved)])),
+            ),
           );
           context.pop();
         },
-        child: Text('Apply ${plan.mode.label.toLowerCase()} · −${Formatters.kzt(plan.saved)}'),
+        child: TrText(tr('Apply {0} · −{1}', [tr(plan.mode.label).toLowerCase(), Formatters.kzt(plan.saved)])),
       ),
     );
   }
@@ -193,11 +196,13 @@ class _ModesTable extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(p.mode.label, style: context.text.titleSmall),
-                          Text(
+                          TrText(p.mode.label, style: context.text.titleSmall),
+                          TrText(
                             p.hasChanges
-                                ? '${p.replacements.length} ${p.replacements.length == 1 ? 'change' : 'changes'} · '
-                                      '${p.replacements.map((r) => r.category.apiName).join(', ')}'
+                                ? tr('Changes: {0} · {1}', [
+                                    p.replacements.length,
+                                    p.replacements.map((r) => tr(r.category.label)).join(', '),
+                                  ])
                                 : 'No cheaper compatible swaps',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -210,8 +215,8 @@ class _ModesTable extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text(Formatters.kzt(p.optimized.totalPrice), style: AppText.price(context, size: 15)),
-                        Text(
+                        TrText(Formatters.kzt(p.optimized.totalPrice), style: AppText.price(context, size: 15)),
+                        TrText(
                           p.fitsBudget ? 'fits budget' : 'still over',
                           style: TextStyle(
                             fontSize: 12,
@@ -241,8 +246,8 @@ class _PlanDetails extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(plan.mode.label, style: context.text.titleMedium),
-        Text(plan.mode.description, style: context.text.bodySmall),
+        TrText(plan.mode.label, style: context.text.titleMedium),
+        TrText(plan.mode.description, style: context.text.bodySmall),
         const SizedBox(height: Insets.md),
         Panel(
           child: Column(
@@ -260,7 +265,7 @@ class _PlanDetails extends StatelessWidget {
                   ),
                   Expanded(
                     child: Metric(
-                      label: 'Saved',
+                      label: 'Money saved',
                       value: Formatters.kzt(plan.saved),
                       valueColor: plan.saved > 0 ? context.tokens.success : null,
                     ),
@@ -268,13 +273,16 @@ class _PlanDetails extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: Insets.md),
-              StatusLabel(status: status, label: 'Compatibility after changes: ${status.label.toLowerCase()}'),
+              StatusLabel(
+                status: status,
+                label: tr('Compatibility after changes: {0}', [tr(status.label).toLowerCase()]),
+              ),
             ],
           ),
         ),
         const SizedBox(height: Insets.lg),
         if (!plan.hasChanges)
-          Text(
+          TrText(
             'No cheaper part keeps this build compatible. Try another strategy or change parts manually.',
             style: context.text.bodyMedium,
           )
@@ -310,8 +318,8 @@ class _ReplacementRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(r.category.label, style: context.text.labelMedium)),
-              Text('−${Formatters.kzt(r.saved)}', style: AppText.spec(context, color: context.tokens.success)),
+              Expanded(child: TrText(r.category.label, style: context.text.labelMedium)),
+              TrText('−${Formatters.kzt(r.saved)}', style: AppText.spec(context, color: context.tokens.success)),
             ],
           ),
           const SizedBox(height: Insets.sm),
@@ -320,7 +328,7 @@ class _ReplacementRow extends StatelessWidget {
               thumb(r.from),
               const SizedBox(width: Insets.sm),
               Expanded(
-                child: Text(
+                child: TrText(
                   r.from.name,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -335,12 +343,12 @@ class _ReplacementRow extends StatelessWidget {
               thumb(r.to),
               const SizedBox(width: Insets.sm),
               Expanded(
-                child: Text(r.to.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
+                child: TrText(r.to.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
               ),
             ],
           ),
           const SizedBox(height: Insets.sm),
-          Text(r.reason, style: context.text.bodySmall),
+          TrText(r.reason, style: context.text.bodySmall),
         ],
       ),
     );

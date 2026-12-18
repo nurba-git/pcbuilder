@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:pcbuilder/app.dart';
+import 'package:pcbuilder/l10n/tr.dart';
 import 'package:pcbuilder/models/user_account.dart';
 import 'package:pcbuilder/providers/auth_provider.dart';
 import 'package:pcbuilder/providers/build_provider.dart';
@@ -15,6 +16,7 @@ import 'package:pcbuilder/routes/app_router.dart';
 import 'package:pcbuilder/screens/home_screen.dart';
 import 'package:pcbuilder/services/api_service.dart';
 import 'package:pcbuilder/services/storage_service.dart';
+import 'package:pcbuilder/utils/constants.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,14 +29,20 @@ void main() {
   /// These tests start with a logged-in user; see auth_test.dart for registration.
   AuthProvider loggedIn(StorageService storage) => AuthProvider(storage: storage, account: account, loggedIn: true);
 
-  Future<void> pumpApp(WidgetTester tester, Size size, {double textScale = 1, ThemeMode theme = ThemeMode.dark}) async {
+  Future<void> pumpApp(
+    WidgetTester tester,
+    Size size, {
+    double textScale = 1,
+    ThemeMode theme = ThemeMode.dark,
+    String? language,
+  }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({StorageKeys.language: ?language});
     final storage = await StorageService.create();
     final api = ApiService(
       baseUrl: 'https://example.test/api/products.json',
@@ -70,9 +78,14 @@ void main() {
     });
   }
 
-  for (final theme in [ThemeMode.dark, ThemeMode.light]) {
-    testWidgets('secondary screens render without errors (${theme.name})', (tester) async {
-      await pumpApp(tester, const Size(360, 740), textScale: 1.2, theme: theme);
+  for (final (theme, language, size) in const [
+    (ThemeMode.dark, null, Size(360, 740)),
+    (ThemeMode.light, null, Size(360, 740)),
+    (ThemeMode.dark, 'ru', Size(320, 640)),
+    (ThemeMode.light, 'kk', Size(320, 640)),
+  ]) {
+    testWidgets('secondary screens render without errors (${theme.name}, ${language ?? 'en'})', (tester) async {
+      await pumpApp(tester, size, textScale: 1.2, theme: theme, language: language);
       fillBuild(tester);
       await tester.pumpAndSettle();
 
@@ -98,6 +111,27 @@ void main() {
       }
     });
   }
+
+  testWidgets('the language changes at once, also in compatibility messages', (tester) async {
+    await pumpApp(tester, const Size(400, 900));
+    fillBuild(tester);
+    await tester.pumpAndSettle();
+    GoRouter.of(ctx(tester)).push(AppRoutes.settings);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(DropdownButtonFormField<AppLanguage?>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Русский').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Настройки'), findsOneWidget);
+    expect(currentLanguage, AppLanguage.ru);
+
+    final build = tester.element(find.byType(Scaffold).last).read<BuildProvider>();
+    // Titles are translated on screen; descriptions with numbers are made again.
+    expect(build.results.first.description, contains('используют'));
+    expect(translate(build.results.first.title, AppLanguage.ru), 'Сокет совпадает');
+    currentLanguage = AppLanguage.en;
+  });
 
   testWidgets('adding a component updates the My Build badge', (tester) async {
     await pumpApp(tester, const Size(400, 900));

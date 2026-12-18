@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/tr.dart';
 import '../models/compatibility_result.dart';
 import '../models/product.dart';
 import '../providers/build_provider.dart';
@@ -70,16 +71,21 @@ class ProductCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(product.brand, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelMedium),
+                    TrText(
+                      product.brand,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.text.labelMedium,
+                    ),
                     const SizedBox(height: 2),
-                    Text(
+                    TrText(
                       product.name,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: context.text.titleSmall?.copyWith(fontSize: 14, height: 1.25),
                     ),
                     const SizedBox(height: Insets.xs),
-                    Text(
+                    TrText(
                       _specLine(product),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -96,7 +102,7 @@ class ProductCard extends StatelessWidget {
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.centerLeft,
-                            child: Text(Formatters.kzt(product.price), style: AppText.price(context, size: 16)),
+                            child: TrText(Formatters.kzt(product.price), style: AppText.price(context, size: 16)),
                           ),
                         ),
                         AddToBuildButton(product: product, inBuild: inBuild),
@@ -157,17 +163,22 @@ class ProductListTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(product.brand, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelMedium),
+                  TrText(product.brand, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelMedium),
                   const SizedBox(height: 2),
-                  Text(product.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
+                  TrText(product.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
                   const SizedBox(height: Insets.xs),
-                  Text(_specLine(product), maxLines: 2, overflow: TextOverflow.ellipsis, style: AppText.spec(context)),
+                  TrText(
+                    _specLine(product),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.spec(context),
+                  ),
                   if (issue != null) ...[
                     const SizedBox(height: Insets.xs),
                     StatusLabel(status: issue.status, label: issue.title, size: 12),
                   ],
                   const SizedBox(height: Insets.sm),
-                  Text(Formatters.kzt(product.price), style: AppText.price(context, size: 16)),
+                  TrText(Formatters.kzt(product.price), style: AppText.price(context, size: 16)),
                 ],
               ),
             ),
@@ -198,7 +209,7 @@ class FavoriteButton extends StatelessWidget {
     final isFavorite = context.watch<FavoritesProvider>().isFavorite(product.id);
     final idle = onImage ? const Color(0xFF667085) : context.tokens.textSecondary;
     return IconButton(
-      tooltip: isFavorite ? 'Remove from favorites' : 'Add to favorites',
+      tooltip: tr(isFavorite ? 'Remove from favorites' : 'Add to favorites'),
       visualDensity: VisualDensity.compact,
       onPressed: () => context.read<FavoritesProvider>().toggle(product),
       icon: AnimatedSwitcher(
@@ -229,13 +240,13 @@ class AddToBuildButton extends StatelessWidget {
       height: 40,
       child: inBuild
           ? IconButton.outlined(
-              tooltip: 'In your build — tap to remove',
+              tooltip: tr('In your build — tap to remove'),
               style: IconButton.styleFrom(side: BorderSide(color: context.tokens.border)),
               onPressed: () => context.read<BuildProvider>().removeComponent(product.category),
               icon: Icon(Icons.check_rounded, size: 20, color: context.colors.primary),
             )
           : IconButton.filled(
-              tooltip: 'Add to Build',
+              tooltip: tr('Add to Build'),
               onPressed: () => addToBuildWithFeedback(context, product),
               icon: const Icon(Icons.add_rounded, size: 20),
             ),
@@ -250,7 +261,9 @@ void addToBuildWithFeedback(BuildContext context, Product product) {
   final replaced = buildProvider.addComponent(product);
   final problems = buildProvider.checkCandidate(product).where((r) => r.isProblem).toList();
 
-  final message = StringBuffer(replaced != null ? 'Replaced ${replaced.name}' : 'Added to build: ${product.name}');
+  final message = StringBuffer(
+    replaced != null ? tr('Replaced {0}', [replaced.name]) : tr('Added to build: {0}', [product.name]),
+  );
   if (problems.isNotEmpty) message.write(' · ${problems.first.title}');
 
   ScaffoldMessenger.of(context)
@@ -259,7 +272,7 @@ void addToBuildWithFeedback(BuildContext context, Product product) {
       SnackBar(
         persist: false,
         duration: const Duration(seconds: 3),
-        content: Text(message.toString()),
+        content: TrText(message.toString()),
         action: SnackBarAction(label: 'View', onPressed: () => context.go(AppRoutes.myBuild)),
       ),
     );

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../data/game_catalog.dart';
+import '../l10n/tr.dart';
 import '../models/product.dart';
 import '../providers/build_provider.dart';
 import '../providers/product_provider.dart';
@@ -54,11 +55,12 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
     final catalog = context.read<ProductProvider>().products;
     final budget = double.tryParse(_budget.text) ?? 0;
     if (catalog.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('The catalog is not loaded yet.')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: TrText('The catalog is not loaded yet.')));
       return;
     }
     if (budget < 100000) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enter a budget of at least 100 000 ₸')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: TrText('Enter a budget of at least 100 000 ₸')));
       return;
     }
     setState(() => _working = true);
@@ -78,7 +80,7 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
         if (!didPop) setState(() => _plan = null);
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(_plan == null ? 'Build for games' : 'Recommended PC')),
+        appBar: AppBar(title: TrText(_plan == null ? 'Build for games' : 'Recommended PC')),
         body: _working
             ? const LoadingWidget(message: 'Matching official requirements…')
             : _plan == null
@@ -102,9 +104,9 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
           child: TextField(
             controller: _search,
             onChanged: (_) => setState(() {}),
-            decoration: const InputDecoration(
-              hintText: 'Search games',
-              prefixIcon: Icon(Icons.search_rounded, size: 20),
+            decoration: InputDecoration(
+              hintText: tr('Search games'),
+              prefixIcon: const Icon(Icons.search_rounded, size: 20),
             ),
           ),
         ),
@@ -112,8 +114,8 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
         if (games.isEmpty)
           Padding(
             padding: const EdgeInsets.all(Insets.xxl),
-            child: Text(
-              'No games match “${_search.text}”.',
+            child: TrText(
+              tr('No games match “{0}”.', [_search.text]),
               textAlign: TextAlign.center,
               style: context.text.bodySmall,
             ),
@@ -130,7 +132,7 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Insets.screen),
           child: SegmentedButton<GameResolution>(
-            segments: [for (final r in GameResolution.values) ButtonSegment(value: r, label: Text(r.label))],
+            segments: [for (final r in GameResolution.values) ButtonSegment(value: r, label: TrText(r.label))],
             selected: {_resolution},
             showSelectedIcon: false,
             onSelectionChanged: (s) => setState(() => _resolution = s.first),
@@ -140,7 +142,7 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Insets.screen),
           child: SegmentedButton<GameQuality>(
-            segments: [for (final r in GameQuality.values) ButtonSegment(value: r, label: Text(r.label))],
+            segments: [for (final r in GameQuality.values) ButtonSegment(value: r, label: TrText(r.label))],
             selected: {_quality},
             showSelectedIcon: false,
             onSelectionChanged: (s) => setState(() => _quality = s.first),
@@ -166,7 +168,7 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
                 children: [
                   for (final p in kBudgetPresets.skip(1))
                     ChoiceChip(
-                      label: Text(Formatters.kzt(p)),
+                      label: TrText(Formatters.kzt(p)),
                       selected: _budget.text == p.round().toString(),
                       onSelected: (_) => setState(() => _budget.text = p.round().toString()),
                     ),
@@ -182,10 +184,8 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
   Widget _selectionBar() => StickyActionBar(
     child: FilledButton(
       onPressed: _selected.isEmpty ? null : _find,
-      child: Text(
-        _selected.isEmpty
-            ? 'Select at least one game'
-            : 'Find a build for ${_selected.length} ${_selected.length == 1 ? 'game' : 'games'}',
+      child: TrText(
+        _selected.isEmpty ? 'Select at least one game' : tr('Find a build for games: {0}', [_selected.length]),
       ),
     ),
   );
@@ -197,27 +197,35 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(Insets.screen, 0, Insets.screen, Insets.xxl),
       children: [
-        Text(
-          '${_chosen.map((g) => g.title).join(', ')} · ${_resolution.label} · ${_quality.label}',
+        TrText(
+          '${_chosen.map((g) => g.title).join(', ')} · ${tr(_resolution.label)} · ${tr(_quality.label)}',
           style: context.text.bodySmall,
         ),
         const SizedBox(height: Insets.lg),
-        Text('Targets (PCBuilder estimate)', style: context.text.titleMedium),
+        TrText('Targets (PCBuilder estimate)', style: context.text.titleMedium),
         const SizedBox(height: Insets.xs),
         Panel(
           padding: const EdgeInsets.symmetric(horizontal: Insets.lg, vertical: Insets.xs),
           child: DividedColumn(
             children: [
-              KeyValueRow(label: 'GPU tier ≥ ${plan.minGpuTier}', value: 'set by ${plan.drivers['GPU']}'),
-              KeyValueRow(label: 'CPU tier ≥ ${plan.minCpuTier}', value: 'set by ${plan.drivers['CPU']}'),
-              KeyValueRow(label: 'RAM ≥ ${plan.minRamGb} GB', value: 'set by ${plan.drivers['RAM']}'),
+              KeyValueRow(
+                label: tr('GPU tier ≥ {0}', [plan.minGpuTier]),
+                value: tr('set by {0}', [plan.drivers['GPU']]),
+              ),
+              KeyValueRow(
+                label: tr('CPU tier ≥ {0}', [plan.minCpuTier]),
+                value: tr('set by {0}', [plan.drivers['CPU']]),
+              ),
+              KeyValueRow(label: tr('RAM ≥ {0} GB', [plan.minRamGb]), value: tr('set by {0}', [plan.drivers['RAM']])),
             ],
           ),
         ),
         const SizedBox(height: Insets.sm),
-        Text(
-          'Targets start from each game’s official recommended hardware (mapped to the app’s relative tiers) and add '
-          'tiers for ${_resolution.label} and ${_quality.label.toLowerCase()} quality. No FPS is estimated.',
+        TrText(
+          tr(
+            'Targets start from each game’s official recommended hardware (mapped to the app’s relative tiers) and add tiers for {0} and {1} quality. No FPS is estimated.',
+            [tr(_resolution.label), tr(_quality.label).toLowerCase()],
+          ),
           style: context.text.bodySmall,
         ),
         if (plan.limitedByCatalog)
@@ -228,11 +236,11 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
           ),
         const SizedBox(height: Insets.xl),
         if (build == null) ...[
-          Text('No build found', style: context.text.titleMedium),
+          TrText('No build found', style: context.text.titleMedium),
           const SizedBox(height: Insets.xs),
-          Text(r.message, style: context.text.bodyMedium),
+          TrText(r.message, style: context.text.bodyMedium),
         ] else ...[
-          Text('Build', style: context.text.titleMedium),
+          TrText('Build', style: context.text.titleMedium),
           const SizedBox(height: Insets.sm),
           BuildSummaryCard(pcBuild: build, results: r.compatibility, power: r.power!),
           const SizedBox(height: Insets.md),
@@ -253,8 +261,8 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
           ),
         ],
         const SizedBox(height: Insets.xl),
-        Text('Official system requirements', style: context.text.titleMedium),
-        Text('As published on each game’s Steam store page.', style: context.text.bodySmall),
+        TrText('Official system requirements', style: context.text.titleMedium),
+        TrText('As published on each game’s Steam store page.', style: context.text.bodySmall),
         const SizedBox(height: Insets.sm),
         for (final g in _chosen) _Requirements(game: g),
       ],
@@ -267,7 +275,7 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
       child: Row(
         children: [
           IconButton.outlined(
-            tooltip: 'Change games or settings',
+            tooltip: tr('Change games or settings'),
             style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
             onPressed: () => setState(() => _plan = null),
             icon: const Icon(Icons.tune_rounded),
@@ -280,13 +288,13 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
                   final name = await showNameDialog(
                     context,
                     title: 'Save build',
-                    initial: 'Gaming ${_resolution.label}',
+                    initial: tr('Gaming {0}', [tr(_resolution.label)]),
                   );
                   if (name == null || !mounted) return;
                   context.read<SavedBuildsProvider>().save(build.copyWith(name: name));
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Saved “$name”')));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: TrText(tr('Saved “{0}”', [name]))));
                 },
-                child: const Text('Save'),
+                child: const TrText('Save'),
               ),
             ),
             const SizedBox(width: Insets.sm),
@@ -294,10 +302,12 @@ class _GameBuilderScreenState extends State<GameBuilderScreen> {
               flex: 2,
               child: FilledButton(
                 onPressed: () {
-                  context.read<BuildProvider>().loadBuild(build.copyWith(name: 'Gaming ${_resolution.label}'));
+                  context.read<BuildProvider>().loadBuild(
+                    build.copyWith(name: tr('Gaming {0}', [tr(_resolution.label)])),
+                  );
                   context.go(AppRoutes.myBuild);
                 },
-                child: const Text('Use build'),
+                child: const TrText('Use build'),
               ),
             ),
           ],
@@ -343,8 +353,8 @@ class _GameRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(game.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
-                  Text(game.genre, style: context.text.bodySmall),
+                  TrText(game.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleSmall),
+                  TrText(game.genre, style: context.text.bodySmall),
                 ],
               ),
             ),
@@ -368,7 +378,7 @@ class _Requirements extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(title, style: context.text.labelLarge),
+          TrText(title, style: context.text.labelLarge),
           KeyValueRow(label: 'Processor', value: r.cpu),
           KeyValueRow(label: 'Graphics', value: r.gpu),
           KeyValueRow(label: 'Memory', value: '${r.ramGb} GB'),
@@ -382,14 +392,14 @@ class _Requirements extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(game.title, style: context.text.titleSmall),
+            TrText(game.title, style: context.text.titleSmall),
             block('Minimum', game.minimum),
             if (game.recommended != null)
               block('Recommended', game.recommended!)
             else
               Padding(
                 padding: const EdgeInsets.only(top: Insets.sm),
-                child: Text('No recommended requirements published.', style: context.text.bodySmall),
+                child: TrText('No recommended requirements published.', style: context.text.bodySmall),
               ),
           ],
         ),

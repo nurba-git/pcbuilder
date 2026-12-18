@@ -79,6 +79,13 @@ class BuildProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The compatibility texts are made in the current language, so they are
+  /// made again when the user picks another language.
+  void retranslate() {
+    _recalculate();
+    notifyListeners();
+  }
+
   void _recalculate() {
     _results = _compatibility.check(_build);
     _power = _compatibility.estimatePower(_build);
