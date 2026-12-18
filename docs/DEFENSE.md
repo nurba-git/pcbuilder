@@ -29,7 +29,7 @@
 > **shared_preferences** saves my build, favorites, saved builds, theme and a copy of the
 > catalog, so the app works offline and survives a restart.
 > The code is split into models, providers, services, screens and widgets; business logic
-> lives in services and is covered by 87 automated tests.
+> lives in services and is covered by 96 automated tests.
 >
 > **(2:30 – Bonus)** I also implemented a PIN stored in secure storage, deep links like
 > `narxoz://store/product/cpu_001`, search debounce, and a custom icon and splash screen.
@@ -135,6 +135,12 @@ in `dispose()`.
 Each list passes a prefix (`home-`, `catalog-`, `fav-`) and the tag goes to the details route
 via `extra`, so the same product on two screens never shares a tag.
 
+**How do the three languages work?** (`lib/l10n/tr.dart`, `translations.dart`)
+English texts stay in the code. `TrText('Catalog')` looks the text up in one table that gives it in Russian and
+Kazakh; `tr('Choose a PSU of at least {0} W.', [750])` also puts the numbers in. A text without a translation stays
+English, never empty. The phone's language is used until the user picks one in *Settings → Language*. Compatibility
+messages are made again when the language changes, so they switch at once too.
+
 ## 4. Code map for the Q&A
 
 | Topic | File : symbol |
@@ -176,3 +182,31 @@ Greedy: repeatedly swap one part for a cheaper compatible one with the best
 "money saved ÷ performance lost" ratio until the build fits; then a refine pass upgrades parts
 back while the target still allows. Performance mode protects the CPU and GPU; Economy aims 15%
 below the budget. Every swap must keep zero incompatible pairs.
+
+## 6. Service center (with the PCService app)
+
+**Show it:** Saved → open a build → *Request assembly* → *Send request*. Accept it in PCService; the status
+changes here by itself. The full script is in `docs/DEFENSE.md` of PCService.
+
+**How do the two apps communicate?**
+Both use one Supabase database through REST. PCBuilder sends only product ids; the server reads names and prices
+from the shared `products` table, so a customer cannot change a price.
+
+**Why is there a second login?**
+The PCBuilder account is local and has no server. An order belongs to a real online customer, so the service
+center needs its own account. Its tokens are in secure storage; the password is not saved.
+
+**What if the request is sent twice?**
+The phone creates the order id. The server returns the existing order when it sees the same id again.
+
+**Can a customer see other people's orders?**
+No. Row Level Security in the database returns only the customer's own rows.
+
+**What if the address of the server is not configured?**
+The feature is hidden and the rest of PCBuilder works as before.
+
+| Topic | File |
+|---|---|
+| Requests to the server | `lib/services/service_center_api.dart` |
+| State | `lib/providers/service_provider.dart` |
+| Screens | `lib/screens/service_screen.dart` |

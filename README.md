@@ -24,15 +24,17 @@ generate a full build automatically** with a transparent, rule-based algorithm.
 | **Budget Optimizer** – Economy / Balanced / Performance plans with before/after prices, money saved and the reason for every replacement; apply in one tap. | `lib/services/budget_optimizer_service.dart` |
 | **Compare builds** – aligned rows, better values highlighted, "show only differences". | `lib/screens/compare_builds_screen.dart` |
 | **Screens** – Registration, 4 tabs (Home, Catalog, My Build, Saved) + Component details, Smart Builder, Game Builder, Budget optimizer, Compare, Favorites, Settings. | `lib/screens/` |
+| **Service center** – send a saved build to a technician, follow the status, open the **Digital PC Passport** with test results and warranty. Works together with the PCService app. | `lib/screens/service_screen.dart`, `lib/providers/service_provider.dart`, `lib/services/service_center_api.dart` |
 | **REST API** with loading / success / error+Retry states, timeout & HTTP error handling, Pull-to-Refresh. | `lib/services/api_service.dart`, `lib/providers/product_provider.dart` |
 | **Offline mode** – last catalog is cached; when offline the cache is shown with an "Offline" banner. | `ProductProvider.init()` |
 | **Persistence** – theme (loaded before `runApp`), favorites, current build, saved builds, budget, catalog cache. | `lib/services/storage_service.dart` |
+| **Three languages** – English, Russian and Kazakh, also in compatibility messages and Smart Builder explanations. The app starts in the phone's language; *Settings → Language* changes it at once. | `lib/l10n/`, `lib/providers/language_provider.dart` |
 | **Bonus**: secure PIN (flutter_secure_storage), deep links `narxoz://store/product/<id>`, 400 ms search debounce, custom icon & native splash. | see *Bonus features* |
 
 ## Technologies
 
 Flutter 3.47 · Dart 3.13 (sound null safety) · Material 3 · `provider` (ChangeNotifier) ·
-`go_router` · `http` · `shared_preferences` · `flutter_secure_storage` · `crypto` ·
+`go_router` · `http` · `shared_preferences` · `flutter_secure_storage` · `flutter_localizations` · `crypto` ·
 `flutter_native_splash` · `flutter_launcher_icons`
 
 ## Architecture
@@ -40,7 +42,8 @@ Flutter 3.47 · Dart 3.13 (sound null safety) · Material 3 · `provider` (Chang
 ```
 lib/
 ├── main.dart                 # init binding, load theme BEFORE runApp, splash
-├── app.dart                  # MultiProvider + MaterialApp.router
+├── app.dart                  # MultiProvider + MaterialApp.router, language
+├── l10n/                     # tr() and the Russian and Kazakh texts
 ├── models/                   # Product, PcBuild, CompatibilityResult, UserPreferences, UserAccount
 ├── providers/                # ChangeNotifiers: auth, product, build, saved builds, favorites, theme, security
 ├── services/                 # api, storage, compatibility, smart builder, game builder, optimizer (pure Dart logic)
@@ -132,6 +135,33 @@ performance tier used **only for ranking**; it is not a benchmark.
 Parsing is type-safe (`Product.fromJson` with `(json['price'] as num).toDouble()`); a broken
 record is skipped instead of crashing the catalog. Errors: timeout (10 s), no connection,
 HTTP ≠ 200, invalid JSON, empty list → friendly message + **Retry**.
+
+## Service center (PCService)
+
+PCService is a separate app for technicians. Both apps use the same Supabase project and the same product ids.
+
+| Request followed by the customer | PC Passport |
+|---|---|
+| ![](docs/screenshots/service_request.jpg) | ![](docs/screenshots/pc_passport.jpg) |
+
+1. **Saved → build → Request assembly** sends the product ids (`POST /rest/v1/rpc/create_service_request`).
+2. The technician accepts the order, builds and tests the computer in PCService.
+3. **Settings → Service center** shows the status. It is updated every 20 seconds while the screen is open.
+4. A finished computer has a passport. Its link is `narxoz://service/passport/<code>`.
+5. **Pickup or Delivery** is chosen when sending. For delivery the customer enters an address, a phone and a
+   convenient time. The status then shows *On the way to you*, and after the handover *Delivered* with the
+   courier's photo (`GET /storage/v1/object/authenticated/evidence/<path>`, readable only by this customer).
+
+The service center has its own online account, because the PCBuilder account exists only on the phone.
+The feature is hidden until the project address is given:
+
+```bash
+cp config/service.example.json config/service.local.json   # fill in the project URL and the anon key
+flutter run --dart-define-from-file=config/service.local.json
+```
+
+`config/service_dev.json` connects to the local development backend of PCService
+(`adb reverse tcp:54321 tcp:54321` for a phone). Never put a `service_role` key in these files.
 
 ## Compatibility algorithm
 
@@ -226,7 +256,7 @@ cd pcbuilder
 flutter pub get
 flutter run                      # Android emulator / device or iOS simulator
 flutter analyze                  # → No issues found
-flutter test                     # → 87 tests pass
+flutter test                     # → 96 tests pass
 ```
 
 Regenerate data/assets (optional): `python tool/build_catalog.py`,
@@ -239,7 +269,8 @@ Regenerate data/assets (optional): `python tool/build_catalog.py`,
 
 | Scenario | Covered by |
 |---|---|
-| Cold start, all tabs at 320×568 (text ×1.3), 390×844 and 820×1180; every secondary screen in dark and light theme; no overflow | `test/app_smoke_test.dart` |
+| Cold start, all tabs at 320×568 (text ×1.3), 390×844 and 820×1180; every secondary screen in dark and light theme, in Russian and in Kazakh; switching the language; no overflow | `test/app_smoke_test.dart` |
+| Translations: both languages present, the same `{0}` places, messages with numbers | `test/l10n_test.dart` |
 | Budget optimizer, game builder targets, efficiency priority | `test/redesign_services_test.dart` |
 | Successful / failed API response, retry, offline cache | `test/api_and_storage_test.dart` |
 | CPU–board, DDR4/DDR5, PSU capacity, missing specs, cooler, GPU length | `test/compatibility_service_test.dart` |
@@ -247,6 +278,7 @@ Regenerate data/assets (optional): `python tool/build_catalog.py`,
 | Kill & restart: build, favorites, saved builds, theme preserved | `test/api_and_storage_test.dart` |
 | Registration, log in / out, wrong password, deep link after registration | `test/auth_test.dart` |
 | Save / rename, budget and PIN dialogs close without errors | `test/dialogs_test.dart` |
+| Service center: sending a build, retry without a duplicate, status, passport, sign out | `test/service_center_test.dart` |
 | Deep link, empty search | manual (see `docs/DEFENSE.md` demo script) |
 
 ## Known limitations
@@ -255,12 +287,15 @@ Regenerate data/assets (optional): `python tool/build_catalog.py`,
 * All 64 products have a photo of the exact model, stored in `api/images/photos/` and served with the catalog. 58 come from kaspi.kz listings, 6 from ASUS, Corsair, LDLC and KitGuru; the source URL is in the `imageCredit` field. Photos belong to their owners and are used only to identify the part. The second carousel page is a generated spec card.
 * Compatibility uses the specifications in the catalog; it can't detect BIOS versions,
   RAM QVL lists or exotic case layouts — it warns instead.
-* Accounts are local to the device: there is no account server, no sync between phones and no password recovery.
+* PCBuilder accounts are local to the device (only the service center uses an online account): there is no account server, no sync between phones and no password recovery.
+* The service center was tested with PCService on a local development backend, not yet on a real Supabase project or a phone. There are no push notifications.
 * Power numbers are estimates, not measurements.
 * Game requirements are summarised from each game's Steam store page; the tier mapping of
   old GPUs/CPUs to the catalog is PCBuilder's estimate. Game artwork is loaded from Steam's CDN.
 * The Inter typeface is not bundled (no extra download); the platform's sans-serif is used.
-* One storage drive per build; English UI only.
+* One storage drive per build.
+* Only the interface is translated: product names and game titles stay as in the catalog. The Russian and Kazakh
+  texts have not yet been checked by a native speaker.
 
 ## Developer
 
